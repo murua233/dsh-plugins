@@ -12,8 +12,8 @@
         "zh": "DeepSeek 余额"
       },
       "description": {
-        "en": "Account balance, today's spend and peak/off-peak pricing next to the usage pill; per-message DeepSeek charges with cache-hit breakdown in a popover.",
-        "zh": "在用量旁显示账号余额、今日已用与峰谷计费时段；每条云端 DeepSeek 回复内联该轮扣费，点击看缓存命中/未缓存/输出明细。"
+        "en": "Shows DeepSeek available balance, today's usage and peak/off-peak billing windows; per-message duration for every model, plus estimated spend and cache breakdown for cloud DeepSeek messages.",
+        "zh": "在输入框下方显示 DeepSeek 可用余额、今日已用与峰谷计费时段；每条助手消息显示本轮用时，云端 DeepSeek 消息另显示本轮费用与缓存命中/未命中/输出拆分。"
       },
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZHNiLWNvaW4tZmlsbCIgeDE9IjkiIHkxPSI2IiB4Mj0iMjgiIHkyPSIzMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRjdEMzZEIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0UxQTIyRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMTgiIGN5PSIxOCIgcj0iMTMuNiIgZmlsbD0idXJsKCNkc2ItY29pbi1maWxsKSIgc3Ryb2tlPSIjQjE3QTFFIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogIDxjaXJjbGUgY3g9IjE4IiBjeT0iMTgiIHI9IjEwLjgiIHN0cm9rZT0iI0ZGRTZBNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTEyLjIgMTAuNiAxOCAxNy4ybDUuOC02LjZNMTggMTcuMnY4LjVNMTMuNSAxOC40aDlNMTMuNSAyMmg5IiBzdHJva2U9IiNGRkY4RTQiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
       "author": "murua233",
@@ -23,6 +23,19 @@
         "directory": "deepseek-balance"
       },
       "versions": [
+        {
+          "version": "1.3.3",
+          "publishTimestamp": 1798044014,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/murua233/dsh-plugins",
+            "commit": "8d6ec4a39733fa739fbf1e2732782c52f4d65987",
+            "path": "deepseek-balance"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3"
+          }
+        },
         {
           "version": "1.2.0",
           "publishTimestamp": 1797897600,
