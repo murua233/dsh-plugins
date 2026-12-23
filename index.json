@@ -29,7 +29,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/murua233/dsh-plugins",
-            "commit": "67930cdaa946229651caccd23e53c0750e12e258",
+            "commit": "e367d83bfcabdc458461be278b2ecc8f2cb1064b",
             "path": "deepseek-balance"
           },
           "engines": {
