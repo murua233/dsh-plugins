@@ -453,15 +453,18 @@ window.__ModuleLoader__.load({
       const d = new Date(ms)
       return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
     }
-    const pairFootersByTime = (footers, entries, accept) => {
-      const accepted = entries.filter(accept)
-      const timed = accepted.filter((entry) => typeof entry.at === 'number')
+    const pairFootersByTime = (footers, entries) => {
+      // Bucket EVERY entry (unfiltered) by minute: a filtered-out entry (null
+      // duration, local row, missing cost) must never shift the chips of the
+      // entries after it inside the same minute bucket. Callers apply their
+      // own accept test per pair when rendering.
+      const timed = entries.filter((entry) => typeof entry.at === 'number')
       if (timed.length === 0) {
         // Host predates the per-entry timestamps: fall back to tail
         // alignment so chips still appear instead of vanishing.
-        const offset = accepted.length - footers.length
+        const offset = entries.length - footers.length
         return footers
-          .map((footer, index) => ({ footer, entry: accepted[Math.max(0, offset) + index], index }))
+          .map((footer, index) => ({ footer, entry: entries[Math.max(0, offset) + index], index }))
           .filter((pair) => pair.entry !== undefined)
       }
       const queue = new Map()
@@ -470,11 +473,32 @@ window.__ModuleLoader__.load({
         if (!queue.has(key)) queue.set(key, [])
         queue.get(key).push(entry)
       }
+      // Virtualized transcripts unmount rows at the cut edge, so a minute bucket
+      // can hold more entries than rendered footers. At the transcript bottom the
+      // cut is the head (older rows unmounted): a short bucket must tail-align so
+      // the oldest rendered footer never inherits the unmounted row's entry.
+      // Scrolled up, the cut is the tail and the head-aligned shift is correct.
+      const footersPerKey = new Map()
+      for (const footer of footers) {
+        const key = (footer.textContent || '').trim()
+        footersPerKey.set(key, (footersPerKey.get(key) ?? 0) + 1)
+      }
+      const lastFooterKey = footers.length === 0 ? '' : (footers[footers.length - 1].textContent || '').trim()
+      const lastEntryKey = minuteKeyOf(timed[timed.length - 1].at)
+      const tailAlign = lastFooterKey === lastEntryKey
+      const seen = new Map()
       const pairs = []
       for (const footer of footers) {
-        const bucket = queue.get((footer.textContent || '').trim())
+        const key = (footer.textContent || '').trim()
+        const bucket = queue.get(key)
         if (bucket === undefined || bucket.length === 0) continue
-        pairs.push({ footer, entry: bucket.shift(), index: pairs.length })
+        const used = seen.get(key) ?? 0
+        seen.set(key, used + 1)
+        const total = footersPerKey.get(key) ?? 1
+        const offset = tailAlign && total < bucket.length ? bucket.length - total : 0
+        const entry = bucket[offset + used]
+        if (entry === undefined) continue
+        pairs.push({ footer, entry, index: pairs.length })
       }
       return pairs
     }
@@ -678,7 +702,8 @@ window.__ModuleLoader__.load({
             removeDurSpans()
             return
           }
-          const pairs = pairFootersByTime(footers, all, validDur)
+          const pairs = pairFootersByTime(footers, all)
+          const renderable = pairs.filter((pair) => validDur(pair.entry))
           // Self-heal: a footer without a paired entry means this session's
           // sessionCost is stale (the turn just completed and the fresh host
           // log has not been fetched yet). Refetch a bounded number of times
@@ -699,10 +724,10 @@ window.__ModuleLoader__.load({
             }
           }
           const existing = document.querySelectorAll(`[${DUR_ATTR}]`)
-          if (existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].previousElementSibling === pair.footer)) return
+          if (existing.length === renderable.length && renderable.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].previousElementSibling === pair.footer)) return
           removeDurSpans()
           const lang = typeof getLocale === 'function' && getLocale() === 'zh' ? 'zh' : 'en'
-          for (const pair of pairs) {
+          for (const pair of renderable) {
             const seg = buildDuration(pair, lang)
             // Directly after the time label: 用量 · ¥ · 时间 · 用时.
             if (seg !== null) pair.footer.parentElement.insertBefore(seg, pair.footer.nextSibling)
@@ -884,19 +909,20 @@ window.__ModuleLoader__.load({
             // tool steps emits one footer per step, and virtualized transcripts
             // render only part of them, so index pairing misplaces or drops
             // chips; the time label is the stable join key.
-            const pairs = pairFootersByTime(footers, all, (entry) => entry.cloud === true && Number.isFinite(Number(entry.cost)))
+            const pairs = pairFootersByTime(footers, all)
+            const renderable = pairs.filter((pair) => pair.entry.cloud === true && Number.isFinite(Number(pair.entry.cost)))
             const existing = document.querySelectorAll(`.${CLASS}`)
-            if (existing.length === pairs.length) {
+            if (existing.length === renderable.length) {
               let match = true
-              for (let index = 0; index < pairs.length && match; index++) {
-                match = existing[index].getAttribute('data-key') === pairKey(pairs[index])
-                  && existing[index].nextSibling === pairs[index].footer
+              for (let index = 0; index < renderable.length && match; index++) {
+                match = existing[index].getAttribute('data-key') === pairKey(renderable[index])
+                  && existing[index].nextSibling === renderable[index].footer
               }
               if (match) return
             }
             closePop()
             removeSpans()
-            for (const pair of pairs) {
+            for (const pair of renderable) {
               pair.footer.parentElement.insertBefore(buildSegment(pair), pair.footer)
             }
           }
