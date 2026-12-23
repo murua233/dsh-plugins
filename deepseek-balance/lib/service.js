@@ -1,1 +1,211 @@
-LyoqCiAqIEhvc3Qtc2lkZSBiYWxhbmNlIGxvb2t1cHMgZm9yIHRoZSB0d28gb2ZmaWNpYWwgRGVlcFNlZWsgcm91dGVzLgogKgogKiAtIGRlZXBzZWVrLWFjY291bnQ6IHRoZSB3YWxsZXQgdGhlIHNpZ25lZC1pbiBEZWVwU2VlayBhY2NvdW50IGFscmVhZHkgZXhwb3NlcwogKiAgIHRocm91Z2ggYGN0eC5kZWVwc2Vla0FjY291bnQuZ2V0QmFsYW5jZWAgKHJlY2hhcmdlICsgYm9udXMgd2FsbGV0cykuCiAqIC0gZGVlcHNlZWstb2ZmaWNpYWw6IHRoZSBvZmZpY2lhbCBBUEkncyBgL3VzZXIvYmFsYW5jZWAgZW5kcG9pbnQsIGF1dGhvcml6ZWQKICogICB0aHJvdWdoIGBjdHguZGVlcHNlZWtBdXRoYCB3aXRoIHRoZSBzYW1lIEFQSSBrZXkgdGhlIG1vZGVsIHJvdXRlIHVzZXMuCiAqCiAqIENyZWRlbnRpYWxzIG5ldmVyIGxlYXZlIHRoZSBIb3N0OiB0aGUgY2xpZW50IG9ubHkgcmVjZWl2ZXMgbm9ybWFsaXplZAogKiBjdXJyZW5jeSBhbW91bnRzIGFuZCBhbiBlcnJvciBjb2RlLgogKi8KaW1wb3J0IHsKICBQUk9WSURFUl9LSU5EUywKICBub3JtYWxpemVBY2NvdW50QmFsYW5jZSwKICBub3JtYWxpemVBcGlLZXlCYWxhbmNlLAp9IGZyb20gJy4vYmFsYW5jZS5qcycKaW1wb3J0IHsgY3JlYXRlRGVidWdMb2dnZXIsIGZvcm1hdEVycm9yRGV0YWlsIH0gZnJvbSAnLi9kZWJ1Zy1sb2cuanMnCgpjb25zdCBUSU1FT1VUID0gU3ltYm9sKCd0aW1lb3V0JykKY29uc3QgREVGQVVMVF9USU1FT1VUX01TID0gMTVfMDAwCmNvbnN0IERFRkFVTFRfQ0FDSEVfTVMgPSAxXzUwMAoKLyoqIFRyYW5zaWVudCBvdXRjb21lcyB3b3J0aCBrZWVwaW5nIGZvciBwb3N0LW1vcnRlbSBkaWFnbm9zaXMuICovCmNvbnN0IExPR19DT0RFUyA9IG5ldyBTZXQoWyduZXR3b3JrJywgJ3RpbWVvdXQnLCAnaHR0cC1lcnJvcicsICdiYWQtcmVzcG9uc2UnLCAnaW50ZXJuYWwtZXJyb3InXSkKCmZ1bmN0aW9uIGZhaWx1cmUoY29kZSwgZXh0cmEpIHsKICByZXR1cm4geyBvazogZmFsc2UsIGVycm9yOiB7IGNvZGUsIC4uLmV4dHJhIH0gfQp9CgovKioKICogQXBwZW5kIGEgdHJhbnNpZW50IGZhaWx1cmUgdG8gdGhlIGRlYnVnIGxvZy4gQ29uZmlndXJhdGlvbiBvdXRjb21lcwogKiAoc2lnbmVkLW91dCwgbm8ta2V5LCB1bmF1dGhvcml6ZWQsIHJhdGUtbGltaXRlZCwgc2VydmljZS11bmF2YWlsYWJsZSkgYXJlCiAqIHNraXBwZWQgb24gcHVycG9zZTogdGhleSByZXBlYXQgb24gZXZlcnkgcmVmcmVzaCBhbmQgd291bGQgZmxvb2QgdGhlIGZpbGUuCiAqIEBwYXJhbSB7eyBsb2c6IChlbnRyeTogb2JqZWN0KSA9PiB1bmtub3duIH19IGRlYnVnTG9nCiAqIEBwYXJhbSB7b2JqZWN0fSByZXN1bHQgb25lIGJhbGFuY2Ugc25hcHNob3Qgb3V0Y29tZQogKi8KZnVuY3Rpb24gbG9nRmFpbHVyZShkZWJ1Z0xvZywgcmVzdWx0KSB7CiAgaWYgKHJlc3VsdCA9PT0gbnVsbCB8fCB0eXBlb2YgcmVzdWx0ICE9PSAnb2JqZWN0JyB8fCByZXN1bHQub2sgIT09IGZhbHNlKSByZXR1cm4KICBjb25zdCBlcnJvciA9IHR5cGVvZiByZXN1bHQuZXJyb3IgPT09ICdvYmplY3QnICYmIHJlc3VsdC5lcnJvciAhPT0gbnVsbCA/IHJlc3VsdC5lcnJvciA6IHt9CiAgY29uc3QgY29kZSA9IHR5cGVvZiBlcnJvci5jb2RlID09PSAnc3RyaW5nJyA/IGVycm9yLmNvZGUgOiAndW5rbm93bicKICBpZiAoIUxPR19DT0RFUy5oYXMoY29kZSkpIHJldHVybgogIGNvbnN0IGVudHJ5ID0gewogICAgYXQ6IG5ldyBEYXRlKE51bWJlcihyZXN1bHQuZmV0Y2hlZEF0KSB8fCBEYXRlLm5vdygpKS50b0lTT1N0cmluZygpLAogICAgcHJvdmlkZXI6IHR5cGVvZiByZXN1bHQucHJvdmlkZXIgPT09ICdzdHJpbmcnID8gcmVzdWx0LnByb3ZpZGVyIDogJycsCiAgICBjb2RlLAogIH0KICBpZiAoZXJyb3Iuc3RhdHVzICE9PSB1bmRlZmluZWQgJiYgZXJyb3Iuc3RhdHVzICE9PSBudWxsKSBlbnRyeS5zdGF0dXMgPSBTdHJpbmcoZXJyb3Iuc3RhdHVzKQogIGlmICh0eXBlb2YgZXJyb3IuZGV0YWlsID09PSAnc3RyaW5nJyAmJiBlcnJvci5kZXRhaWwgIT09ICcnKSBlbnRyeS5kZXRhaWwgPSBlcnJvci5kZXRhaWwKICB2b2lkIFByb21pc2UucmVzb2x2ZShkZWJ1Z0xvZy5sb2coZW50cnkpKS5jYXRjaCgoKSA9PiB7fSkKfQoKZnVuY3Rpb24gdGltZW91dEFmdGVyKHByb21pc2UsIG1zKSB7CiAgbGV0IHRpbWVyCiAgY29uc3QgdGltZW91dCA9IG5ldyBQcm9taXNlKChfLCByZWplY3QpID0+IHsKICAgIHRpbWVyID0gc2V0VGltZW91dCgoKSA9PiByZWplY3QoVElNRU9VVCksIG1zKQogIH0pCiAgcmV0dXJuIFByb21pc2UucmFjZShbUHJvbWlzZS5yZXNvbHZlKHByb21pc2UpLCB0aW1lb3V0XSkuZmluYWxseSgoKSA9PiBjbGVhclRpbWVvdXQodGltZXIpKQp9CgpmdW5jdGlvbiBjbGVhbkxvY2FsZShsb2NhbGUpIHsKICByZXR1cm4gdHlwZW9mIGxvY2FsZSA9PT0gJ3N0cmluZycgJiYgL15bQS1aYS16XXsyLDN9KFstX11bQS1aYS16MC05XXsyLDh9KSokLy50ZXN0KGxvY2FsZSkgJiYgbG9jYWxlLmxlbmd0aCA8PSAzNQogICAgPyBsb2NhbGUKICAgIDogJ2VuJwp9CgovKioKICogQ3JlYXRlIHRoZSBjb2FsZXNjaW5nLCBzaG9ydC1saXZlZC1jYWNoZWQgYmFsYW5jZSBxdWVyeSBzZXJ2aWNlLgogKiBAcGFyYW0ge2ltcG9ydCgnQGRlZXBzZWVrLWFpL2NvcmRpcycpLkNvbnRleHR9IGN0eCBIb3N0IGNvbnRleHQ7IG9wdGlvbmFsIHNlcnZpY2VzIGFyZSByZWFkIHdpdGggY3R4LmdldAogKiBAcGFyYW0geygpID0+IHsgcmVxdWVzdFRpbWVvdXRNcz86IG51bWJlciwgY2FjaGVNcz86IG51bWJlciB9fSBnZXRPcHRpb25zCiAqIEBwYXJhbSB7dHlwZW9mIGZldGNofSBbZmV0Y2hJbXBsXSB0ZXN0IHNlYW07IGRlZmF1bHRzIHRvIHRoZSBjdXJyZW50IGdsb2JhbCBmZXRjaAogKiBAcGFyYW0ge3sgbG9nOiAoZW50cnk6IG9iamVjdCkgPT4gdW5rbm93biB9fSBbZGVidWdMb2ddIHRlc3Qgc2VhbTsgZGVmYXVsdHMgdG8gdGhlIHJvdGF0aW5nIGRlYnVnLmxvZyBmaWxlIGxvZ2dlcgogKi8KZXhwb3J0IGZ1bmN0aW9uIGNyZWF0ZUJhbGFuY2VTZXJ2aWNlKGN0eCwgZ2V0T3B0aW9ucywgZmV0Y2hJbXBsLCBkZWJ1Z0xvZykgewogIGNvbnN0IGxvZyA9IGRlYnVnTG9nICE9PSBudWxsICYmIHR5cGVvZiBkZWJ1Z0xvZyA9PT0gJ29iamVjdCcgJiYgdHlwZW9mIGRlYnVnTG9nLmxvZyA9PT0gJ2Z1bmN0aW9uJwogICAgPyBkZWJ1Z0xvZwogICAgOiBjcmVhdGVEZWJ1Z0xvZ2dlcigpCiAgY29uc3QgY2FjaGUgPSBuZXcgTWFwKCkKICBjb25zdCBpbmZsaWdodCA9IG5ldyBNYXAoKQoKICBjb25zdCBvcHRpb25zID0gKCkgPT4gewogICAgY29uc3QgdmFsdWUgPSBnZXRPcHRpb25zPy4oKSA/PyB7fQogICAgY29uc3QgdGltZW91dCA9IE51bWJlcih2YWx1ZS5yZXF1ZXN0VGltZW91dE1zKQogICAgY29uc3QgY2FjaGVNcyA9IE51bWJlcih2YWx1ZS5jYWNoZU1zKQogICAgcmV0dXJuIHsKICAgICAgcmVxdWVzdFRpbWVvdXRNczogTnVtYmVyLmlzRmluaXRlKHRpbWVvdXQpICYmIHRpbWVvdXQgPiAwID8gTWF0aC5taW4odGltZW91dCwgMTIwXzAwMCkgOiBERUZBVUxUX1RJTUVPVVRfTVMsCiAgICAgIGNhY2hlTXM6IE51bWJlci5pc0Zpbml0ZShjYWNoZU1zKSAmJiBjYWNoZU1zID49IDAgPyBNYXRoLm1pbihjYWNoZU1zLCA2MF8wMDApIDogREVGQVVMVF9DQUNIRV9NUywKICAgIH0KICB9CgogIGNvbnN0IG9wdGlvbmFsU2VydmljZSA9IChuYW1lKSA9PiB7CiAgICB0cnkgewogICAgICByZXR1cm4gdHlwZW9mIGN0eC5nZXQgPT09ICdmdW5jdGlvbicgPyBjdHguZ2V0KG5hbWUpIDogY3R4W25hbWVdCiAgICB9IGNhdGNoIHsKICAgICAgcmV0dXJuIHVuZGVmaW5lZAogICAgfQogIH0KCiAgYXN5bmMgZnVuY3Rpb24gYWNjb3VudFF1ZXJ5KGxvY2FsZSkgewogICAgY29uc3QgYWNjb3VudCA9IG9wdGlvbmFsU2VydmljZSgnZGVlcHNlZWtBY2NvdW50JykKICAgIGlmIChhY2NvdW50ID09PSB1bmRlZmluZWQgfHwgYWNjb3VudCA9PT0gbnVsbCB8fCB0eXBlb2YgYWNjb3VudC5nZXRCYWxhbmNlICE9PSAnZnVuY3Rpb24nKSB7CiAgICAgIHJldHVybiBmYWlsdXJlKCdzZXJ2aWNlLXVuYXZhaWxhYmxlJykKICAgIH0KICAgIGNvbnN0IHsgcmVxdWVzdFRpbWVvdXRNcyB9ID0gb3B0aW9ucygpCiAgICBjb25zdCBtZXRhZGF0YSA9IHsKICAgICAgdmVyc2lvbjogJzEuMC4wJywKICAgICAgbG9jYWxlOiBjbGVhbkxvY2FsZShsb2NhbGUpLAogICAgICB0aW1lem9uZU9mZnNldFNlY29uZHM6IC1uZXcgRGF0ZSgpLmdldFRpbWV6b25lT2Zmc2V0KCkgKiA2MCwKICAgIH0KICAgIGxldCBvdXRjb21lCiAgICB0cnkgewogICAgICBvdXRjb21lID0gYXdhaXQgdGltZW91dEFmdGVyKGFjY291bnQuZ2V0QmFsYW5jZShtZXRhZGF0YSksIHJlcXVlc3RUaW1lb3V0TXMpCiAgICB9IGNhdGNoIChlcnJvcikgewogICAgICByZXR1cm4gZXJyb3IgPT09IFRJTUVPVVQKICAgICAgICA/IGZhaWx1cmUoJ3RpbWVvdXQnKQogICAgICAgIDogZmFpbHVyZSgnbmV0d29yaycsIHsgZGV0YWlsOiBmb3JtYXRFcnJvckRldGFpbChlcnJvcikgfSkKICAgIH0KICAgIGlmIChvdXRjb21lID09PSBudWxsKSByZXR1cm4gZmFpbHVyZSgnc2lnbmVkLW91dCcpCiAgICBpZiAob3V0Y29tZSA9PT0gdW5kZWZpbmVkIHx8IHR5cGVvZiBvdXRjb21lICE9PSAnb2JqZWN0JyB8fCBvdXRjb21lLnN0YXR1cyAhPT0gJ3JlYWR5JykgcmV0dXJuIGZhaWx1cmUoJ3VuYXZhaWxhYmxlJykKICAgIGNvbnN0IHdhbGxldHMgPSBub3JtYWxpemVBY2NvdW50QmFsYW5jZShvdXRjb21lKQogICAgcmV0dXJuIHdhbGxldHMgPT09IG51bGwgPyBmYWlsdXJlKCdiYWQtcmVzcG9uc2UnKSA6IHsgb2s6IHRydWUsIGtpbmQ6ICdhY2NvdW50Jywgd2FsbGV0cyB9CiAgfQoKICBhc3luYyBmdW5jdGlvbiBhcGlLZXlRdWVyeSgpIHsKICAgIGNvbnN0IGF1dGggPSBvcHRpb25hbFNlcnZpY2UoJ2RlZXBzZWVrQXV0aCcpCiAgICBpZiAoYXV0aCA9PT0gdW5kZWZpbmVkIHx8IGF1dGggPT09IG51bGwgfHwgdHlwZW9mIGF1dGguYXV0aG9yaXplICE9PSAnZnVuY3Rpb24nKSB7CiAgICAgIHJldHVybiBmYWlsdXJlKCdzZXJ2aWNlLXVuYXZhaWxhYmxlJykKICAgIH0KICAgIGNvbnN0IGRvRmV0Y2ggPSBmZXRjaEltcGwgPz8gZ2xvYmFsVGhpcy5mZXRjaAogICAgaWYgKHR5cGVvZiBkb0ZldGNoICE9PSAnZnVuY3Rpb24nKSByZXR1cm4gZmFpbHVyZSgnc2VydmljZS11bmF2YWlsYWJsZScpCgogICAgY29uc3QgeyByZXF1ZXN0VGltZW91dE1zIH0gPSBvcHRpb25zKCkKICAgIGNvbnN0IGNvbnRyb2xsZXIgPSBuZXcgQWJvcnRDb250cm9sbGVyKCkKICAgIGNvbnN0IHRpbWVyID0gc2V0VGltZW91dCgoKSA9PiBjb250cm9sbGVyLmFib3J0KCksIHJlcXVlc3RUaW1lb3V0TXMpCiAgICB0cnkgewogICAgICBjb25zdCBhdXRob3JpemF0aW9uID0gYXdhaXQgYXV0aC5hdXRob3JpemUoewogICAgICAgIGNvbnN1bWVyOiAnZGVlcHNlZWstYmFsYW5jZScsCiAgICAgICAgYWNjZXB0czogWydhcGkta2V5J10sCiAgICAgICAgYmlsbGluZzogJ2FwaS1rZXknLAogICAgICAgIGRlc3RpbmF0aW9uOiB7IHBhdGg6ICcvdXNlci9iYWxhbmNlJyB9LAogICAgICB9LCBjb250cm9sbGVyLnNpZ25hbCkKICAgICAgaWYgKGF1dGhvcml6YXRpb24gPT09IHVuZGVmaW5lZCkgcmV0dXJuIGZhaWx1cmUoJ25vLWtleScpCgogICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGRvRmV0Y2goYXV0aG9yaXphdGlvbi5lbmRwb2ludCwgewogICAgICAgIG1ldGhvZDogJ0dFVCcsCiAgICAgICAgaGVhZGVyczogeyBhY2NlcHQ6ICdhcHBsaWNhdGlvbi9qc29uJywgLi4uYXV0aG9yaXphdGlvbi5oZWFkZXJzIH0sCiAgICAgICAgcmVkaXJlY3Q6ICdlcnJvcicsCiAgICAgICAgc2lnbmFsOiBjb250cm9sbGVyLnNpZ25hbCwKICAgICAgfSkKICAgICAgaWYgKHJlc3BvbnNlLnN0YXR1cyA9PT0gNDAxIHx8IHJlc3BvbnNlLnN0YXR1cyA9PT0gNDAzKSByZXR1cm4gZmFpbHVyZSgndW5hdXRob3JpemVkJykKICAgICAgaWYgKHJlc3BvbnNlLnN0YXR1cyA9PT0gNDI5KSByZXR1cm4gZmFpbHVyZSgncmF0ZS1saW1pdGVkJykKICAgICAgaWYgKCFyZXNwb25zZS5vaykgcmV0dXJuIGZhaWx1cmUoJ2h0dHAtZXJyb3InLCB7IHN0YXR1czogcmVzcG9uc2Uuc3RhdHVzIH0pCgogICAgICBsZXQgcGF5bG9hZAogICAgICB0cnkgewogICAgICAgIHBheWxvYWQgPSBhd2FpdCByZXNwb25zZS5qc29uKCkKICAgICAgfSBjYXRjaCB7CiAgICAgICAgcmV0dXJuIGZhaWx1cmUoJ2JhZC1yZXNwb25zZScpCiAgICAgIH0KICAgICAgY29uc3Qgd2FsbGV0cyA9IG5vcm1hbGl6ZUFwaUtleUJhbGFuY2UocGF5bG9hZCkKICAgICAgaWYgKHdhbGxldHMgPT09IG51bGwpIHJldHVybiBmYWlsdXJlKCdiYWQtcmVzcG9uc2UnKQogICAgICAvLyBEZWVwU2VlaydzIGBpc19hdmFpbGFibGVgIHNheXMgd2hldGhlciB0aGUgYmFsYW5jZSBjYW4gc3RpbGwgZnVuZCBBUEkKICAgICAgLy8gY2FsbHMuIEtlZXAgaXQgc28gdGhlIHBpbGwgY2FuIHdhcm4gb24gaW5zdWZmaWNpZW50IGJhbGFuY2Ugd2l0aG91dAogICAgICAvLyBoaWRpbmcgdGhlIGFtb3VudC4gQSBwYXlsb2FkIHdpdGhvdXQgdGhlIGZsYWcgaXMgdHJlYXRlZCBhcyBhdmFpbGFibGUuCiAgICAgIHJldHVybiB7IG9rOiB0cnVlLCBraW5kOiAnYXBpLWtleScsIHdhbGxldHMsIGF2YWlsYWJsZTogcGF5bG9hZC5pc19hdmFpbGFibGUgIT09IGZhbHNlIH0KICAgIH0gY2F0Y2ggKGVycm9yKSB7CiAgICAgIHJldHVybiBjb250cm9sbGVyLnNpZ25hbC5hYm9ydGVkCiAgICAgICAgPyBmYWlsdXJlKCd0aW1lb3V0JykKICAgICAgICA6IGZhaWx1cmUoJ25ldHdvcmsnLCB7IGRldGFpbDogZm9ybWF0RXJyb3JEZXRhaWwoZXJyb3IpIH0pCiAgICB9IGZpbmFsbHkgewogICAgICBjbGVhclRpbWVvdXQodGltZXIpCiAgICB9CiAgfQoKICBhc3luYyBmdW5jdGlvbiBleGVjdXRlKHByb3ZpZGVyLCBsb2NhbGUpIHsKICAgIGNvbnN0IGtpbmQgPSBQUk9WSURFUl9LSU5EU1twcm92aWRlcl0KICAgIGNvbnN0IG91dGNvbWUgPSBraW5kID09PSAnYWNjb3VudCcgPyBhd2FpdCBhY2NvdW50UXVlcnkobG9jYWxlKSA6IGF3YWl0IGFwaUtleVF1ZXJ5KCkKICAgIHJldHVybiB7IC4uLm91dGNvbWUsIHByb3ZpZGVyLCBmZXRjaGVkQXQ6IERhdGUubm93KCkgfQogIH0KCiAgLyoqCiAgICogUmVhZCB0aGUgYmFsYW5jZSBmb3Igb25lIGVsaWdpYmxlIHByb3ZpZGVyLiBDb25jdXJyZW50IGFza3Mgc2hhcmUgYQogICAqIHJlcXVlc3QgYW5kIGV2ZXJ5IG91dGNvbWUgaXMgY2FjaGVkIGZvciBhIHZlcnkgc2hvcnQgaW50ZXJ2YWwsIHNvIHNldmVyYWwKICAgKiBtb3VudGVkIHBpbGxzIGNhbm5vdCBtdWx0aXBseSBhIHBsYXRmb3JtIGNhbGwuCiAgICogQHBhcmFtIHtzdHJpbmd9IHByb3ZpZGVyIG1vZGVsIHJvdXRlIGlkCiAgICogQHBhcmFtIHtzdHJpbmd9IGxvY2FsZSBhY3RpdmUgVUkgbGFuZ3VhZ2UKICAgKiBAcmV0dXJucyB7UHJvbWlzZTxvYmplY3Q+fSBgeyBvazogdHJ1ZSwgcHJvdmlkZXIsIGtpbmQsIHdhbGxldHMsIGZldGNoZWRBdCB9YCBvciBgeyBvazogZmFsc2UsIHByb3ZpZGVyLCBlcnJvciwgZmV0Y2hlZEF0IH1gCiAgICovCiAgYXN5bmMgZnVuY3Rpb24gcXVlcnkocHJvdmlkZXIsIGxvY2FsZSkgewogICAgaWYgKCFPYmplY3QucHJvdG90eXBlLmhhc093blByb3BlcnR5LmNhbGwoUFJPVklERVJfS0lORFMsIHByb3ZpZGVyKSkgewogICAgICByZXR1cm4geyAuLi5mYWlsdXJlKCd1bnN1cHBvcnRlZC1wcm92aWRlcicpLCBwcm92aWRlciwgZmV0Y2hlZEF0OiBEYXRlLm5vdygpIH0KICAgIH0KICAgIGNvbnN0IG5vdyA9IERhdGUubm93KCkKICAgIGNvbnN0IGNhY2hlZCA9IGNhY2hlLmdldChwcm92aWRlcikKICAgIGlmIChjYWNoZWQgIT09IHVuZGVmaW5lZCAmJiBjYWNoZWQuZXhwaXJlc0F0ID4gbm93KSByZXR1cm4gY2FjaGVkLnZhbHVlCiAgICBjb25zdCBwZW5kaW5nID0gaW5mbGlnaHQuZ2V0KHByb3ZpZGVyKQogICAgaWYgKHBlbmRpbmcgIT09IHVuZGVmaW5lZCkgcmV0dXJuIHBlbmRpbmcKCiAgICBjb25zdCB0YXNrID0gZXhlY3V0ZShwcm92aWRlciwgbG9jYWxlKQogICAgICAuY2F0Y2goKCkgPT4gKHsgLi4uZmFpbHVyZSgnaW50ZXJuYWwtZXJyb3InKSwgcHJvdmlkZXIsIGZldGNoZWRBdDogRGF0ZS5ub3coKSB9KSkKICAgICAgLnRoZW4oKHJlc3VsdCkgPT4gewogICAgICAgIGxvZ0ZhaWx1cmUobG9nLCByZXN1bHQpCiAgICAgICAgY2FjaGUuc2V0KHByb3ZpZGVyLCB7IHZhbHVlOiByZXN1bHQsIGV4cGlyZXNBdDogRGF0ZS5ub3coKSArIG9wdGlvbnMoKS5jYWNoZU1zIH0pCiAgICAgICAgcmV0dXJuIHJlc3VsdAogICAgICB9KQogICAgICAuZmluYWxseSgoKSA9PiB7IGluZmxpZ2h0LmRlbGV0ZShwcm92aWRlcikgfSkKICAgIGluZmxpZ2h0LnNldChwcm92aWRlciwgdGFzaykKICAgIHJldHVybiB0YXNrCiAgfQoKICByZXR1cm4geyBxdWVyeSB9Cn0K
+/**
+ * Host-side balance lookups for the two official DeepSeek routes.
+ *
+ * - deepseek-account: the wallet the signed-in DeepSeek account already exposes
+ *   through `ctx.deepseekAccount.getBalance` (recharge + bonus wallets).
+ * - deepseek-official: the official API's `/user/balance` endpoint, authorized
+ *   through `ctx.deepseekAuth` with the same API key the model route uses.
+ *
+ * Credentials never leave the Host: the client only receives normalized
+ * currency amounts and an error code.
+ */
+import {
+  PROVIDER_KINDS,
+  normalizeAccountBalance,
+  normalizeApiKeyBalance,
+} from './balance.js'
+import { createDebugLogger, formatErrorDetail } from './debug-log.js'
+
+const TIMEOUT = Symbol('timeout')
+const DEFAULT_TIMEOUT_MS = 15_000
+const DEFAULT_CACHE_MS = 1_500
+
+/** Transient outcomes worth keeping for post-mortem diagnosis. */
+const LOG_CODES = new Set(['network', 'timeout', 'http-error', 'bad-response', 'internal-error'])
+
+function failure(code, extra) {
+  return { ok: false, error: { code, ...extra } }
+}
+
+/**
+ * Append a transient failure to the debug log. Configuration outcomes
+ * (signed-out, no-key, unauthorized, rate-limited, service-unavailable) are
+ * skipped on purpose: they repeat on every refresh and would flood the file.
+ * @param {{ log: (entry: object) => unknown }} debugLog
+ * @param {object} result one balance snapshot outcome
+ */
+function logFailure(debugLog, result) {
+  if (result === null || typeof result !== 'object' || result.ok !== false) return
+  const error = typeof result.error === 'object' && result.error !== null ? result.error : {}
+  const code = typeof error.code === 'string' ? error.code : 'unknown'
+  if (!LOG_CODES.has(code)) return
+  const entry = {
+    at: new Date(Number(result.fetchedAt) || Date.now()).toISOString(),
+    provider: typeof result.provider === 'string' ? result.provider : '',
+    code,
+  }
+  if (error.status !== undefined && error.status !== null) entry.status = String(error.status)
+  if (typeof error.detail === 'string' && error.detail !== '') entry.detail = error.detail
+  void Promise.resolve(debugLog.log(entry)).catch(() => {})
+}
+
+function timeoutAfter(promise, ms) {
+  let timer
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(TIMEOUT), ms)
+  })
+  return Promise.race([Promise.resolve(promise), timeout]).finally(() => clearTimeout(timer))
+}
+
+function cleanLocale(locale) {
+  return typeof locale === 'string' && /^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$/.test(locale) && locale.length <= 35
+    ? locale
+    : 'en'
+}
+
+/**
+ * Create the coalescing, short-lived-cached balance query service.
+ * @param {import('@deepseek-ai/cordis').Context} ctx Host context; optional services are read with ctx.get
+ * @param {() => { requestTimeoutMs?: number, cacheMs?: number }} getOptions
+ * @param {typeof fetch} [fetchImpl] test seam; defaults to the current global fetch
+ * @param {{ log: (entry: object) => unknown }} [debugLog] test seam; defaults to the rotating debug.log file logger
+ */
+export function createBalanceService(ctx, getOptions, fetchImpl, debugLog) {
+  const log = debugLog !== null && typeof debugLog === 'object' && typeof debugLog.log === 'function'
+    ? debugLog
+    : createDebugLogger()
+  const cache = new Map()
+  const inflight = new Map()
+
+  const options = () => {
+    const value = getOptions?.() ?? {}
+    const timeout = Number(value.requestTimeoutMs)
+    const cacheMs = Number(value.cacheMs)
+    return {
+      requestTimeoutMs: Number.isFinite(timeout) && timeout > 0 ? Math.min(timeout, 120_000) : DEFAULT_TIMEOUT_MS,
+      cacheMs: Number.isFinite(cacheMs) && cacheMs >= 0 ? Math.min(cacheMs, 60_000) : DEFAULT_CACHE_MS,
+    }
+  }
+
+  const optionalService = (name) => {
+    try {
+      return typeof ctx.get === 'function' ? ctx.get(name) : ctx[name]
+    } catch {
+      return undefined
+    }
+  }
+
+  async function accountQuery(locale) {
+    const account = optionalService('deepseekAccount')
+    if (account === undefined || account === null || typeof account.getBalance !== 'function') {
+      return failure('service-unavailable')
+    }
+    const { requestTimeoutMs } = options()
+    const metadata = {
+      version: '1.0.0',
+      locale: cleanLocale(locale),
+      timezoneOffsetSeconds: -new Date().getTimezoneOffset() * 60,
+    }
+    let outcome
+    try {
+      outcome = await timeoutAfter(account.getBalance(metadata), requestTimeoutMs)
+    } catch (error) {
+      return error === TIMEOUT
+        ? failure('timeout')
+        : failure('network', { detail: formatErrorDetail(error) })
+    }
+    if (outcome === null) return failure('signed-out')
+    if (outcome === undefined || typeof outcome !== 'object' || outcome.status !== 'ready') return failure('unavailable')
+    const wallets = normalizeAccountBalance(outcome)
+    return wallets === null ? failure('bad-response') : { ok: true, kind: 'account', wallets }
+  }
+
+  async function apiKeyQuery() {
+    const auth = optionalService('deepseekAuth')
+    if (auth === undefined || auth === null || typeof auth.authorize !== 'function') {
+      return failure('service-unavailable')
+    }
+    const doFetch = fetchImpl ?? globalThis.fetch
+    if (typeof doFetch !== 'function') return failure('service-unavailable')
+
+    const { requestTimeoutMs } = options()
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), requestTimeoutMs)
+    try {
+      const authorization = await auth.authorize({
+        consumer: 'deepseek-balance',
+        accepts: ['api-key'],
+        billing: 'api-key',
+        destination: { path: '/user/balance' },
+      }, controller.signal)
+      if (authorization === undefined) return failure('no-key')
+
+      const response = await doFetch(authorization.endpoint, {
+        method: 'GET',
+        headers: { accept: 'application/json', ...authorization.headers },
+        redirect: 'error',
+        signal: controller.signal,
+      })
+      if (response.status === 401 || response.status === 403) return failure('unauthorized')
+      if (response.status === 429) return failure('rate-limited')
+      if (!response.ok) return failure('http-error', { status: response.status })
+
+      let payload
+      try {
+        payload = await response.json()
+      } catch {
+        return failure('bad-response')
+      }
+      const wallets = normalizeApiKeyBalance(payload)
+      if (wallets === null) return failure('bad-response')
+      // DeepSeek's `is_available` says whether the balance can still fund API
+      // calls. Keep it so the pill can warn on insufficient balance without
+      // hiding the amount. A payload without the flag is treated as available.
+      return { ok: true, kind: 'api-key', wallets, available: payload.is_available !== false }
+    } catch (error) {
+      return controller.signal.aborted
+        ? failure('timeout')
+        : failure('network', { detail: formatErrorDetail(error) })
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  async function execute(provider, locale) {
+    const kind = PROVIDER_KINDS[provider]
+    const outcome = kind === 'account' ? await accountQuery(locale) : await apiKeyQuery()
+    return { ...outcome, provider, fetchedAt: Date.now() }
+  }
+
+  /**
+   * Read the balance for one eligible provider. Concurrent asks share a
+   * request and every outcome is cached for a very short interval, so several
+   * mounted pills cannot multiply a platform call.
+   * @param {string} provider model route id
+   * @param {string} locale active UI language
+   * @returns {Promise<object>} `{ ok: true, provider, kind, wallets, fetchedAt }` or `{ ok: false, provider, error, fetchedAt }`
+   */
+  async function query(provider, locale) {
+    if (!Object.prototype.hasOwnProperty.call(PROVIDER_KINDS, provider)) {
+      return { ...failure('unsupported-provider'), provider, fetchedAt: Date.now() }
+    }
+    const now = Date.now()
+    const cached = cache.get(provider)
+    if (cached !== undefined && cached.expiresAt > now) return cached.value
+    const pending = inflight.get(provider)
+    if (pending !== undefined) return pending
+
+    const task = execute(provider, locale)
+      .catch(() => ({ ...failure('internal-error'), provider, fetchedAt: Date.now() }))
+      .then((result) => {
+        logFailure(log, result)
+        cache.set(provider, { value: result, expiresAt: Date.now() + options().cacheMs })
+        return result
+      })
+      .finally(() => { inflight.delete(provider) })
+    inflight.set(provider, task)
+    return task
+  }
+
+  return { query }
+}

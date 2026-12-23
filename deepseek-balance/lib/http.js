@@ -1,1 +1,63 @@
-LyoqCiAqIE93bmVyLW9ubHkgSFRUUCBzdXJmYWNlIGZvciB0aGUgYmFsYW5jZSBwaWxsLgogKgogKiBUaGUgcm91dGUgYW5zd2VycyBzYW1lLW9yaWdpbiBwYWdlIGZldGNoZXMgdGhhdCBhbHJlYWR5IHBhc3NlZCB0aGUgSG9zdCdzCiAqIGF1dGhlbnRpY2F0ZWQgcm91dGUgYWRtaXNzaW9uLiBCYWxhbmNlIGlzIGZpbmFuY2lhbCBwcm9maWxlIGRhdGEsIHNvIHRoZQogKiBoYW5kbGVyIGFkZGl0aW9uYWxseSByZWZ1c2VzIGV2ZXJ5IG5vbi1vd25lciBQZWVyIChmb3IgZXhhbXBsZSBMaXZlU2hhcmUKICogdmlld2VycykgYmVmb3JlIHJlYWRpbmcgYSB3YWxsZXQuCiAqLwppbXBvcnQgeyBQUk9WSURFUl9LSU5EUyB9IGZyb20gJy4vYmFsYW5jZS5qcycKCmV4cG9ydCBmdW5jdGlvbiBzZW5kSnNvbihyZXMsIHN0YXR1cywgcGF5bG9hZCkgewogIHJlcy5zdGF0dXNDb2RlID0gc3RhdHVzCiAgcmVzLnNldEhlYWRlcignY29udGVudC10eXBlJywgJ2FwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgnKQogIHJlcy5zZXRIZWFkZXIoJ2NhY2hlLWNvbnRyb2wnLCAnbm8tc3RvcmUnKQogIHJlcy5zZXRIZWFkZXIoJ3gtY29udGVudC10eXBlLW9wdGlvbnMnLCAnbm9zbmlmZicpCiAgcmVzLmVuZChKU09OLnN0cmluZ2lmeShwYXlsb2FkKSkKfQoKLyoqCiAqIEBwYXJhbSB7UmV0dXJuVHlwZTxpbXBvcnQoJy4vc2VydmljZS5qcycpLmNyZWF0ZUJhbGFuY2VTZXJ2aWNlPn0gc2VydmljZQogKiBAcGFyYW0ge3sgcXVlcnk6ICgpID0+IFByb21pc2U8dW5rbm93bj4gfSB8IG51bGwgfCB1bmRlZmluZWR9IFt1c2FnZVNlcnZpY2VdCiAqIEBwYXJhbSB7eyBxdWVyeTogKHNlc3Npb25JZDogc3RyaW5nKSA9PiBQcm9taXNlPHVua25vd24+IH0gfCBudWxsIHwgdW5kZWZpbmVkfSBbc2Vzc2lvbkNvc3RTZXJ2aWNlXQogKi8KZXhwb3J0IGZ1bmN0aW9uIGNyZWF0ZUJhbGFuY2VIdHRwSGFuZGxlcihzZXJ2aWNlLCB1c2FnZVNlcnZpY2UsIHNlc3Npb25Db3N0U2VydmljZSkgewogIHJldHVybiBhc3luYyAocmVxLCByZXMsIHBlZXIpID0+IHsKICAgIGlmIChwZWVyPy5wcmluY2lwYWw/LmtpbmQgIT09ICdvd25lcicpIHsKICAgICAgc2VuZEpzb24ocmVzLCA0MDMsIHsgb2s6IGZhbHNlLCBlcnJvcjogeyBjb2RlOiAnZm9yYmlkZGVuJyB9IH0pCiAgICAgIHJldHVybgogICAgfQogICAgaWYgKHJlcS5tZXRob2QgIT09ICdHRVQnKSB7CiAgICAgIHJlcy5zdGF0dXNDb2RlID0gNDA1CiAgICAgIHJlcy5zZXRIZWFkZXIoJ2FsbG93JywgJ0dFVCcpCiAgICAgIHJlcy5lbmQoKQogICAgICByZXR1cm4KICAgIH0KICAgIGxldCB1cmwKICAgIHRyeSB7CiAgICAgIHVybCA9IG5ldyBVUkwoU3RyaW5nKHJlcS51cmwgPz8gJycpLCAnaHR0cDovL2xvY2FsaG9zdCcpCiAgICB9IGNhdGNoIHsKICAgICAgc2VuZEpzb24ocmVzLCA0MDAsIHsgb2s6IGZhbHNlLCBlcnJvcjogeyBjb2RlOiAnYmFkLXJlcXVlc3QnIH0gfSkKICAgICAgcmV0dXJuCiAgICB9CiAgICBjb25zdCBwcm92aWRlciA9IHVybC5zZWFyY2hQYXJhbXMuZ2V0KCdwcm92aWRlcicpID8/ICcnCiAgICBpZiAoIU9iamVjdC5wcm90b3R5cGUuaGFzT3duUHJvcGVydHkuY2FsbChQUk9WSURFUl9LSU5EUywgcHJvdmlkZXIpKSB7CiAgICAgIHNlbmRKc29uKHJlcywgNDAwLCB7IG9rOiBmYWxzZSwgcHJvdmlkZXIsIGVycm9yOiB7IGNvZGU6ICd1bnN1cHBvcnRlZC1wcm92aWRlcicgfSB9KQogICAgICByZXR1cm4KICAgIH0KICAgIGNvbnN0IGxvY2FsZSA9IFN0cmluZyh1cmwuc2VhcmNoUGFyYW1zLmdldCgnbG9jYWxlJykgPz8gJ2VuJykuc2xpY2UoMCwgMzUpCiAgICBjb25zdCBzZXNzaW9uSWQgPSB1cmwuc2VhcmNoUGFyYW1zLmdldCgnc2Vzc2lvbklkJykgPz8gJycKICAgIGNvbnN0IHNlc3Npb25Db3N0VGFzayA9IHNlc3Npb25JZCAhPT0gJycgJiYgc2Vzc2lvbkNvc3RTZXJ2aWNlICYmIHR5cGVvZiBzZXNzaW9uQ29zdFNlcnZpY2UucXVlcnkgPT09ICdmdW5jdGlvbicKICAgICAgPyBzZXNzaW9uQ29zdFNlcnZpY2UucXVlcnkoc2Vzc2lvbklkKQogICAgICA6IFByb21pc2UucmVzb2x2ZShudWxsKQogICAgY29uc3QgdXNhZ2VUYXNrID0gdXNhZ2VTZXJ2aWNlICYmIHR5cGVvZiB1c2FnZVNlcnZpY2UucXVlcnkgPT09ICdmdW5jdGlvbicKICAgICAgPyB1c2FnZVNlcnZpY2UucXVlcnkoKQogICAgICA6IFByb21pc2UucmVzb2x2ZShudWxsKQogICAgY29uc3QgW2JhbGFuY2UsIHVzYWdlLCBzZXNzaW9uQ29zdF0gPSBhd2FpdCBQcm9taXNlLmFsbFNldHRsZWQoW3NlcnZpY2UucXVlcnkocHJvdmlkZXIsIGxvY2FsZSksIHVzYWdlVGFzaywgc2Vzc2lvbkNvc3RUYXNrXSkKICAgIGNvbnN0IHJlc3VsdCA9IGJhbGFuY2Uuc3RhdHVzID09PSAnZnVsZmlsbGVkJwogICAgICA/IGJhbGFuY2UudmFsdWUKICAgICAgOiB7IG9rOiBmYWxzZSwgcHJvdmlkZXIsIGZldGNoZWRBdDogRGF0ZS5ub3coKSwgZXJyb3I6IHsgY29kZTogJ2ludGVybmFsLWVycm9yJyB9IH0KICAgIGNvbnN0IHRvZGF5VXNlZCA9IHVzYWdlLnN0YXR1cyA9PT0gJ2Z1bGZpbGxlZCcgPyB1c2FnZS52YWx1ZSA6IG51bGwKICAgIHNlbmRKc29uKHJlcywgMjAwLCB7IC4uLnJlc3VsdCwgdG9kYXlVc2VkLCBzZXNzaW9uQ29zdDogc2Vzc2lvbkNvc3Quc3RhdHVzID09PSAnZnVsZmlsbGVkJyA/IHNlc3Npb25Db3N0LnZhbHVlIDogbnVsbCB9KQogIH0KfQo=
+/**
+ * Owner-only HTTP surface for the balance pill.
+ *
+ * The route answers same-origin page fetches that already passed the Host's
+ * authenticated route admission. Balance is financial profile data, so the
+ * handler additionally refuses every non-owner Peer (for example LiveShare
+ * viewers) before reading a wallet.
+ */
+import { PROVIDER_KINDS } from './balance.js'
+
+export function sendJson(res, status, payload) {
+  res.statusCode = status
+  res.setHeader('content-type', 'application/json; charset=utf-8')
+  res.setHeader('cache-control', 'no-store')
+  res.setHeader('x-content-type-options', 'nosniff')
+  res.end(JSON.stringify(payload))
+}
+
+/**
+ * @param {ReturnType<import('./service.js').createBalanceService>} service
+ * @param {{ query: () => Promise<unknown> } | null | undefined} [usageService]
+ * @param {{ query: (sessionId: string) => Promise<unknown> } | null | undefined} [sessionCostService]
+ */
+export function createBalanceHttpHandler(service, usageService, sessionCostService) {
+  return async (req, res, peer) => {
+    if (peer?.principal?.kind !== 'owner') {
+      sendJson(res, 403, { ok: false, error: { code: 'forbidden' } })
+      return
+    }
+    if (req.method !== 'GET') {
+      res.statusCode = 405
+      res.setHeader('allow', 'GET')
+      res.end()
+      return
+    }
+    let url
+    try {
+      url = new URL(String(req.url ?? ''), 'http://localhost')
+    } catch {
+      sendJson(res, 400, { ok: false, error: { code: 'bad-request' } })
+      return
+    }
+    const provider = url.searchParams.get('provider') ?? ''
+    if (!Object.prototype.hasOwnProperty.call(PROVIDER_KINDS, provider)) {
+      sendJson(res, 400, { ok: false, provider, error: { code: 'unsupported-provider' } })
+      return
+    }
+    const locale = String(url.searchParams.get('locale') ?? 'en').slice(0, 35)
+    const sessionId = url.searchParams.get('sessionId') ?? ''
+    const sessionCostTask = sessionId !== '' && sessionCostService && typeof sessionCostService.query === 'function'
+      ? sessionCostService.query(sessionId)
+      : Promise.resolve(null)
+    const usageTask = usageService && typeof usageService.query === 'function'
+      ? usageService.query()
+      : Promise.resolve(null)
+    const [balance, usage, sessionCost] = await Promise.allSettled([service.query(provider, locale), usageTask, sessionCostTask])
+    const result = balance.status === 'fulfilled'
+      ? balance.value
+      : { ok: false, provider, fetchedAt: Date.now(), error: { code: 'internal-error' } }
+    const todayUsed = usage.status === 'fulfilled' ? usage.value : null
+    sendJson(res, 200, { ...result, todayUsed, sessionCost: sessionCost.status === 'fulfilled' ? sessionCost.value : null })
+  }
+}

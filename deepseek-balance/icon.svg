@@ -1,1 +1,11 @@
-PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZHNiLWNvaW4tZmlsbCIgeDE9IjkiIHkxPSI2IiB4Mj0iMjgiIHkyPSIzMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRjdEMzZEIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0UxQTIyRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMTgiIGN5PSIxOCIgcj0iMTMuNiIgZmlsbD0idXJsKCNkc2ItY29pbi1maWxsKSIgc3Ryb2tlPSIjQjE3QTFFIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogIDxjaXJjbGUgY3g9IjE4IiBjeT0iMTgiIHI9IjEwLjgiIHN0cm9rZT0iI0ZGRTZBNiIgc3Ryb2tlLXdpZHRoPSIxLjEiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTEyLjIgMTAuNiAxOCAxNy4ybDUuOC02LjZNMTggMTcuMnY4LjVNMTMuNSAxOC40aDlNMTMuNSAyMmg5IiBzdHJva2U9IiNGRkY4RTQiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dsb-coin-fill" x1="9" y1="6" x2="28" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7D36D"/>
+      <stop offset="1" stop-color="#E1A22F"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="13.6" fill="url(#dsb-coin-fill)" stroke="#B17A1E" stroke-width="1.6"/>
+  <circle cx="18" cy="18" r="10.8" stroke="#FFE6A6" stroke-width="1.1" opacity=".8"/>
+  <path d="M12.2 10.6 18 17.2l5.8-6.6M18 17.2v8.5M13.5 18.4h9M13.5 22h9" stroke="#FFF8E4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

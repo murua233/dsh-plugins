@@ -1,1 +1,82 @@
-LyoqCiAqIEFwcGVuZC1vbmx5IGRlYnVnIGxvZyBmb3IgdHJhbnNpZW50IGJhbGFuY2UtbG9va3VwIGZhaWx1cmVzLgogKgogKiBUaGUgZGVza3RvcCBob3N0IGRvZXMgbm90IHBlcnNpc3QgcGx1Z2luIGNvbnNvbGUgb3V0cHV0IHNvbWV3aGVyZSB1c2VycyBjYW4KICogaW5zcGVjdCBpdCwgc28gZmFpbGVkIGxvb2t1cHMgYXJlIGFwcGVuZGVkIHRvIGEgcGxhaW4tdGV4dCBmaWxlIG5leHQgdG8gdGhlCiAqIHBsdWdpbiBwYWNrYWdlOiB0aW1lc3RhbXAsIHByb3ZpZGVyLCBlcnJvciBjb2RlLCBIVFRQIHN0YXR1cyBhbmQgdGhlCiAqIGNvbm5lY3Rpb24tbGV2ZWwgZGV0YWlsIChlcnJubywgY2F1c2UgY29kZSwgbWVzc2FnZSkuIFRoZSBmaWxlIGlzIGNhcHBlZAogKiBhbmQgcm90YXRlZCBvbmNlOyBsb2dnaW5nIG11c3QgbmV2ZXIgYnJlYWsgYSBiYWxhbmNlIGxvb2t1cC4KICovCmltcG9ydCB7IGFwcGVuZEZpbGUsIHJlbmFtZSwgc3RhdCwgdW5saW5rIH0gZnJvbSAnbm9kZTpmcy9wcm9taXNlcycKaW1wb3J0IHBhdGggZnJvbSAnbm9kZTpwYXRoJwppbXBvcnQgeyBmaWxlVVJMVG9QYXRoIH0gZnJvbSAnbm9kZTp1cmwnCgpjb25zdCBNQVhfQllURVMgPSAyNTYgKiAxMDI0Cgpjb25zdCBQTFVHSU5fRElSID0gcGF0aC5yZXNvbHZlKHBhdGguZGlybmFtZShmaWxlVVJMVG9QYXRoKGltcG9ydC5tZXRhLnVybCkpLCAnLi4nKQoKLyoqIERlZmF1bHQgbG9nIGxvY2F0aW9uOiB0aGUgcGx1Z2luIHBhY2thZ2UgZGlyZWN0b3J5LCBlLmcuIGBEOlxEU0hcZHNoLWRlZXBzZWVrLWJhbGFuY2VcZGVidWcubG9nYC4gKi8KZXhwb3J0IGNvbnN0IERFRkFVTFRfTE9HX0ZJTEUgPSBwYXRoLmpvaW4oUExVR0lOX0RJUiwgJ2RlYnVnLmxvZycpCgpmdW5jdGlvbiBjbGVhbih2YWx1ZSkgewogIHJldHVybiB2YWx1ZS5yZXBsYWNlKC9ccysvZywgJyAnKS50cmltKCkuc2xpY2UoMCwgMzAwKQp9CgovKioKICogRXh0cmFjdCBhIHNob3J0LCBjcmVkZW50aWFsLWZyZWUgZGVzY3JpcHRpb24gb2YgYSB0aHJvd24gdmFsdWU6IGFuCiAqIGVycm5vLXN0eWxlIGNvZGUsIHRoZSBuZXN0ZWQgY2F1c2UncyBjb2RlL2Vycm5vL21lc3NhZ2UsIHRoZW4gdGhlIHBsYWluCiAqIG1lc3NhZ2UuIFdoaXRlc3BhY2UgaXMgY29sbGFwc2VkIGFuZCB0aGUgcmVzdWx0IGNhcHBlZCBhdCAzMDAgY2hhcnMuCiAqIEBwYXJhbSB7dW5rbm93bn0gZXJyb3IKICogQHJldHVybnMge3N0cmluZ30KICovCmV4cG9ydCBmdW5jdGlvbiBmb3JtYXRFcnJvckRldGFpbChlcnJvcikgewogIGlmIChlcnJvciA9PT0gbnVsbCB8fCBlcnJvciA9PT0gdW5kZWZpbmVkKSByZXR1cm4gJycKICBpZiAodHlwZW9mIGVycm9yICE9PSAnb2JqZWN0JykgcmV0dXJuIGNsZWFuKFN0cmluZyhlcnJvcikpCiAgY29uc3QgcGFydHMgPSBbXQogIGNvbnN0IHB1c2ggPSAodmFsdWUpID0+IHsKICAgIGlmICh0eXBlb2YgdmFsdWUgPT09ICdzdHJpbmcnICYmIHZhbHVlICE9PSAnJyAmJiAhcGFydHMuaW5jbHVkZXModmFsdWUpKSBwYXJ0cy5wdXNoKHZhbHVlKQogIH0KICBwdXNoKHR5cGVvZiBlcnJvci5jb2RlID09PSAnc3RyaW5nJyA/IGVycm9yLmNvZGUgOiBudWxsKQogIGNvbnN0IGNhdXNlID0gZXJyb3IuY2F1c2UKICBpZiAoY2F1c2UgIT09IG51bGwgJiYgdHlwZW9mIGNhdXNlID09PSAnb2JqZWN0JykgewogICAgcHVzaCh0eXBlb2YgY2F1c2UuY29kZSA9PT0gJ3N0cmluZycgPyBjYXVzZS5jb2RlIDogbnVsbCkKICAgIGlmICh0eXBlb2YgY2F1c2UuZXJybm8gPT09ICdudW1iZXInKSBwdXNoKGBlcnJubz0ke2NhdXNlLmVycm5vfWApCiAgICBwdXNoKHR5cGVvZiBjYXVzZS5tZXNzYWdlID09PSAnc3RyaW5nJyA/IGNhdXNlLm1lc3NhZ2UgOiBudWxsKQogIH0KICBwdXNoKHR5cGVvZiBlcnJvci5tZXNzYWdlID09PSAnc3RyaW5nJyA/IGVycm9yLm1lc3NhZ2UgOiBudWxsKQogIHJldHVybiBjbGVhbihwYXJ0cy5qb2luKCcgJykpCn0KCmZ1bmN0aW9uIGZvcm1hdExpbmUoZW50cnkpIHsKICBjb25zdCBmaWVsZHMgPSBbYGF0PSR7ZW50cnkuYXR9YCwgYHByb3ZpZGVyPSR7ZW50cnkucHJvdmlkZXJ9YCwgYGNvZGU9JHtlbnRyeS5jb2RlfWBdCiAgaWYgKGVudHJ5LnN0YXR1cykgZmllbGRzLnB1c2goYHN0YXR1cz0ke2VudHJ5LnN0YXR1c31gKQogIGlmIChlbnRyeS5kZXRhaWwpIGZpZWxkcy5wdXNoKGBkZXRhaWw9IiR7ZW50cnkuZGV0YWlsfSJgKQogIHJldHVybiBmaWVsZHMuam9pbignICcpCn0KCi8qKgogKiBDcmVhdGUgdGhlIHJvdGF0aW5nIGZpbGUgbG9nZ2VyLiBgbG9nYCBuZXZlciB0aHJvd3M6IGEgYnJva2VuIG9yIHVud3JpdGFibGUKICogbG9nIGZpbGUgbXVzdCBzdGF5IGludmlzaWJsZSB0byB0aGUgd2FsbGV0IFVJLgogKiBAcGFyYW0ge3N0cmluZ30gW2ZpbGVQYXRoXSBkZWZhdWx0cyB0byBERUZBVUxUX0xPR19GSUxFIChwbHVnaW4gZGlyZWN0b3J5KQogKiBAcGFyYW0ge3sgbWF4Qnl0ZXM/OiBudW1iZXIgfX0gW29wdGlvbnNdIHRlc3Qgc2VhbSBmb3IgdGhlIHJvdGF0aW9uIGNhcAogKi8KZXhwb3J0IGZ1bmN0aW9uIGNyZWF0ZURlYnVnTG9nZ2VyKGZpbGVQYXRoID0gREVGQVVMVF9MT0dfRklMRSwgb3B0aW9ucyA9IHt9KSB7CiAgY29uc3QgbWF4Qnl0ZXMgPSBOdW1iZXIob3B0aW9ucy5tYXhCeXRlcykgPiAwID8gTnVtYmVyKG9wdGlvbnMubWF4Qnl0ZXMpIDogTUFYX0JZVEVTCiAgcmV0dXJuIHsKICAgIHBhdGg6IGZpbGVQYXRoLAogICAgYXN5bmMgbG9nKGVudHJ5KSB7CiAgICAgIGlmIChlbnRyeSA9PT0gbnVsbCB8fCB0eXBlb2YgZW50cnkgIT09ICdvYmplY3QnKSByZXR1cm4KICAgICAgY29uc3QgbGluZSA9IGZvcm1hdExpbmUoZW50cnkpICsgJ1xuJwogICAgICB0cnkgewogICAgICAgIGNvbnN0IHNpemUgPSBhd2FpdCBzdGF0KGZpbGVQYXRoKS50aGVuKChzdCkgPT4gc3Quc2l6ZSkuY2F0Y2goKCkgPT4gMCkKICAgICAgICBpZiAoc2l6ZSA+IDAgJiYgc2l6ZSArIGxpbmUubGVuZ3RoID4gbWF4Qnl0ZXMpIHsKICAgICAgICAgIGF3YWl0IHVubGluayhmaWxlUGF0aCArICcuMScpLmNhdGNoKCgpID0+IHt9KQogICAgICAgICAgYXdhaXQgcmVuYW1lKGZpbGVQYXRoLCBmaWxlUGF0aCArICcuMScpCiAgICAgICAgfQogICAgICAgIGF3YWl0IGFwcGVuZEZpbGUoZmlsZVBhdGgsIGxpbmUsICd1dGY4JykKICAgICAgfSBjYXRjaCB7CiAgICAgICAgLy8gU3dhbGxvd2VkIG9uIHB1cnBvc2U7IHNlZSBtb2R1bGUgaGVhZGVyLgogICAgICB9CiAgICB9LAogIH0KfQ==
+/**
+ * Append-only debug log for transient balance-lookup failures.
+ *
+ * The desktop host does not persist plugin console output somewhere users can
+ * inspect it, so failed lookups are appended to a plain-text file next to the
+ * plugin package: timestamp, provider, error code, HTTP status and the
+ * connection-level detail (errno, cause code, message). The file is capped
+ * and rotated once; logging must never break a balance lookup.
+ */
+import { appendFile, rename, stat, unlink } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const MAX_BYTES = 256 * 1024
+
+const PLUGIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+
+/** Default log location: the plugin package directory, e.g. `D:\DSH\dsh-deepseek-balance\debug.log`. */
+export const DEFAULT_LOG_FILE = path.join(PLUGIN_DIR, 'debug.log')
+
+function clean(value) {
+  return value.replace(/\s+/g, ' ').trim().slice(0, 300)
+}
+
+/**
+ * Extract a short, credential-free description of a thrown value: an
+ * errno-style code, the nested cause's code/errno/message, then the plain
+ * message. Whitespace is collapsed and the result capped at 300 chars.
+ * @param {unknown} error
+ * @returns {string}
+ */
+export function formatErrorDetail(error) {
+  if (error === null || error === undefined) return ''
+  if (typeof error !== 'object') return clean(String(error))
+  const parts = []
+  const push = (value) => {
+    if (typeof value === 'string' && value !== '' && !parts.includes(value)) parts.push(value)
+  }
+  push(typeof error.code === 'string' ? error.code : null)
+  const cause = error.cause
+  if (cause !== null && typeof cause === 'object') {
+    push(typeof cause.code === 'string' ? cause.code : null)
+    if (typeof cause.errno === 'number') push(`errno=${cause.errno}`)
+    push(typeof cause.message === 'string' ? cause.message : null)
+  }
+  push(typeof error.message === 'string' ? error.message : null)
+  return clean(parts.join(' '))
+}
+
+function formatLine(entry) {
+  const fields = [`at=${entry.at}`, `provider=${entry.provider}`, `code=${entry.code}`]
+  if (entry.status) fields.push(`status=${entry.status}`)
+  if (entry.detail) fields.push(`detail="${entry.detail}"`)
+  return fields.join(' ')
+}
+
+/**
+ * Create the rotating file logger. `log` never throws: a broken or unwritable
+ * log file must stay invisible to the wallet UI.
+ * @param {string} [filePath] defaults to DEFAULT_LOG_FILE (plugin directory)
+ * @param {{ maxBytes?: number }} [options] test seam for the rotation cap
+ */
+export function createDebugLogger(filePath = DEFAULT_LOG_FILE, options = {}) {
+  const maxBytes = Number(options.maxBytes) > 0 ? Number(options.maxBytes) : MAX_BYTES
+  return {
+    path: filePath,
+    async log(entry) {
+      if (entry === null || typeof entry !== 'object') return
+      const line = formatLine(entry) + '\n'
+      try {
+        const size = await stat(filePath).then((st) => st.size).catch(() => 0)
+        if (size > 0 && size + line.length > maxBytes) {
+          await unlink(filePath + '.1').catch(() => {})
+          await rename(filePath, filePath + '.1')
+        }
+        await appendFile(filePath, line, 'utf8')
+      } catch {
+        // Swallowed on purpose; see module header.
+      }
+    },
+  }
+}

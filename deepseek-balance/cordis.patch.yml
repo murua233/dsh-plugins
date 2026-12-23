@@ -1,1 +1,3 @@
-LSBpbnNlcnQ6CiAgICAtIGlkOiBkZWVwc2Vlay1iYWxhbmNlCiAgICAgIG5hbWU6ICdAbG9jYWwvZGVlcHNlZWstYmFsYW5jZScK
+- insert:
+    - id: deepseek-balance
+      name: '@local/deepseek-balance'

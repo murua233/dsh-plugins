@@ -1,1 +1,285 @@
-LyoqCiAqIEhvc3Qtc2lkZSAidXNlZCB0b2RheSIgbG9va3VwIGZvciB0aGUgRGVlcFNlZWsgYmFsYW5jZSBwaWxsLgogKgogKiBVc2VzIHRoZSBwbGF0Zm9ybSBzZXNzaW9uIHRva2VuIGZyb20gYGN0eC5kZWVwc2Vla0FjY291bnQuZ2V0UGxhdGZvcm1TZXNzaW9uKClgCiAqIHRvIGZldGNoIHRoZSBvZmZpY2lhbCB1c2FnZSBleHBvcnQgKGAvYXBpL3YwL3VzYWdlL2V4cG9ydGApLCBhIFpJUCBvZgogKiBwZXItQVBJLWtleSBDU1ZzLCBhbmQgc3VtcyB0aGUgdG9rZW4gY2hhcmdlcyBmb3IgdGhlIGN1cnJlbnQgQmVpamluZy10aW1lCiAqIGJpbGxpbmcgZGF5IChEZWVwU2VlayBiaWxscyBpbiBCZWlqaW5nIHRpbWUpLiBUaGUgZ3JhbnQgaXMgcHJlc2VudGVkIHdpdGgKICogdGhlIHNhbWUgYHgtZHNoLWF1dGgtdG9rZW5gIGhlYWRlciB0aGUgb2ZmaWNpYWwgYWNjb3VudCBwbHVnaW4gdXNlczsgdGhlCiAqIHBsYXRmb3JtIGRvZXMgbm90IGFjY2VwdCBpdCBhcyBgQXV0aG9yaXphdGlvbjogQmVhcmVyYCBhbmQgYW5zd2VycyB3aXRoIGEKICogSlNPTiBgY29kZTogNDAwMDNgIGVudmVsb3BlIGluc3RlYWQgb2YgdGhlIFpJUC4gVGhlIGNyZWRlbnRpYWwgbmV2ZXIgbGVhdmVzCiAqIHRoZSBIb3N0IGFuZCB0aGUgY2xpZW50IG9ubHkgZXZlciBzZWVzIGFuIGFnZ3JlZ2F0ZWQgbnVtYmVyLgogKi8KaW1wb3J0IHsgaW5mbGF0ZVJhd1N5bmMgfSBmcm9tICdub2RlOnpsaWInCgpjb25zdCBUSU1FT1VUID0gU3ltYm9sKCd0aW1lb3V0JykKY29uc3QgREVGQVVMVF9USU1FT1VUX01TID0gMTVfMDAwCmNvbnN0IFVTQUdFX0NBQ0hFX01TID0gNjBfMDAwCmNvbnN0IFVTQUdFX0ZBSUxVUkVfQ0FDSEVfTVMgPSAxMF8wMDAKY29uc3QgQkVJSklOR19PRkZTRVRfTVMgPSA4ICogNjAgKiA2MCAqIDEwMDAKY29uc3QgUExBVEZPUk1fT1JJR0lOID0gJ2h0dHBzOi8vcGxhdGZvcm0uZGVlcHNlZWsuY29tJwpjb25zdCBVU0FHRV9FWFBPUlRfUEFUSCA9ICcvYXBpL3YwL3VzYWdlL2V4cG9ydCcKY29uc3QgVVNBR0VfUEFHRV9SRUZFUkVSID0gJ2h0dHBzOi8vcGxhdGZvcm0uZGVlcHNlZWsuY29tL3VzYWdlJwpjb25zdCBFWFBPUlRfVVNFUl9BR0VOVCA9ICdNb3ppbGxhLzUuMCAoV2luZG93cyBOVCAxMC4wOyBXaW42NDsgeDY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTIwLjAuMC4wIFNhZmFyaS81MzcuMzYnCmNvbnN0IE1BWF9FWFBPUlRfQllURVMgPSA4ICogMTAyNCAqIDEwMjQKY29uc3QgTUFYX1pJUF9FTlRSSUVTID0gMzIKY29uc3QgTUFYX1pJUF9PVVRQVVRfQllURVMgPSA4ICogMTAyNCAqIDEwMjQKY29uc3QgVE9LRU5fVFlQRVMgPSBuZXcgU2V0KFsnb3V0cHV0X3Rva2VucycsICdpbnB1dF9jYWNoZV9oaXRfdG9rZW5zJywgJ2lucHV0X2NhY2hlX21pc3NfdG9rZW5zJ10pCgpmdW5jdGlvbiBmYWlsdXJlKGNvZGUsIGV4dHJhKSB7CiAgcmV0dXJuIHsgb2s6IGZhbHNlLCBlcnJvcjogeyBjb2RlLCAuLi5leHRyYSB9IH0KfQoKZnVuY3Rpb24gdGltZW91dEFmdGVyKHByb21pc2UsIG1zKSB7CiAgbGV0IHRpbWVyID0gbnVsbAogIGNvbnN0IGd1YXJkID0gbmV3IFByb21pc2UoKHJlc29sdmUpID0+IHsKICAgIHRpbWVyID0gc2V0VGltZW91dCgoKSA9PiByZXNvbHZlKFRJTUVPVVQpLCBtcykKICB9KQogIHJldHVybiBQcm9taXNlLnJhY2UoW3Byb21pc2UsIGd1YXJkXSkuZmluYWxseSgoKSA9PiBjbGVhclRpbWVvdXQodGltZXIpKQp9CgovKioKICogVGhlIGN1cnJlbnQgQmVpamluZy10aW1lIGJpbGxpbmcgZGF5IGFzIGEgYFtzdGFydCwgZW5kKWAgVW5peC1zZWNvbmRzCiAqIHdpbmRvdy4gVGhlIGV4cG9ydCBlbmRwb2ludCBhY2NlcHRzIGhvdXItYWxpZ25lZCBib3VuZGFyaWVzLCBzbyBgZW5kYCBpcwogKiB0aGUgbmV4dCBob3VyIGJvdW5kYXJ5IGZyb20gbm93IChhdCBsZWFzdCBvbmUgaG91ciB3aWRlKS4KICovCmV4cG9ydCBmdW5jdGlvbiBiZWlqaW5nVG9kYXlXaW5kb3cobm93TXMpIHsKICBjb25zdCBkYXlTdGFydFV0Y01zID0gTWF0aC5mbG9vcigobm93TXMgKyBCRUlKSU5HX09GRlNFVF9NUykgLyA4Nl80MDBfMDAwKSAqIDg2XzQwMF8wMDAgLSBCRUlKSU5HX09GRlNFVF9NUwogIGNvbnN0IHN0YXJ0ID0gTWF0aC5mbG9vcihkYXlTdGFydFV0Y01zIC8gMTAwMCkKICBjb25zdCBlbmQgPSBNYXRoLm1heChNYXRoLmNlaWwobm93TXMgLyAzXzYwMF8wMDApICogMzYwMCwgc3RhcnQgKyAzNjAwKQogIHJldHVybiB7IHN0YXJ0LCBlbmQgfQp9CgpmdW5jdGlvbiBzcGxpdENzdkxpbmUobGluZSkgewogIGNvbnN0IGZpZWxkcyA9IFtdCiAgbGV0IGZpZWxkID0gJycKICBsZXQgcXVvdGVkID0gZmFsc2UKICBmb3IgKGxldCBpbmRleCA9IDA7IGluZGV4IDwgbGluZS5sZW5ndGg7IGluZGV4KyspIHsKICAgIGNvbnN0IGNoID0gbGluZVtpbmRleF0KICAgIGlmIChxdW90ZWQpIHsKICAgICAgaWYgKGNoID09PSAnIicpIHsKICAgICAgICBpZiAobGluZVtpbmRleCArIDFdID09PSAnIicpIHsKICAgICAgICAgIGZpZWxkICs9ICciJwogICAgICAgICAgaW5kZXgrKwogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICBxdW90ZWQgPSBmYWxzZQogICAgICAgIH0KICAgICAgfSBlbHNlIHsKICAgICAgICBmaWVsZCArPSBjaAogICAgICB9CiAgICB9IGVsc2UgaWYgKGNoID09PSAnIicpIHsKICAgICAgcXVvdGVkID0gdHJ1ZQogICAgfSBlbHNlIGlmIChjaCA9PT0gJywnKSB7CiAgICAgIGZpZWxkcy5wdXNoKGZpZWxkKQogICAgICBmaWVsZCA9ICcnCiAgICB9IGVsc2UgewogICAgICBmaWVsZCArPSBjaAogICAgfQogIH0KICBmaWVsZHMucHVzaChmaWVsZCkKICByZXR1cm4gZmllbGRzCn0KCi8qKgogKiBQYXJzZSB0aGUgdXNhZ2UgQ1NWIGludG8gYHsgdHlwZSwgYW1vdW50LCBwcmljZSB9YCByb3dzLCBvciBgbnVsbGAgd2hlbiB0aGUKICogaGVhZGVyIGRvZXMgbm90IGNhcnJ5IHRoZSBjb2x1bW5zIHRoaXMgbW9kdWxlIG5lZWRzLgogKi8KZXhwb3J0IGZ1bmN0aW9uIHBhcnNlVXNhZ2VDc3YodGV4dCkgewogIGNvbnN0IGxpbmVzID0gU3RyaW5nKHRleHQpLnNwbGl0KC9ccj9cbi8pCiAgbGV0IGhlYWRlckluZGV4ID0gLTEKICBmb3IgKGxldCBpbmRleCA9IDA7IGluZGV4IDwgbGluZXMubGVuZ3RoOyBpbmRleCsrKSB7CiAgICBpZiAobGluZXNbaW5kZXhdLnRyaW0oKSAhPT0gJycpIHsKICAgICAgaGVhZGVySW5kZXggPSBpbmRleAogICAgICBicmVhawogICAgfQogIH0KICBpZiAoaGVhZGVySW5kZXggPT09IC0xKSByZXR1cm4gbnVsbAogIGNvbnN0IGhlYWRlciA9IHNwbGl0Q3N2TGluZShsaW5lc1toZWFkZXJJbmRleF0pLm1hcCh2YWx1ZSA9PiB2YWx1ZS50cmltKCkpCiAgY29uc3QgdHlwZUluZGV4ID0gaGVhZGVyLmluZGV4T2YoJ3R5cGUnKQogIGNvbnN0IGFtb3VudEluZGV4ID0gaGVhZGVyLmluZGV4T2YoJ2Ftb3VudCcpCiAgY29uc3QgcHJpY2VJbmRleCA9IGhlYWRlci5pbmRleE9mKCdwcmljZScpCiAgaWYgKHR5cGVJbmRleCA8IDAgfHwgYW1vdW50SW5kZXggPCAwIHx8IHByaWNlSW5kZXggPCAwKSByZXR1cm4gbnVsbAogIGNvbnN0IHJvd3MgPSBbXQogIGZvciAobGV0IGluZGV4ID0gaGVhZGVySW5kZXggKyAxOyBpbmRleCA8IGxpbmVzLmxlbmd0aDsgaW5kZXgrKykgewogICAgY29uc3QgbGluZSA9IGxpbmVzW2luZGV4XQogICAgaWYgKGxpbmUudHJpbSgpID09PSAnJykgY29udGludWUKICAgIGNvbnN0IGZpZWxkcyA9IHNwbGl0Q3N2TGluZShsaW5lKQogICAgY29uc3QgdHlwZSA9IHR5cGVvZiBmaWVsZHNbdHlwZUluZGV4XSA9PT0gJ3N0cmluZycgPyBmaWVsZHNbdHlwZUluZGV4XS50cmltKCkgOiAnJwogICAgY29uc3QgYW1vdW50ID0gTnVtYmVyKGZpZWxkc1thbW91bnRJbmRleF0pCiAgICBjb25zdCBwcmljZSA9IE51bWJlcihmaWVsZHNbcHJpY2VJbmRleF0pCiAgICBpZiAodHlwZSA9PT0gJycgfHwgIU51bWJlci5pc0Zpbml0ZShhbW91bnQpIHx8ICFOdW1iZXIuaXNGaW5pdGUocHJpY2UpKSBjb250aW51ZQogICAgcm93cy5wdXNoKHsgdHlwZSwgYW1vdW50LCBwcmljZSB9KQogIH0KICByZXR1cm4gcm93cwp9CgovKiogU3VtIGBwcmljZSDDlyBhbW91bnRgIG92ZXIgdGhlIHRva2VuIHVzYWdlIHR5cGVzIG9ubHkuICovCmV4cG9ydCBmdW5jdGlvbiBzdW1Ub2tlbkNvc3Qocm93cykgewogIGxldCBjb3N0ID0gMAogIGZvciAoY29uc3Qgcm93IG9mIHJvd3MpIHsKICAgIGlmICghVE9LRU5fVFlQRVMuaGFzKHJvdy50eXBlKSkgY29udGludWUKICAgIGNvc3QgKz0gcm93LnByaWNlICogcm93LmFtb3VudAogIH0KICByZXR1cm4gTWF0aC5yb3VuZChjb3N0ICogMWU2KSAvIDFlNgp9CgpmdW5jdGlvbiBmaW5kRW9jZChidWZmZXIpIHsKICBjb25zdCBtaW4gPSBNYXRoLm1heCgwLCBidWZmZXIubGVuZ3RoIC0gNjVfNTU3KQogIGZvciAobGV0IGluZGV4ID0gYnVmZmVyLmxlbmd0aCAtIDIyOyBpbmRleCA+PSBtaW47IGluZGV4LS0pIHsKICAgIGlmIChidWZmZXIucmVhZFVJbnQzMkxFKGluZGV4KSA9PT0gMHgwNjA1NGI1MCkgcmV0dXJuIGluZGV4CiAgfQogIHJldHVybiAtMQp9CgovKioKICogRXh0cmFjdCB0aGUgZmlyc3QgQ1NWIGVudHJ5IHdob3NlIG5hbWUgcGFzc2VzIGBuYW1lVGVzdGAgZnJvbSBhIFpJUCBidWZmZXIuCiAqIFN1cHBvcnRzIHN0b3JlZCAoMCkgYW5kIGRlZmxhdGUgKDgpIGVudHJpZXM7IHJldHVybnMgYG51bGxgIHdoZW4gbm90aGluZwogKiBtYXRjaGVzIG9yIHRoZSBhcmNoaXZlIGlzIG1hbGZvcm1lZCBvciBvdmVyIGJ1ZGdldC4KICovCmV4cG9ydCBmdW5jdGlvbiBleHRyYWN0Rmlyc3RDc3ZFbnRyeShidWZmZXIsIG5hbWVUZXN0KSB7CiAgaWYgKCFCdWZmZXIuaXNCdWZmZXIoYnVmZmVyKSB8fCBidWZmZXIubGVuZ3RoIDwgMjIpIHJldHVybiBudWxsCiAgY29uc3QgZW9jZCA9IGZpbmRFb2NkKGJ1ZmZlcikKICBpZiAoZW9jZCA9PT0gLTEpIHJldHVybiBudWxsCiAgY29uc3QgZW50cnlDb3VudCA9IGJ1ZmZlci5yZWFkVUludDE2TEUoZW9jZCArIDEwKQogIGNvbnN0IGRpcmVjdG9yeU9mZnNldCA9IGJ1ZmZlci5yZWFkVUludDMyTEUoZW9jZCArIDE2KQogIGlmIChkaXJlY3RvcnlPZmZzZXQgKyA0NiA+IGJ1ZmZlci5sZW5ndGgpIHJldHVybiBudWxsCiAgY29uc3QgZW50cmllcyA9IFtdCiAgbGV0IG9mZnNldCA9IGRpcmVjdG9yeU9mZnNldAogIGZvciAobGV0IGluZGV4ID0gMDsgaW5kZXggPCBlbnRyeUNvdW50ICYmIGVudHJpZXMubGVuZ3RoIDwgTUFYX1pJUF9FTlRSSUVTOyBpbmRleCsrKSB7CiAgICBpZiAob2Zmc2V0ICsgNDYgPiBidWZmZXIubGVuZ3RoIHx8IGJ1ZmZlci5yZWFkVUludDMyTEUob2Zmc2V0KSAhPT0gMHgwMjAxNGI1MCkgYnJlYWsKICAgIGVudHJpZXMucHVzaCh7CiAgICAgIG5hbWU6IGJ1ZmZlci50b1N0cmluZygndXRmOCcsIG9mZnNldCArIDQ2LCBvZmZzZXQgKyA0NiArIGJ1ZmZlci5yZWFkVUludDE2TEUob2Zmc2V0ICsgMjgpKSwKICAgICAgbWV0aG9kOiBidWZmZXIucmVhZFVJbnQxNkxFKG9mZnNldCArIDEwKSwKICAgICAgY29tcHJlc3NlZFNpemU6IGJ1ZmZlci5yZWFkVUludDMyTEUob2Zmc2V0ICsgMjApLAogICAgICB1bmNvbXByZXNzZWRTaXplOiBidWZmZXIucmVhZFVJbnQzMkxFKG9mZnNldCArIDI0KSwKICAgICAgbG9jYWxIZWFkZXJPZmZzZXQ6IGJ1ZmZlci5yZWFkVUludDMyTEUob2Zmc2V0ICsgNDIpLAogICAgfSkKICAgIG9mZnNldCArPSA0NiArIGJ1ZmZlci5yZWFkVUludDE2TEUob2Zmc2V0ICsgMjgpICsgYnVmZmVyLnJlYWRVSW50MTZMRShvZmZzZXQgKyAzMCkgKyBidWZmZXIucmVhZFVJbnQxNkxFKG9mZnNldCArIDMyKQogIH0KICBjb25zdCBlbnRyeSA9IGVudHJpZXMuZmluZChjYW5kaWRhdGUgPT4gY2FuZGlkYXRlLm5hbWUudG9Mb3dlckNhc2UoKS5lbmRzV2l0aCgnLmNzdicpICYmIG5hbWVUZXN0KGNhbmRpZGF0ZS5uYW1lKSkKICBpZiAoZW50cnkgPT09IHVuZGVmaW5lZCkgcmV0dXJuIG51bGwKICBpZiAoZW50cnkudW5jb21wcmVzc2VkU2l6ZSA+IE1BWF9aSVBfT1VUUFVUX0JZVEVTIHx8IGVudHJ5LmNvbXByZXNzZWRTaXplID4gTUFYX0VYUE9SVF9CWVRFUykgcmV0dXJuIG51bGwKICBjb25zdCBsb2NhbCA9IGVudHJ5LmxvY2FsSGVhZGVyT2Zmc2V0CiAgaWYgKGxvY2FsICsgMzAgPiBidWZmZXIubGVuZ3RoIHx8IGJ1ZmZlci5yZWFkVUludDMyTEUobG9jYWwpICE9PSAweDA0MDM0YjUwKSByZXR1cm4gbnVsbAogIGNvbnN0IGRhdGFTdGFydCA9IGxvY2FsICsgMzAgKyBidWZmZXIucmVhZFVJbnQxNkxFKGxvY2FsICsgMjYpICsgYnVmZmVyLnJlYWRVSW50MTZMRShsb2NhbCArIDI4KQogIGNvbnN0IGRhdGEgPSBidWZmZXIuc3ViYXJyYXkoZGF0YVN0YXJ0LCBkYXRhU3RhcnQgKyBlbnRyeS5jb21wcmVzc2VkU2l6ZSkKICBpZiAoZGF0YS5sZW5ndGggIT09IGVudHJ5LmNvbXByZXNzZWRTaXplKSByZXR1cm4gbnVsbAogIGlmIChlbnRyeS5tZXRob2QgPT09IDApIHJldHVybiBkYXRhCiAgaWYgKGVudHJ5Lm1ldGhvZCA9PT0gOCkgewogICAgdHJ5IHsKICAgICAgcmV0dXJuIGluZmxhdGVSYXdTeW5jKGRhdGEsIHsgbWF4T3V0cHV0TGVuZ3RoOiBNQVhfWklQX09VVFBVVF9CWVRFUyArIDEgfSkKICAgIH0gY2F0Y2ggewogICAgICByZXR1cm4gbnVsbAogICAgfQogIH0KICByZXR1cm4gbnVsbAp9CgovKioKICogQHBhcmFtIHtpbXBvcnQoJ0BkZWVwc2Vlay1haS9jb3JkaXMnKS5Db250ZXh0fSBjdHgKICogQHBhcmFtIHsoKSA9PiB7IHJlcXVlc3RUaW1lb3V0TXM/OiB1bmtub3duIH19IGdldE9wdGlvbnMKICogQHBhcmFtIHt0eXBlb2YgZ2xvYmFsVGhpcy5mZXRjaH0gW2ZldGNoSW1wbF0gdGVzdCBzZWFtCiAqLwpleHBvcnQgZnVuY3Rpb24gY3JlYXRlVXNhZ2VTZXJ2aWNlKGN0eCwgZ2V0T3B0aW9ucywgZmV0Y2hJbXBsKSB7CiAgbGV0IGNhY2hlZCA9IG51bGwKICBsZXQgaW5mbGlnaHQgPSBudWxsCgogIGZ1bmN0aW9uIG9wdGlvbmFsU2VydmljZShuYW1lKSB7CiAgICB0cnkgewogICAgICByZXR1cm4gY3R4LmdldChuYW1lKQogICAgfSBjYXRjaCB7CiAgICAgIHJldHVybiBudWxsCiAgICB9CiAgfQoKICBjb25zdCBvcHRpb25zID0gKCkgPT4gewogICAgY29uc3QgdmFsdWUgPSBnZXRPcHRpb25zID8gZ2V0T3B0aW9ucygpIDoge30KICAgIGNvbnN0IHRpbWVvdXQgPSBOdW1iZXIodmFsdWUucmVxdWVzdFRpbWVvdXRNcykKICAgIHJldHVybiB7CiAgICAgIHJlcXVlc3RUaW1lb3V0TXM6IE51bWJlci5pc0Zpbml0ZSh0aW1lb3V0KSAmJiB0aW1lb3V0ID4gMCA/IE1hdGgubWluKHRpbWVvdXQsIDEyMF8wMDApIDogREVGQVVMVF9USU1FT1VUX01TLAogICAgfQogIH0KCiAgYXN5bmMgZnVuY3Rpb24gZXhlY3V0ZSgpIHsKICAgIGNvbnN0IGFjY291bnQgPSBvcHRpb25hbFNlcnZpY2UoJ2RlZXBzZWVrQWNjb3VudCcpCiAgICBpZiAoYWNjb3VudCA9PT0gbnVsbCB8fCBhY2NvdW50ID09PSB1bmRlZmluZWQgfHwgdHlwZW9mIGFjY291bnQuZ2V0UGxhdGZvcm1TZXNzaW9uICE9PSAnZnVuY3Rpb24nKSB7CiAgICAgIHJldHVybiBmYWlsdXJlKCdzZXJ2aWNlLXVuYXZhaWxhYmxlJykKICAgIH0KICAgIGNvbnN0IGRvRmV0Y2ggPSBmZXRjaEltcGwgPz8gZ2xvYmFsVGhpcy5mZXRjaAogICAgaWYgKHR5cGVvZiBkb0ZldGNoICE9PSAnZnVuY3Rpb24nKSByZXR1cm4gZmFpbHVyZSgnc2VydmljZS11bmF2YWlsYWJsZScpCiAgICBjb25zdCB7IHJlcXVlc3RUaW1lb3V0TXMgfSA9IG9wdGlvbnMoKQogICAgY29uc3QgY29udHJvbGxlciA9IG5ldyBBYm9ydENvbnRyb2xsZXIoKQogICAgY29uc3QgdGltZXIgPSBzZXRUaW1lb3V0KCgpID0+IGNvbnRyb2xsZXIuYWJvcnQoKSwgcmVxdWVzdFRpbWVvdXRNcykKICAgIHRyeSB7CiAgICAgIGNvbnN0IHNlc3Npb24gPSBhd2FpdCB0aW1lb3V0QWZ0ZXIoYWNjb3VudC5nZXRQbGF0Zm9ybVNlc3Npb24oKSwgcmVxdWVzdFRpbWVvdXRNcykKICAgICAgaWYgKHNlc3Npb24gPT09IFRJTUVPVVQpIHJldHVybiBmYWlsdXJlKCd0aW1lb3V0JykKICAgICAgaWYgKHNlc3Npb24gPT09IG51bGwgfHwgc2Vzc2lvbiA9PT0gdW5kZWZpbmVkKSByZXR1cm4gZmFpbHVyZSgnc2lnbmVkLW91dCcpCiAgICAgIGNvbnN0IHRva2VuID0gdHlwZW9mIHNlc3Npb24udG9rZW4gPT09ICdzdHJpbmcnID8gc2Vzc2lvbi50b2tlbiA6ICcnCiAgICAgIGlmICh0b2tlbiA9PT0gJycpIHJldHVybiBmYWlsdXJlKCduby1rZXknKQogICAgICBjb25zdCB7IHN0YXJ0LCBlbmQgfSA9IGJlaWppbmdUb2RheVdpbmRvdyhEYXRlLm5vdygpKQogICAgICBjb25zdCB1cmwgPSBgJHtQTEFURk9STV9PUklHSU59JHtVU0FHRV9FWFBPUlRfUEFUSH0/c3RhcnQ9JHtzdGFydH0mZW5kPSR7ZW5kfSZ0ej0wYAogICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IHRpbWVvdXRBZnRlcihkb0ZldGNoKHVybCwgewogICAgICAgIG1ldGhvZDogJ0dFVCcsCiAgICAgICAgaGVhZGVyczogewogICAgICAgICAgYWNjZXB0OiAnYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtJywKICAgICAgICAgICd4LWRzaC1hdXRoLXRva2VuJzogdG9rZW4sCiAgICAgICAgICAndXNlci1hZ2VudCc6IEVYUE9SVF9VU0VSX0FHRU5ULAogICAgICAgICAgcmVmZXJlcjogVVNBR0VfUEFHRV9SRUZFUkVSLAogICAgICAgIH0sCiAgICAgICAgcmVkaXJlY3Q6ICdlcnJvcicsCiAgICAgICAgc2lnbmFsOiBjb250cm9sbGVyLnNpZ25hbCwKICAgICAgfSksIHJlcXVlc3RUaW1lb3V0TXMpCiAgICAgIGlmIChyZXNwb25zZSA9PT0gVElNRU9VVCkgcmV0dXJuIGZhaWx1cmUoJ3RpbWVvdXQnKQogICAgICBpZiAocmVzcG9uc2Uuc3RhdHVzID09PSA0MDEgfHwgcmVzcG9uc2Uuc3RhdHVzID09PSA0MDMpIHJldHVybiBmYWlsdXJlKCd1bmF1dGhvcml6ZWQnKQogICAgICBpZiAocmVzcG9uc2Uuc3RhdHVzID09PSA0MjkpIHJldHVybiBmYWlsdXJlKCdyYXRlLWxpbWl0ZWQnKQogICAgICBpZiAocmVzcG9uc2Uub2sgIT09IHRydWUpIHJldHVybiBmYWlsdXJlKCdodHRwLWVycm9yJywgeyBzdGF0dXM6IHJlc3BvbnNlLnN0YXR1cyB9KQogICAgICBjb25zdCBjb250ZW50TGVuZ3RoID0gTnVtYmVyKHJlc3BvbnNlLmhlYWRlcnMgJiYgdHlwZW9mIHJlc3BvbnNlLmhlYWRlcnMuZ2V0ID09PSAnZnVuY3Rpb24nID8gcmVzcG9uc2UuaGVhZGVycy5nZXQoJ2NvbnRlbnQtbGVuZ3RoJykgOiBOYU4pCiAgICAgIGlmIChOdW1iZXIuaXNGaW5pdGUoY29udGVudExlbmd0aCkgJiYgY29udGVudExlbmd0aCA+IE1BWF9FWFBPUlRfQllURVMpIHJldHVybiBmYWlsdXJlKCdiYWQtcmVzcG9uc2UnKQogICAgICBjb25zdCBidWZmZXIgPSBCdWZmZXIuZnJvbShhd2FpdCByZXNwb25zZS5hcnJheUJ1ZmZlcigpKQogICAgICBpZiAoYnVmZmVyLmJ5dGVMZW5ndGggPiBNQVhfRVhQT1JUX0JZVEVTKSByZXR1cm4gZmFpbHVyZSgnYmFkLXJlc3BvbnNlJykKICAgICAgLy8gQSByZWplY3RlZCBncmFudCBhbnN3ZXJzIEhUVFAgMjAwIHdpdGggYSBzbWFsbCBKU09OIGVudmVsb3BlCiAgICAgIC8vIChgeyJjb2RlIjo0MDAwMywuLi59YCkgaW5zdGVhZCBvZiB0aGUgWklQOyByZXBvcnQgdGhhdCBhcyBhbiBhdXRoCiAgICAgIC8vIGZhaWx1cmUgc28gdGhlIHBpbGwgY2FuIHNheSB0aGUgY3JlZGVudGlhbCBpcyBpbnZhbGlkIG9yIGV4cGlyZWQuCiAgICAgIGlmIChidWZmZXIubGVuZ3RoID49IDQgJiYgYnVmZmVyLnJlYWRVSW50MzJMRSgwKSAhPT0gMHgwNDAzNGI1MCAmJiBidWZmZXIubGVuZ3RoIDw9IDQwOTYpIHsKICAgICAgICB0cnkgewogICAgICAgICAgY29uc3QgcGF5bG9hZCA9IEpTT04ucGFyc2UoYnVmZmVyLnRvU3RyaW5nKCd1dGY4JykpCiAgICAgICAgICBpZiAocGF5bG9hZCAhPT0gbnVsbCAmJiB0eXBlb2YgcGF5bG9hZCA9PT0gJ29iamVjdCcgJiYgcGF5bG9hZC5jb2RlID09PSA0MDAwMykgewogICAgICAgICAgICByZXR1cm4gZmFpbHVyZSgndW5hdXRob3JpemVkJykKICAgICAgICAgIH0KICAgICAgICB9IGNhdGNoIHsKICAgICAgICAgIC8vIE5vdCBKU09OOyBmYWxsIHRocm91Z2ggdG8gdGhlIFpJUCBjaGVjayBiZWxvdy4KICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3QgY3N2ID0gZXh0cmFjdEZpcnN0Q3N2RW50cnkoYnVmZmVyLCBuYW1lID0+IG5hbWUudG9Mb3dlckNhc2UoKS5pbmNsdWRlcygnYW1vdW50JykpCiAgICAgIGlmIChjc3YgPT09IG51bGwpIHJldHVybiBmYWlsdXJlKCdiYWQtcmVzcG9uc2UnKQogICAgICBjb25zdCByb3dzID0gcGFyc2VVc2FnZUNzdihjc3YudG9TdHJpbmcoJ3V0ZjgnKSkKICAgICAgaWYgKHJvd3MgPT09IG51bGwpIHJldHVybiBmYWlsdXJlKCdiYWQtcmVzcG9uc2UnKQogICAgICByZXR1cm4geyBvazogdHJ1ZSwgY29zdDogc3VtVG9rZW5Db3N0KHJvd3MpLCBjdXJyZW5jeTogJ0NOWScsIHdpbmRvdzogeyBzdGFydCwgZW5kIH0gfQogICAgfSBjYXRjaCAoZXJyb3IpIHsKICAgICAgaWYgKGVycm9yID09PSBUSU1FT1VUKSByZXR1cm4gZmFpbHVyZSgndGltZW91dCcpCiAgICAgIHJldHVybiBmYWlsdXJlKGNvbnRyb2xsZXIuc2lnbmFsLmFib3J0ZWQgPyAndGltZW91dCcgOiAnbmV0d29yaycpCiAgICB9IGZpbmFsbHkgewogICAgICBjbGVhclRpbWVvdXQodGltZXIpCiAgICB9CiAgfQoKICBhc3luYyBmdW5jdGlvbiBxdWVyeSgpIHsKICAgIGNvbnN0IG5vdyA9IERhdGUubm93KCkKICAgIGlmIChjYWNoZWQgIT09IG51bGwgJiYgY2FjaGVkLmV4cGlyZXNBdCA+IG5vdykgcmV0dXJuIGNhY2hlZC52YWx1ZQogICAgaWYgKGluZmxpZ2h0ICE9PSBudWxsKSByZXR1cm4gaW5mbGlnaHQKICAgIGNvbnN0IHRhc2sgPSBleGVjdXRlKCkKICAgICAgLmNhdGNoKCgpID0+IGZhaWx1cmUoJ2ludGVybmFsLWVycm9yJykpCiAgICAgIC50aGVuKChyZXN1bHQpID0+IHsKICAgICAgICBjb25zdCB2YWx1ZSA9IHsgLi4ucmVzdWx0LCBmZXRjaGVkQXQ6IERhdGUubm93KCkgfQogICAgICAgIGNhY2hlZCA9IHsgdmFsdWUsIGV4cGlyZXNBdDogRGF0ZS5ub3coKSArIChyZXN1bHQub2sgPT09IHRydWUgPyBVU0FHRV9DQUNIRV9NUyA6IFVTQUdFX0ZBSUxVUkVfQ0FDSEVfTVMpIH0KICAgICAgICByZXR1cm4gdmFsdWUKICAgICAgfSkKICAgICAgLmZpbmFsbHkoKCkgPT4gewogICAgICAgIGluZmxpZ2h0ID0gbnVsbAogICAgICB9KQogICAgaW5mbGlnaHQgPSB0YXNrCiAgICByZXR1cm4gdGFzawogIH0KCiAgcmV0dXJuIHsgcXVlcnkgfQp9Cg==
+/**
+ * Host-side "used today" lookup for the DeepSeek balance pill.
+ *
+ * Uses the platform session token from `ctx.deepseekAccount.getPlatformSession()`
+ * to fetch the official usage export (`/api/v0/usage/export`), a ZIP of
+ * per-API-key CSVs, and sums the token charges for the current Beijing-time
+ * billing day (DeepSeek bills in Beijing time). The grant is presented with
+ * the same `x-dsh-auth-token` header the official account plugin uses; the
+ * platform does not accept it as `Authorization: Bearer` and answers with a
+ * JSON `code: 40003` envelope instead of the ZIP. The credential never leaves
+ * the Host and the client only ever sees an aggregated number.
+ */
+import { inflateRawSync } from 'node:zlib'
+
+const TIMEOUT = Symbol('timeout')
+const DEFAULT_TIMEOUT_MS = 15_000
+const USAGE_CACHE_MS = 60_000
+const USAGE_FAILURE_CACHE_MS = 10_000
+const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000
+const PLATFORM_ORIGIN = 'https://platform.deepseek.com'
+const USAGE_EXPORT_PATH = '/api/v0/usage/export'
+const USAGE_PAGE_REFERER = 'https://platform.deepseek.com/usage'
+const EXPORT_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+const MAX_EXPORT_BYTES = 8 * 1024 * 1024
+const MAX_ZIP_ENTRIES = 32
+const MAX_ZIP_OUTPUT_BYTES = 8 * 1024 * 1024
+const TOKEN_TYPES = new Set(['output_tokens', 'input_cache_hit_tokens', 'input_cache_miss_tokens'])
+
+function failure(code, extra) {
+  return { ok: false, error: { code, ...extra } }
+}
+
+function timeoutAfter(promise, ms) {
+  let timer = null
+  const guard = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(TIMEOUT), ms)
+  })
+  return Promise.race([promise, guard]).finally(() => clearTimeout(timer))
+}
+
+/**
+ * The current Beijing-time billing day as a `[start, end)` Unix-seconds
+ * window. The export endpoint accepts hour-aligned boundaries, so `end` is
+ * the next hour boundary from now (at least one hour wide).
+ */
+export function beijingTodayWindow(nowMs) {
+  const dayStartUtcMs = Math.floor((nowMs + BEIJING_OFFSET_MS) / 86_400_000) * 86_400_000 - BEIJING_OFFSET_MS
+  const start = Math.floor(dayStartUtcMs / 1000)
+  const end = Math.max(Math.ceil(nowMs / 3_600_000) * 3600, start + 3600)
+  return { start, end }
+}
+
+function splitCsvLine(line) {
+  const fields = []
+  let field = ''
+  let quoted = false
+  for (let index = 0; index < line.length; index++) {
+    const ch = line[index]
+    if (quoted) {
+      if (ch === '"') {
+        if (line[index + 1] === '"') {
+          field += '"'
+          index++
+        } else {
+          quoted = false
+        }
+      } else {
+        field += ch
+      }
+    } else if (ch === '"') {
+      quoted = true
+    } else if (ch === ',') {
+      fields.push(field)
+      field = ''
+    } else {
+      field += ch
+    }
+  }
+  fields.push(field)
+  return fields
+}
+
+/**
+ * Parse the usage CSV into `{ type, amount, price }` rows, or `null` when the
+ * header does not carry the columns this module needs.
+ */
+export function parseUsageCsv(text) {
+  const lines = String(text).split(/\r?\n/)
+  let headerIndex = -1
+  for (let index = 0; index < lines.length; index++) {
+    if (lines[index].trim() !== '') {
+      headerIndex = index
+      break
+    }
+  }
+  if (headerIndex === -1) return null
+  const header = splitCsvLine(lines[headerIndex]).map(value => value.trim())
+  const typeIndex = header.indexOf('type')
+  const amountIndex = header.indexOf('amount')
+  const priceIndex = header.indexOf('price')
+  if (typeIndex < 0 || amountIndex < 0 || priceIndex < 0) return null
+  const rows = []
+  for (let index = headerIndex + 1; index < lines.length; index++) {
+    const line = lines[index]
+    if (line.trim() === '') continue
+    const fields = splitCsvLine(line)
+    const type = typeof fields[typeIndex] === 'string' ? fields[typeIndex].trim() : ''
+    const amount = Number(fields[amountIndex])
+    const price = Number(fields[priceIndex])
+    if (type === '' || !Number.isFinite(amount) || !Number.isFinite(price)) continue
+    rows.push({ type, amount, price })
+  }
+  return rows
+}
+
+/** Sum `price × amount` over the token usage types only. */
+export function sumTokenCost(rows) {
+  let cost = 0
+  for (const row of rows) {
+    if (!TOKEN_TYPES.has(row.type)) continue
+    cost += row.price * row.amount
+  }
+  return Math.round(cost * 1e6) / 1e6
+}
+
+function findEocd(buffer) {
+  const min = Math.max(0, buffer.length - 65_557)
+  for (let index = buffer.length - 22; index >= min; index--) {
+    if (buffer.readUInt32LE(index) === 0x06054b50) return index
+  }
+  return -1
+}
+
+/**
+ * Extract the first CSV entry whose name passes `nameTest` from a ZIP buffer.
+ * Supports stored (0) and deflate (8) entries; returns `null` when nothing
+ * matches or the archive is malformed or over budget.
+ */
+export function extractFirstCsvEntry(buffer, nameTest) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 22) return null
+  const eocd = findEocd(buffer)
+  if (eocd === -1) return null
+  const entryCount = buffer.readUInt16LE(eocd + 10)
+  const directoryOffset = buffer.readUInt32LE(eocd + 16)
+  if (directoryOffset + 46 > buffer.length) return null
+  const entries = []
+  let offset = directoryOffset
+  for (let index = 0; index < entryCount && entries.length < MAX_ZIP_ENTRIES; index++) {
+    if (offset + 46 > buffer.length || buffer.readUInt32LE(offset) !== 0x02014b50) break
+    entries.push({
+      name: buffer.toString('utf8', offset + 46, offset + 46 + buffer.readUInt16LE(offset + 28)),
+      method: buffer.readUInt16LE(offset + 10),
+      compressedSize: buffer.readUInt32LE(offset + 20),
+      uncompressedSize: buffer.readUInt32LE(offset + 24),
+      localHeaderOffset: buffer.readUInt32LE(offset + 42),
+    })
+    offset += 46 + buffer.readUInt16LE(offset + 28) + buffer.readUInt16LE(offset + 30) + buffer.readUInt16LE(offset + 32)
+  }
+  const entry = entries.find(candidate => candidate.name.toLowerCase().endsWith('.csv') && nameTest(candidate.name))
+  if (entry === undefined) return null
+  if (entry.uncompressedSize > MAX_ZIP_OUTPUT_BYTES || entry.compressedSize > MAX_EXPORT_BYTES) return null
+  const local = entry.localHeaderOffset
+  if (local + 30 > buffer.length || buffer.readUInt32LE(local) !== 0x04034b50) return null
+  const dataStart = local + 30 + buffer.readUInt16LE(local + 26) + buffer.readUInt16LE(local + 28)
+  const data = buffer.subarray(dataStart, dataStart + entry.compressedSize)
+  if (data.length !== entry.compressedSize) return null
+  if (entry.method === 0) return data
+  if (entry.method === 8) {
+    try {
+      return inflateRawSync(data, { maxOutputLength: MAX_ZIP_OUTPUT_BYTES + 1 })
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
+/**
+ * @param {import('@deepseek-ai/cordis').Context} ctx
+ * @param {() => { requestTimeoutMs?: unknown }} getOptions
+ * @param {typeof globalThis.fetch} [fetchImpl] test seam
+ */
+export function createUsageService(ctx, getOptions, fetchImpl) {
+  let cached = null
+  let inflight = null
+
+  function optionalService(name) {
+    try {
+      return ctx.get(name)
+    } catch {
+      return null
+    }
+  }
+
+  const options = () => {
+    const value = getOptions ? getOptions() : {}
+    const timeout = Number(value.requestTimeoutMs)
+    return {
+      requestTimeoutMs: Number.isFinite(timeout) && timeout > 0 ? Math.min(timeout, 120_000) : DEFAULT_TIMEOUT_MS,
+    }
+  }
+
+  async function execute() {
+    const account = optionalService('deepseekAccount')
+    if (account === null || account === undefined || typeof account.getPlatformSession !== 'function') {
+      return failure('service-unavailable')
+    }
+    const doFetch = fetchImpl ?? globalThis.fetch
+    if (typeof doFetch !== 'function') return failure('service-unavailable')
+    const { requestTimeoutMs } = options()
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), requestTimeoutMs)
+    try {
+      const session = await timeoutAfter(account.getPlatformSession(), requestTimeoutMs)
+      if (session === TIMEOUT) return failure('timeout')
+      if (session === null || session === undefined) return failure('signed-out')
+      const token = typeof session.token === 'string' ? session.token : ''
+      if (token === '') return failure('no-key')
+      const { start, end } = beijingTodayWindow(Date.now())
+      const url = `${PLATFORM_ORIGIN}${USAGE_EXPORT_PATH}?start=${start}&end=${end}&tz=0`
+      const response = await timeoutAfter(doFetch(url, {
+        method: 'GET',
+        headers: {
+          accept: 'application/octet-stream',
+          'x-dsh-auth-token': token,
+          'user-agent': EXPORT_USER_AGENT,
+          referer: USAGE_PAGE_REFERER,
+        },
+        redirect: 'error',
+        signal: controller.signal,
+      }), requestTimeoutMs)
+      if (response === TIMEOUT) return failure('timeout')
+      if (response.status === 401 || response.status === 403) return failure('unauthorized')
+      if (response.status === 429) return failure('rate-limited')
+      if (response.ok !== true) return failure('http-error', { status: response.status })
+      const contentLength = Number(response.headers && typeof response.headers.get === 'function' ? response.headers.get('content-length') : NaN)
+      if (Number.isFinite(contentLength) && contentLength > MAX_EXPORT_BYTES) return failure('bad-response')
+      const buffer = Buffer.from(await response.arrayBuffer())
+      if (buffer.byteLength > MAX_EXPORT_BYTES) return failure('bad-response')
+      // A rejected grant answers HTTP 200 with a small JSON envelope
+      // (`{"code":40003,...}`) instead of the ZIP; report that as an auth
+      // failure so the pill can say the credential is invalid or expired.
+      if (buffer.length >= 4 && buffer.readUInt32LE(0) !== 0x04034b50 && buffer.length <= 4096) {
+        try {
+          const payload = JSON.parse(buffer.toString('utf8'))
+          if (payload !== null && typeof payload === 'object' && payload.code === 40003) {
+            return failure('unauthorized')
+          }
+        } catch {
+          // Not JSON; fall through to the ZIP check below.
+        }
+      }
+      const csv = extractFirstCsvEntry(buffer, name => name.toLowerCase().includes('amount'))
+      if (csv === null) return failure('bad-response')
+      const rows = parseUsageCsv(csv.toString('utf8'))
+      if (rows === null) return failure('bad-response')
+      return { ok: true, cost: sumTokenCost(rows), currency: 'CNY', window: { start, end } }
+    } catch (error) {
+      if (error === TIMEOUT) return failure('timeout')
+      return failure(controller.signal.aborted ? 'timeout' : 'network')
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  async function query() {
+    const now = Date.now()
+    if (cached !== null && cached.expiresAt > now) return cached.value
+    if (inflight !== null) return inflight
+    const task = execute()
+      .catch(() => failure('internal-error'))
+      .then((result) => {
+        const value = { ...result, fetchedAt: Date.now() }
+        cached = { value, expiresAt: Date.now() + (result.ok === true ? USAGE_CACHE_MS : USAGE_FAILURE_CACHE_MS) }
+        return value
+      })
+      .finally(() => {
+        inflight = null
+      })
+    inflight = task
+    return task
+  }
+
+  return { query }
+}

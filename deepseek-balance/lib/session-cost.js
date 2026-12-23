@@ -1,1 +1,162 @@
-LyoqCiAqIFNlc3Npb24gY2xvdWQtc3BlbmQgZXN0aW1hdGlvbiwgSG9zdCBzaWRlLgogKgogKiBUaGUgY29tcG9zZXItZG9jayBwaWxsIGFza3MgdGhlIGJhbGFuY2Ugcm91dGUgZm9yIHRoZSBjdXJyZW50IGNvbnZlcnNhdGlvbidzCiAqIHNwZW5kOyB0aGlzIG1vZHVsZSBmb2xkcyB0aGUgc3RvcmVkIHNlc3Npb24gbG9nIChgYXNzaXN0YW50L21lc3NhZ2VgIGV2ZW50cwogKiBjYXJyeWluZyBgdXNhZ2VgKSBpbnRvIHBlci10dXJuIGFuZCB0b3RhbCBjbG91ZCBjb3N0LiBPbmx5IERlZXBTZWVrIHJvdXRlcwogKiBiaWxsIHRoZSBEZWVwU2VlayB3YWxsZXQsIHNvIGxvY2FsIGFuZCB0aGlyZC1wYXJ0eSB0dXJucyBhcmUgc2tpcHBlZC4gVW5pdAogKiBwcmljZXMgcHJlZmVyIERlZXBTZWVrJ3Mgb2ZmaWNpYWwgdXNhZ2UgZXhwb3J0IHJvd3MgKHRoZSBzYW1lIHByaWNlKmFtb3VudAogKiBiYXNpcyBsaWIvdXNhZ2UuanMgc3Vtcyk7IGEgYnVpbHQtaW4gZGVmYXVsdCB0YWJsZSBpbiBDTlkgcGVyIG1pbGxpb24gdG9rZW5zCiAqIGlzIHRoZSBmYWxsYmFjayBhbmQgaXMgaW5kaWNhdGl2ZSBvbmx5LgogKi8KCmV4cG9ydCBjb25zdCBERUZBVUxUX1BSSUNFU19QRVJfTUlMTElPTiA9IE9iamVjdC5mcmVlemUoeyBpbnB1dE1pc3M6IDIsIGlucHV0SGl0OiAwLjIsIG91dHB1dDogMyB9KQoKZXhwb3J0IGZ1bmN0aW9uIHRvRmluaXRlTnVtYmVyKHZhbHVlKSB7CiAgY29uc3QgcGFyc2VkID0gdHlwZW9mIHZhbHVlID09PSAnc3RyaW5nJyA/IE51bWJlcih2YWx1ZSkgOiB2YWx1ZQogIHJldHVybiBOdW1iZXIuaXNGaW5pdGUocGFyc2VkKSA/IHBhcnNlZCA6IG51bGwKfQoKLyoqIFBlci10b2tlbiBwcmljZXMgZnJvbSBvZmZpY2lhbCB1c2FnZSBleHBvcnQgcm93cyAobnVsbCB3aGVuIHVudXNhYmxlKS4gKi8KZXhwb3J0IGZ1bmN0aW9uIHByaWNlc0Zyb21Sb3dzKHJvd3MpIHsKICBpZiAoIUFycmF5LmlzQXJyYXkocm93cykpIHJldHVybiBudWxsCiAgbGV0IG1pc3MgPSBudWxsCiAgbGV0IGhpdCA9IG51bGwKICBsZXQgb3V0ID0gbnVsbAogIGZvciAoY29uc3Qgcm93IG9mIHJvd3MpIHsKICAgIGlmICghcm93IHx8IHR5cGVvZiByb3cgIT09ICdvYmplY3QnKSBjb250aW51ZQogICAgY29uc3QgcHJpY2UgPSB0b0Zpbml0ZU51bWJlcihyb3cucHJpY2UpCiAgICBpZiAocHJpY2UgPT09IG51bGwgfHwgcHJpY2UgPCAwKSBjb250aW51ZQogICAgY29uc3QgdHlwZSA9IHR5cGVvZiByb3cudHlwZSA9PT0gJ3N0cmluZycgPyByb3cudHlwZSA6ICcnCiAgICBpZiAodHlwZSA9PT0gJ2lucHV0X2NhY2hlX21pc3NfdG9rZW5zJyAmJiBtaXNzID09PSBudWxsKSBtaXNzID0gcHJpY2UKICAgIGVsc2UgaWYgKHR5cGUgPT09ICdpbnB1dF9jYWNoZV9oaXRfdG9rZW5zJyAmJiBoaXQgPT09IG51bGwpIGhpdCA9IHByaWNlCiAgICBlbHNlIGlmICh0eXBlID09PSAnb3V0cHV0X3Rva2VucycgJiYgb3V0ID09PSBudWxsKSBvdXQgPSBwcmljZQogICAgZWxzZSBpZiAodHlwZSA9PT0gJ2lucHV0X3Rva2VucycgJiYgbWlzcyA9PT0gbnVsbCkgbWlzcyA9IHByaWNlCiAgfQogIGlmIChtaXNzID09PSBudWxsICYmIGhpdCA9PT0gbnVsbCAmJiBvdXQgPT09IG51bGwpIHJldHVybiBudWxsCiAgcmV0dXJuIHsgbWlzczogbWlzcyA/PyAwLCBoaXQ6IGhpdCA/PyAwLCBvdXQ6IG91dCA/PyAwIH0KfQoKZXhwb3J0IGZ1bmN0aW9uIGRlZmF1bHRQcmljZXNQZXJUb2tlbigpIHsKICByZXR1cm4gewogICAgbWlzczogREVGQVVMVF9QUklDRVNfUEVSX01JTExJT04uaW5wdXRNaXNzIC8gMWU2LAogICAgaGl0OiBERUZBVUxUX1BSSUNFU19QRVJfTUlMTElPTi5pbnB1dEhpdCAvIDFlNiwKICAgIG91dDogREVGQVVMVF9QUklDRVNfUEVSX01JTExJT04ub3V0cHV0IC8gMWU2LAogIH0KfQoKZXhwb3J0IGZ1bmN0aW9uIHJlc29sdmVQcmljZXMocm93cykgewogIHJldHVybiBwcmljZXNGcm9tUm93cyhyb3dzKSA/PyBkZWZhdWx0UHJpY2VzUGVyVG9rZW4oKQp9CgovKiogT25seSBEZWVwU2VlayBjbG91ZCByb3V0ZXMgYmlsbCB0aGUgRGVlcFNlZWsgd2FsbGV0OyBsb2NhbC90aGlyZC1wYXJ0eSBzdGF5IG91dC4gKi8KZXhwb3J0IGZ1bmN0aW9uIGlzQ2xvdWRNb2RlbFRleHQodGV4dCkgewogIHJldHVybiB0eXBlb2YgdGV4dCA9PT0gJ3N0cmluZycgJiYgdGV4dC5pbmNsdWRlcygnZGVlcHNlZWsnKQp9CgovKiogTG93ZXJjYXNlIGhheXN0YWNrIG9mIGEgbWVzc2FnZSBzb3VyY2UncyBwcm92aWRlci9tb2RlbCBzdHJpbmdzLiAqLwpleHBvcnQgZnVuY3Rpb24gbWVzc2FnZU1vZGVsVGV4dChzb3VyY2UpIHsKICBpZiAoIXNvdXJjZSB8fCB0eXBlb2Ygc291cmNlICE9PSAnb2JqZWN0JykgcmV0dXJuICcnCiAgY29uc3QgcGFydHMgPSBbXQogIGNvbnN0IHB1c2ggPSB2YWx1ZSA9PiB7IGlmICh0eXBlb2YgdmFsdWUgPT09ICdzdHJpbmcnICYmIHZhbHVlICE9PSAnJykgcGFydHMucHVzaCh2YWx1ZSkgfQogIHB1c2goc291cmNlLnByb3ZpZGVyKQogIHB1c2goc291cmNlLm1vZGVsKQogIHB1c2goc291cmNlLmlkKQogIHB1c2goc291cmNlLm5hbWUpCiAgcmV0dXJuIHBhcnRzLmpvaW4oJyAnKS50b0xvd2VyQ2FzZSgpCn0KCi8qKiBDb21wYWN0IGRlZXBzZWVrLSogbmFtZSBmb3IgbGFiZWxzIChmaXJzdCBtYXRjaCwgZWxzZSBmaXJzdCB3b3JkKS4gKi8KZXhwb3J0IGZ1bmN0aW9uIG1vZGVsTGFiZWwodGV4dCkgewogIGNvbnN0IG1hdGNoID0gL2RlZXBzZWVrWy0vXVthLXowLTkuXy1dKy9pLmV4ZWMoU3RyaW5nKHRleHQpKQogIGlmIChtYXRjaCAhPT0gbnVsbCkgcmV0dXJuIG1hdGNoWzBdCiAgY29uc3QgZmlyc3QgPSBTdHJpbmcodGV4dCkuc3BsaXQoL1xzKy8pWzBdCiAgcmV0dXJuIGZpcnN0ID09PSB1bmRlZmluZWQgPyAnJyA6IGZpcnN0Cn0KCi8qKgogKiBVc2FnZSBvZiBvbmUgYGFzc2lzdGFudC9tZXNzYWdlYCBldmVudCBwYXlsb2FkLCBvciBudWxsIHdoZW4gdGhlIGV2ZW50CiAqIGNhcnJpZXMgbm9uZS4gRGVlcFNlZWsgYmlsbHMgaW5wdXQgYXMgY2FjaGUtaGl0IHBsdXMgY2FjaGUtbWlzczsgdGhlIGxvZydzCiAqIFRva2VuVXNhZ2UgZXhwb3NlcyB0aGUgaGl0IHNpZGUgYXMgY2FjaGVSZWFkVG9rZW5zLCBzbyBtaXNzID0gaW5wdXQgLSBoaXQuCiAqLwpleHBvcnQgZnVuY3Rpb24gZXZlbnRVc2FnZShkYXRhKSB7CiAgaWYgKCFkYXRhIHx8IHR5cGVvZiBkYXRhICE9PSAnb2JqZWN0JykgcmV0dXJuIG51bGwKICBjb25zdCB1c2FnZSA9IGRhdGEudXNhZ2UKICBpZiAoIXVzYWdlIHx8IHR5cGVvZiB1c2FnZSAhPT0gJ29iamVjdCcpIHJldHVybiBudWxsCiAgY29uc3QgcmF3SW5wdXQgPSB0b0Zpbml0ZU51bWJlcih1c2FnZS5pbnB1dFRva2VucykKICBjb25zdCByYXdPdXRwdXQgPSB0b0Zpbml0ZU51bWJlcih1c2FnZS5vdXRwdXRUb2tlbnMpCiAgaWYgKHJhd0lucHV0ID09PSBudWxsICYmIHJhd091dHB1dCA9PT0gbnVsbCkgcmV0dXJuIG51bGwKICBjb25zdCBpbnB1dCA9IHJhd0lucHV0ID8/IDAKICBjb25zdCBoaXQgPSB0b0Zpbml0ZU51bWJlcih1c2FnZS5jYWNoZVJlYWRUb2tlbnMpID8/IDAKICByZXR1cm4geyBpbnB1dCwgb3V0cHV0OiByYXdPdXRwdXQgPz8gMCwgaGl0LCBtaXNzOiBNYXRoLm1heCgwLCBpbnB1dCAtIGhpdCkgfQp9CgovKioKICogRm9sZCBzZXNzaW9uIGV2ZW50cyBpbnRvIHBlci10dXJuIGNsb3VkIHNwZW5kLiBPbmx5IGBhc3Npc3RhbnQvbWVzc2FnZWAKICogZXZlbnRzIHdpdGggdXNhZ2Ugb24gYSBEZWVwU2VlayBwcm92aWRlci9tb2RlbCBjb3VudDsgZXZlcnl0aGluZyBlbHNlIGlzCiAqIHNraXBwZWQsIHNvIGEgbG9jYWwtb25seSBzZXNzaW9uIHlpZWxkcyBjbG91ZENvdW50IDAuCiAqLwpleHBvcnQgZnVuY3Rpb24gY29tcHV0ZVNlc3Npb25Db3N0KGV2ZW50cywgcHJpY2VzKSB7CiAgY29uc3QgdHVybnMgPSBbXQogIGxldCB0b3RhbCA9IDAKICBsZXQgY2xvdWRDb3VudCA9IDAKICBpZiAoIUFycmF5LmlzQXJyYXkoZXZlbnRzKSkgcmV0dXJuIHsgdG90YWw6IDAsIHR1cm5zLCBjbG91ZENvdW50IH0KICBmb3IgKGNvbnN0IGV2ZW50IG9mIGV2ZW50cykgewogICAgaWYgKCFldmVudCB8fCB0eXBlb2YgZXZlbnQgIT09ICdvYmplY3QnIHx8IGV2ZW50LnR5cGUgIT09ICdhc3Npc3RhbnQvbWVzc2FnZScpIGNvbnRpbnVlCiAgICBjb25zdCBkYXRhID0gZXZlbnQuZGF0YQogICAgY29uc3QgdXNhZ2UgPSBldmVudFVzYWdlKGRhdGEpCiAgICBpZiAodXNhZ2UgPT09IG51bGwpIGNvbnRpbnVlCiAgICBjb25zdCBzb3VyY2UgPSBkYXRhICYmIHR5cGVvZiBkYXRhLm1lc3NhZ2UgPT09ICdvYmplY3QnID8gZGF0YS5tZXNzYWdlLnNvdXJjZSA6IG51bGwKICAgIGNvbnN0IHRleHQgPSBtZXNzYWdlTW9kZWxUZXh0KHNvdXJjZSkKICAgIGlmICghaXNDbG91ZE1vZGVsVGV4dCh0ZXh0KSkgY29udGludWUKICAgIGNsb3VkQ291bnQrKwogICAgY29uc3QgY29zdCA9IHVzYWdlLm1pc3MgKiBwcmljZXMubWlzcyArIHVzYWdlLmhpdCAqIHByaWNlcy5oaXQgKyB1c2FnZS5vdXRwdXQgKiBwcmljZXMub3V0CiAgICB0b3RhbCArPSBjb3N0CiAgICAvLyBMYWJlbCBwcmVmZXJzIHRoZSBtb2RlbCBmaWVsZCAoZGVlcHNlZWstdjQuMS1mbGFzaCkgb3ZlciB0aGUgcHJvdmlkZXIKICAgIC8vIHJvdXRlIChkZWVwc2Vlay1hY2NvdW50KTsgdGhlIGhheXN0YWNrIG9ubHkgYXMgYSBsYXN0IHJlc29ydC4KICAgIGNvbnN0IHNvdXJjZU1vZGVsID0gc291cmNlICE9PSBudWxsICYmIHR5cGVvZiBzb3VyY2UubW9kZWwgPT09ICdzdHJpbmcnICYmIHNvdXJjZS5tb2RlbCAhPT0gJycgPyBzb3VyY2UubW9kZWwgOiB0ZXh0CiAgICB0dXJucy5wdXNoKHsKICAgICAgdHVybjogdG9GaW5pdGVOdW1iZXIoZGF0YS50dXJuKSA/PyBjbG91ZENvdW50LAogICAgICBtb2RlbDogdGV4dCwKICAgICAgbW9kZWxMYWJlbDogbW9kZWxMYWJlbChzb3VyY2VNb2RlbCksCiAgICAgIGlucHV0OiB1c2FnZS5pbnB1dCwKICAgICAgb3V0cHV0OiB1c2FnZS5vdXRwdXQsCiAgICAgIGhpdDogdXNhZ2UuaGl0LAogICAgICBtaXNzOiB1c2FnZS5taXNzLAogICAgICBjb3N0LAogICAgICAvLyBDYWNoZS1zcGxpdCBiaWxsaW5nIHNvIHRoZSB0cmFuc2NyaXB0IGNhcmQgY2FuIGJyZWFrIHRoZSB0dXJuIGNvc3QKICAgICAgLy8gZG93biB0aGUgd2F5IHRoZSBuYXRpdmUgdXNhZ2UgY2FyZCBkb2VzIChoaXQgdnMgbWlzcyB2cyBvdXRwdXQpLgogICAgICBoaXRDb3N0OiB1c2FnZS5oaXQgKiBwcmljZXMuaGl0LAogICAgICBtaXNzQ29zdDogdXNhZ2UubWlzcyAqIHByaWNlcy5taXNzLAogICAgICBvdXRDb3N0OiB1c2FnZS5vdXRwdXQgKiBwcmljZXMub3V0LAogICAgfSkKICB9CiAgcmV0dXJuIHsgdG90YWw6IE1hdGgucm91bmQodG90YWwgKiAxZTEyKSAvIDFlMTIsIHR1cm5zLCBjbG91ZENvdW50IH0KfQoKLyoqCiAqIFNlc3Npb24tY29zdCBzZXJ2aWNlIGZvciB0aGUgYmFsYW5jZSByb3V0ZTogb3BlbnMgdGhlIHN0b3JlZCBzZXNzaW9uCiAqIHJlYWQtb25seSwgZm9sZHMgaXRzIGxvZywgYW5kIHByaWNlcyBpdCB3aXRoIHRoZSBvZmZpY2lhbCB1c2FnZSBleHBvcnQgd2hlbgogKiB0aGF0IGlzIGF2YWlsYWJsZS4gTmV2ZXIgdGhyb3dzOyBmYWlsdXJlcyBjb21lIGJhY2sgYXMgeyBvazogZmFsc2UgfS4KICogQHBhcmFtIHtpbXBvcnQoJ0BkZWVwc2Vlay1haS9jb3JkaXMnKS5Db250ZXh0fSBjdHgKICogQHBhcmFtIHt7IHF1ZXJ5PzogKCkgPT4gUHJvbWlzZTx1bmtub3duPiB9fSBbdXNhZ2VTZXJ2aWNlXQogKi8KZXhwb3J0IGZ1bmN0aW9uIGNyZWF0ZVNlc3Npb25Db3N0U2VydmljZShjdHgsIHVzYWdlU2VydmljZSkgewogIHJldHVybiB7CiAgICBhc3luYyBxdWVyeShzZXNzaW9uSWQpIHsKICAgICAgaWYgKHR5cGVvZiBzZXNzaW9uSWQgIT09ICdzdHJpbmcnIHx8IHNlc3Npb25JZCA9PT0gJycpIHJldHVybiB7IG9rOiBmYWxzZSwgZXJyb3I6IHsgY29kZTogJ2JhZC1yZXF1ZXN0JyB9IH0KICAgICAgdHJ5IHsKICAgICAgICBjb25zdCBkYXRhID0gYXdhaXQgY3R4LnNlc3Npb25EYXRhLm9wZW4oc2Vzc2lvbklkLCB7IG1vZGU6ICdyZWFkJyB9KQogICAgICAgIGNvbnN0IGV2ZW50cyA9IGRhdGEuc25hcHNob3RFdmVudHMoKQogICAgICAgIGxldCByb3dzID0gW10KICAgICAgICB0cnkgewogICAgICAgICAgY29uc3QgdXNhZ2UgPSB1c2FnZVNlcnZpY2UgJiYgdHlwZW9mIHVzYWdlU2VydmljZS5xdWVyeSA9PT0gJ2Z1bmN0aW9uJyA/IGF3YWl0IHVzYWdlU2VydmljZS5xdWVyeSgpIDogbnVsbAogICAgICAgICAgaWYgKHVzYWdlICYmIHR5cGVvZiB1c2FnZSA9PT0gJ29iamVjdCcgJiYgdXNhZ2Uub2sgPT09IHRydWUgJiYgQXJyYXkuaXNBcnJheSh1c2FnZS5yb3dzKSkgcm93cyA9IHVzYWdlLnJvd3MKICAgICAgICB9IGNhdGNoIHsgLyogZGVmYXVsdCBwcmljZXMgY292ZXIgYSBmYWlsZWQgZXhwb3J0ICovIH0KICAgICAgICByZXR1cm4geyBvazogdHJ1ZSwgLi4uY29tcHV0ZVNlc3Npb25Db3N0KGV2ZW50cywgcmVzb2x2ZVByaWNlcyhyb3dzKSksIGN1cnJlbmN5OiAnQ05ZJyB9CiAgICAgIH0gY2F0Y2ggewogICAgICAgIHJldHVybiB7IG9rOiBmYWxzZSwgZXJyb3I6IHsgY29kZTogJ3VuYXZhaWxhYmxlJyB9IH0KICAgICAgfQogICAgfSwKICB9Cn0K
+/**
+ * Session cloud-spend estimation, Host side.
+ *
+ * The composer-dock pill asks the balance route for the current conversation's
+ * spend; this module folds the stored session log (`assistant/message` events
+ * carrying `usage`) into per-turn and total cloud cost. Only DeepSeek routes
+ * bill the DeepSeek wallet, so local and third-party turns are skipped. Unit
+ * prices prefer DeepSeek's official usage export rows (the same price*amount
+ * basis lib/usage.js sums); a built-in default table in CNY per million tokens
+ * is the fallback and is indicative only.
+ */
+
+export const DEFAULT_PRICES_PER_MILLION = Object.freeze({ inputMiss: 2, inputHit: 0.2, output: 3 })
+
+export function toFiniteNumber(value) {
+  const parsed = typeof value === 'string' ? Number(value) : value
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+/** Per-token prices from official usage export rows (null when unusable). */
+export function pricesFromRows(rows) {
+  if (!Array.isArray(rows)) return null
+  let miss = null
+  let hit = null
+  let out = null
+  for (const row of rows) {
+    if (!row || typeof row !== 'object') continue
+    const price = toFiniteNumber(row.price)
+    if (price === null || price < 0) continue
+    const type = typeof row.type === 'string' ? row.type : ''
+    if (type === 'input_cache_miss_tokens' && miss === null) miss = price
+    else if (type === 'input_cache_hit_tokens' && hit === null) hit = price
+    else if (type === 'output_tokens' && out === null) out = price
+    else if (type === 'input_tokens' && miss === null) miss = price
+  }
+  if (miss === null && hit === null && out === null) return null
+  return { miss: miss ?? 0, hit: hit ?? 0, out: out ?? 0 }
+}
+
+export function defaultPricesPerToken() {
+  return {
+    miss: DEFAULT_PRICES_PER_MILLION.inputMiss / 1e6,
+    hit: DEFAULT_PRICES_PER_MILLION.inputHit / 1e6,
+    out: DEFAULT_PRICES_PER_MILLION.output / 1e6,
+  }
+}
+
+export function resolvePrices(rows) {
+  return pricesFromRows(rows) ?? defaultPricesPerToken()
+}
+
+/** Only DeepSeek cloud routes bill the DeepSeek wallet; local/third-party stay out. */
+export function isCloudModelText(text) {
+  return typeof text === 'string' && text.includes('deepseek')
+}
+
+/** Lowercase haystack of a message source's provider/model strings. */
+export function messageModelText(source) {
+  if (!source || typeof source !== 'object') return ''
+  const parts = []
+  const push = value => { if (typeof value === 'string' && value !== '') parts.push(value) }
+  push(source.provider)
+  push(source.model)
+  push(source.id)
+  push(source.name)
+  return parts.join(' ').toLowerCase()
+}
+
+/** Compact deepseek-* name for labels (first match, else first word). */
+export function modelLabel(text) {
+  const match = /deepseek[-/][a-z0-9._-]+/i.exec(String(text))
+  if (match !== null) return match[0]
+  const first = String(text).split(/\s+/)[0]
+  return first === undefined ? '' : first
+}
+
+/**
+ * Usage of one `assistant/message` event payload, or null when the event
+ * carries none. DeepSeek bills input as cache-hit plus cache-miss; the log's
+ * TokenUsage exposes the hit side as cacheReadTokens, so miss = input - hit.
+ */
+export function eventUsage(data) {
+  if (!data || typeof data !== 'object') return null
+  const usage = data.usage
+  if (!usage || typeof usage !== 'object') return null
+  const rawInput = toFiniteNumber(usage.inputTokens)
+  const rawOutput = toFiniteNumber(usage.outputTokens)
+  if (rawInput === null && rawOutput === null) return null
+  const input = rawInput ?? 0
+  const hit = toFiniteNumber(usage.cacheReadTokens) ?? 0
+  return { input, output: rawOutput ?? 0, hit, miss: Math.max(0, input - hit) }
+}
+
+/**
+ * Fold session events into per-turn cloud spend. Only `assistant/message`
+ * events with usage on a DeepSeek provider/model count; everything else is
+ * skipped, so a local-only session yields cloudCount 0.
+ */
+export function computeSessionCost(events, prices) {
+  const turns = []
+  let total = 0
+  let cloudCount = 0
+  if (!Array.isArray(events)) return { total: 0, turns, cloudCount }
+  for (const event of events) {
+    if (!event || typeof event !== 'object' || event.type !== 'assistant/message') continue
+    const data = event.data
+    const usage = eventUsage(data)
+    if (usage === null) continue
+    const source = data && typeof data.message === 'object' ? data.message.source : null
+    const text = messageModelText(source)
+    if (!isCloudModelText(text)) continue
+    cloudCount++
+    const cost = usage.miss * prices.miss + usage.hit * prices.hit + usage.output * prices.out
+    total += cost
+    // Label prefers the model field (deepseek-v4.1-flash) over the provider
+    // route (deepseek-account); the haystack only as a last resort.
+    const sourceModel = source !== null && typeof source.model === 'string' && source.model !== '' ? source.model : text
+    turns.push({
+      turn: toFiniteNumber(data.turn) ?? cloudCount,
+      model: text,
+      modelLabel: modelLabel(sourceModel),
+      input: usage.input,
+      output: usage.output,
+      hit: usage.hit,
+      miss: usage.miss,
+      cost,
+      // Cache-split billing so the transcript card can break the turn cost
+      // down the way the native usage card does (hit vs miss vs output).
+      hitCost: usage.hit * prices.hit,
+      missCost: usage.miss * prices.miss,
+      outCost: usage.output * prices.out,
+    })
+  }
+  return { total: Math.round(total * 1e12) / 1e12, turns, cloudCount }
+}
+
+/**
+ * Session-cost service for the balance route: opens the stored session
+ * read-only, folds its log, and prices it with the official usage export when
+ * that is available. Never throws; failures come back as { ok: false }.
+ * @param {import('@deepseek-ai/cordis').Context} ctx
+ * @param {{ query?: () => Promise<unknown> }} [usageService]
+ */
+export function createSessionCostService(ctx, usageService) {
+  return {
+    async query(sessionId) {
+      if (typeof sessionId !== 'string' || sessionId === '') return { ok: false, error: { code: 'bad-request' } }
+      try {
+        const data = await ctx.sessionData.open(sessionId, { mode: 'read' })
+        const events = data.snapshotEvents()
+        let rows = []
+        try {
+          const usage = usageService && typeof usageService.query === 'function' ? await usageService.query() : null
+          if (usage && typeof usage === 'object' && usage.ok === true && Array.isArray(usage.rows)) rows = usage.rows
+        } catch { /* default prices cover a failed export */ }
+        return { ok: true, ...computeSessionCost(events, resolvePrices(rows)), currency: 'CNY' }
+      } catch {
+        return { ok: false, error: { code: 'unavailable' } }
+      }
+    },
+  }
+}

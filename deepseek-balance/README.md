@@ -1,1 +1,80 @@
-IyBEZWVwU2VlayBiYWxhbmNlCgpTaG93cyBhIGNvaW4gYW5kIHRoZSBhdmFpbGFibGUgYmFsYW5jZSBmb3IgdGhlIGN1cnJlbnQgRGVlcFNlZWsgcm91dGUgYmVsb3cgdGhlIGNvbXBvc2VyLCBpbW1lZGlhdGVseSBiZWZvcmUgdGhlIGNvbnRleHQtdXNhZ2UgcGVyY2VudGFnZS4KCiMjIFdoZW4gaXQgaXMgc2hvd24KCi0gT25seSB3aGlsZSB0aGUgc2Vzc2lvbidzIHNlbGVjdGVkIG1vZGVsIGNvbWVzIGZyb20gKipEZWVwU2VlayBhY2NvdW50KiogKGBkZWVwc2Vlay1hY2NvdW50YCkgb3IgKipEZWVwU2VlayBBUEkqKiAoYGRlZXBzZWVrLW9mZmljaWFsYCkuCi0gSGlkZGVuIGF1dG9tYXRpY2FsbHkgZm9yIHRoaXJkLXBhcnR5IGFuZCBsb2NhbCBtb2RlbHMgKGZvciBleGFtcGxlIGEgbG9jYWwgUXdlbiBtb2RlbCkuCi0gVGhlIGRvY2sgcm93IHJlYWRzOiB0aGUgYnVpbHQtaW4gYWN0aXZpdHkgc3RhdGlzdGljcywgdGhlIGJ1aWx0LWluIHVzYWdlIHN0YXRpc3RpY3MsIHRoaXMgcGx1Z2luJ3MgY29pbiBhbmQgYmFsYW5jZSwgdGhlbiB0aGUgYnVpbHQtaW4gY29udGV4dC1vY2N1cGFuY3kgcGVyY2VudGFnZSAoZm9yIGV4YW1wbGUgYDI2JWApLgotIEF2YWlsYWJsZSBiYWxhbmNlID0gdG9wLXVwIGJhbGFuY2UgKyBib251cyBiYWxhbmNlLiBNdWx0aXBsZSBjdXJyZW5jaWVzIGFyZSBsaXN0ZWQgc2lkZSBieSBzaWRlIChgwqUxMi4zNCDCtyAkMS4yM2ApLiBDbGlja2luZyB0aGUgY29pbiBvcGVucyBhIGRldGFpbHMgY2FyZCB3aXRoIHRoZSB0b3AtdXAvYm9udXMgYnJlYWtkb3duLCB0b2RheSdzIHVzYWdlLCB0aGUgdXBkYXRlIHRpbWUsIHRoZSBiaWxsaW5nIHBoYXNlIGFuZCBhbnkgZmFpbHVyZSByZWFzb24sIHBsdXMgYSAiUmVmcmVzaCBub3ciIGJ1dHRvbjsgdGhlIGhvdmVyIHRvb2x0aXAgaXMgZ29uZS4KLSBUaGUgYmFsYW5jZSBiZWxvbmdzIHRvIHRoZSBEZWVwU2VlayBhY2NvdW50IG9yIEFQSSBrZXkgYXMgYSB3aG9sZSwgbm90IHRvIG9uZSBtb2RlbC4KLSBXaGVuIHRoZSBEZWVwU2VlayBBUEkgcmVwb3J0cyBgaXNfYXZhaWxhYmxlOiBmYWxzZWAsIHRoZSBwaWxsIGFkZHMgYW4gIkluc3VmZmljaWVudCIgbWFya2VyIGJlc2lkZSB0aGUgYW1vdW50IGFuZCBleHBsYWlucyBpdCBvbiBob3Zlci4KLSBCZWZvcmUgdGhlIGNvaW4sIGEg5bOwL+iwtyBnbHlwaCBtYXJrcyB0aGUgY3VycmVudCBEZWVwU2VlayBiaWxsaW5nIHBoYXNlOiBhIHJlZCDls7AgZm9yIHBlYWsgaG91cnMgKEJlaWppbmcgdGltZSBvbiB3ZWVrZGF5cyAwOTowMOKAkzEyOjAwIGFuZCAxNDowMOKAkzE4OjAwLCBleGNsdWRpbmcgQ2hpbmVzZSBwdWJsaWMgaG9saWRheXMpIGFuZCBhIGdyZWVuIOiwtyBmb3IgZXZlcnkgb3RoZXIgdGltZSAoaW5jbHVkaW5nIHdlZWtlbmRzIGFuZCBhbGwtZGF5IHB1YmxpYyBob2xpZGF5cyk7IHBlYWsgdW5pdCBwcmljZXMgYXJlIGFib3V0IGRvdWJsZSB0aGUgb2ZmLXBlYWsgcmF0ZS4gVGhlIHBoYXNlIGlzIGNvbXB1dGVkIGZyb20gQmVpamluZyB0aW1lLCBpbmRlcGVuZGVudCBvZiB0aGUgbG9jYWwgY2xvY2suCgojIyBTZXNzaW9uIGNsb3VkIHNwZW5kCgotIFRoZSBjb2luIHBpbGwgYXBwZW5kcyBhICJTZXNzaW9uIMKlWC5YWCIgc2VnbWVudCBhZnRlciB0aGUgYmFsYW5jZTogdGhlIGFjY3VtdWxhdGVkIHNwZW5kIG9mICoqY2xvdWQgRGVlcFNlZWsgbW9kZWxzKiogaW4gdGhlIGN1cnJlbnQgY29udmVyc2F0aW9uLCBzdW1tZWQgdHVybiBieSB0dXJuLgotIExvY2FsIGFuZCB0aGlyZC1wYXJ0eSBtb2RlbHMgYXJlIGV4Y2x1ZGVkIChvbmx5IHNwZW5kIHRoYXQgY2FuIHJ1biBvbiB0aGUgRGVlcFNlZWsgd2FsbGV0IGNvdW50cyk7IGEgcHVyZWx5IGxvY2FsIHNlc3Npb24gc2hvd3Mgbm8gc2VnbWVudC4KLSBVbml0IHByaWNlcyBwcmVmZXIgRGVlcFNlZWsncyBvZmZpY2lhbCB1c2FnZSBleHBvcnQgKHNhbWUgc291cmNlIGFuZCBwcmljZcOXYW1vdW50IGJhc2lzIGFzICJVc2VkIHRvZGF5Iik7IHdoZW4gdGhlIGV4cG9ydCBpcyB1bmF2YWlsYWJsZSBhIGJ1aWx0LWluIGRlZmF1bHQgcHJpY2UgdGFibGUgYXBwbGllcyAoY2FjaGUtbWlzcyBpbnB1dCDCpTIgcGVyIG1pbGxpb24gdG9rZW5zLCBjYWNoZS1oaXQgaW5wdXQgwqUwLjIsIG91dHB1dCDCpTMg4oCUIGluZGljYXRpdmUgb25seSkuCi0gQ2xpY2tpbmcgdGhlIGNvaW4gb3BlbnMgdGhlIGRldGFpbHMgY2FyZCB3aXRoIGEgIlRoaXMgc2Vzc2lvbiBzcGVudCIgcm93IHBsdXMgdGhlIGxhc3QgOCB0dXJucyAodHVybiBudW1iZXIsIG1vZGVsLCBhbW91bnQpOyB0aGUgYWNjZXNzaWJsZSBsYWJlbCBhbHNvIGNhcnJpZXMgdGhlIHNlc3Npb24gc3BlbmQuCi0gVGhpcyBpcyBhbiBlc3RpbWF0ZSBmcm9tIG1lc3NhZ2UgdXNhZ2U6IHR1cm5zIHdpdGhvdXQgYSB1c2FnZSBmaWVsZCwgb3Igd2l0aG91dCBhIHByaWNlLCBhcmUgc2tpcHBlZDsgcGxhdGZvcm0gYmlsbGluZyBhbmQgdGhlIGV4cG9ydCBjYW4gbGFnLgoKIyMgUmVmcmVzaCBiZWhhdmlvcgoKLSBJbW1lZGlhdGVseSB3aGVuIHN3aXRjaGluZyBiZXR3ZWVuIHRoZSB0d28gRGVlcFNlZWsgcHJvdmlkZXJzIChEZWVwU2VlayBhY2NvdW50IOKGlCBEZWVwU2VlayBBUEkpIG9yIHRvL2Zyb20gRGVlcFNlZWs7IHN3aXRjaGluZyBtb2RlbHMgaW5zaWRlIHRoZSBzYW1lIERlZXBTZWVrIHByb3ZpZGVyIHNoYXJlcyB0aGUgc2FtZSB3YWxsZXQgYW5kIG5lZWRzIG5vIG5ldyBsb29rdXAuCi0gRXZlcnkgMzAgc2Vjb25kcyB3aGlsZSB0aGUgcGFnZSBpcyB2aXNpYmxlLgotIFdoZW4gdGhlIHdpbmRvdyByZWdhaW5zIGZvY3VzIG9yIHRoZSBuZXR3b3JrIGNvbWVzIGJhY2suCi0gQWJvdXQgMS41IHNlY29uZHMgYWZ0ZXIgYSBjb21wbGV0ZWQgbW9kZWwgc3RlcDsgYnVyc3RzIG9mIHN0ZXBzIGNvYWxlc2NlIGludG8gb25lIHJlZnJlc2guCi0gQ2xpY2tpbmcgdGhlIGNvaW4gdG9nZ2xlcyB0aGUgZGV0YWlscyBjYXJkIChhbiBvdXRzaWRlIGNsaWNrIG9yIEVzY2FwZSBjbG9zZXMgaXQpOyB0aGUgY2FyZCBjYXJyaWVzIHRoZSBtYW51YWwgIlJlZnJlc2ggbm93IiBhY3Rpb24uIEEgZmFpbGVkIHJlZnJlc2gga2VlcHMgdGhlIGxhc3QgZ29vZCBhbW91bnQsIGFkZHMgYSB3YXJuaW5nIGdseXBoIGJlc2lkZSBpdCwgYW5kIGV4cGxhaW5zIHRoZSBmYWlsdXJlIGluIHRoZSBkZXRhaWxzIGNhcmQgb3IgdGhyb3VnaCB0aGUgYWNjZXNzaWJsZSBsYWJlbDsgd2l0aCBubyBlYXJsaWVyIHZhbHVlIHRoZSBwaWxsIHNob3dzICJCYWxhbmNlIHVuYXZhaWxhYmxlIi4KCkRlZXBTZWVrIGJpbGxpbmcgY2FuIGxhZywgc28gdGhlIHJlYWRpbmcgaXMgYSBwb2xsZWQgc25hcHNob3QgcmF0aGVyIHRoYW4gYSBwZXItdG9rZW4gbGl2ZSBkZWR1Y3Rpb24uCgojIyBEYXRhIGFuZCBwcml2YWN5CgotICoqRGVlcFNlZWsgYWNjb3VudCoqOiByZWFkcyB0aGUgUGxhdGZvcm0gd2FsbGV0IHRocm91Z2ggRFNIJ3MgYWNjb3VudCBzZXJ2aWNlIChgZGVlcHNlZWtBY2NvdW50LmdldEJhbGFuY2VgKSBhbmQgY29tYmluZXMgaXRzIHRvcC11cCBhbmQgYm9udXMgd2FsbGV0cy4KLSAqKkRlZXBTZWVrIEFQSSoqOiBhdXRob3JpemVzIHdpdGggRFNIJ3MgYGRlZXBzZWVrQXV0aGAgdXNpbmcgdGhlIGV4aXN0aW5nIEFQSSBrZXkgYW5kIGNhbGxzIGBHRVQgL3VzZXIvYmFsYW5jZWAgb24gdGhlIGNvbm5lY3RlZCBvZmZpY2lhbCBkZXBsb3ltZW50LgotIEJvdGggcGF0aHMgcnVuIGluIHRoZSBIb3N0OyB0aGUgYnJvd3NlciByZWNlaXZlcyBvbmx5IG5vcm1hbGl6ZWQgY3VycmVuY3kgYW1vdW50cyBhbmQgYW4gZXJyb3IgY29kZS4gQ3JlZGVudGlhbHMgbmV2ZXIgZW50ZXIgdGhlIGNsaWVudCwgdGhlIHBsdWdpbiBjb25maWd1cmF0aW9uIG9yIGEgdGhpcmQgcGFydHkuCi0gVGhlIHBsdWdpbiByZWdpc3RlcnMgb25lIG93bmVyLW9ubHkgR0VUIHJvdXRlLCBgL2RzaC1kZWVwc2Vlay1iYWxhbmNlL3F1ZXJ5YC4gVGhlIHJlcXVlc3QgbXVzdCBwYXNzIHRoZSBIb3N0J3MgYXV0aGVudGljYXRlZCByb3V0ZSBhZG1pc3Npb24gYW5kIHRoZSBQZWVyJ3MgcHJpbmNpcGFsIG11c3QgYmUgYG93bmVyYC4gUmVzcG9uc2VzIHVzZSBgQ2FjaGUtQ29udHJvbDogbm8tc3RvcmVgLgotIEl0IGFkZHMgbm8gU2Vzc2lvbiByZWNvcmRzLCBtYWtlcyBubyBtb2RlbCBjYWxscyBhbmQgZG9lcyBub3QgYWx0ZXIgdGhlIGNvbnZlcnNhdGlvbi4KCiMjIENvbmZpZ3VyYXRpb24KClNldCB0aGVzZSBmaWVsZHMgaW4gdGhlIHBsdWdpbiByb3cncyBgY29uZmlnYCBpbiBgY29yZGlzLnBhdGNoLnltbGA6Cgp8IEZpZWxkIHwgRGVmYXVsdCB8IFJhbmdlIHwgTWVhbmluZyB8CnwgLS0tIHwgLS0tIHwgLS0tIHwgLS0tIHwKfCBgcmVxdWVzdFRpbWVvdXRNc2AgfCBgMTUwMDBgIHwgMTAwMOKAkzYwMDAwIHwgVGltZW91dCBmb3Igb25lIGJhbGFuY2UgbG9va3VwIGluIG1pbGxpc2Vjb25kcyB8CgpgYGB5YW1sCi0gaWQ6IGRlZXBzZWVrLWJhbGFuY2UKICBuYW1lOiAnQGxvY2FsL2RlZXBzZWVrLWJhbGFuY2UnCiAgY29uZmlnOgogICAgcmVxdWVzdFRpbWVvdXRNczogMTUwMDAKYGBgCgojIyBMaW1pdGF0aW9ucwoKLSBPbmx5IHRoZSB0d28gb2ZmaWNpYWwgRGVlcFNlZWsgcHJvdmlkZXIgaWRzIGFyZSByZWNvZ25pemVkLiBEZWVwU2VlayBtb2RlbHMgcmVhY2hlZCB0aHJvdWdoIG90aGVyIGNvbXBhdGlibGUgQVBJcyBzdWNoIGFzIE9wZW5Sb3V0ZXIsIG90aGVyIHRoaXJkLXBhcnR5IHByb3ZpZGVycywgb3IgYSBsb2NhbCBkZXBsb3ltZW50IG5ldmVyIHNob3cgdGhpcyBwaWxsOiB0aG9zZSByb3V0ZXMgaGF2ZSBubyBEZWVwU2VlayB3YWxsZXQgdG8gcXVlcnkuCi0gVGhlIGFjY291bnQgd2FsbGV0IGFuZCB0aGUgQVBJIGtleSBiYWxhbmNlIGFyZSBzZXBhcmF0ZSBjaGFubmVsczsgd2hpY2ggb25lIGFwcGVhcnMgZGVwZW5kcyBvbiB0aGUgcHJvdmlkZXIgc2VsZWN0ZWQgZm9yIHRoZSBzZXNzaW9uLgotIEEgc2lnbmVkLWluIERlZXBTZWVrIGFjY291bnQgb3IgYSBjb25maWd1cmVkIERlZXBTZWVrIEFQSSBrZXkgaXMgcmVxdWlyZWQuIFNpZ25lZC1vdXQsIG1pc3Npbmcta2V5LCBleHBpcmVkLWNyZWRlbnRpYWwsIHJhdGUtbGltaXRlZCBhbmQgdGltZWQtb3V0IGxvb2t1cHMgc2hvdyB0aGUgdW5hdmFpbGFibGUgc3RhdGUgd2l0aCBhIHJlYXNvbiBvbiBob3Zlci4KLSBBbW91bnRzIGFyZSBzaG93biB0byB0aGUgY2VudCBhbmQgdHJ1bmNhdGVkIHRvd2FyZCB6ZXJvOyBhIHBvc2l0aXZlIGFtb3VudCBiZWxvdyBvbmUgY2VudCByZWFkcyBgPMKlMC4wMWAuCi0gQXV0b21hdGljIHBvbGxpbmcgb25seSBydW5zIHdoaWxlIHRoZSBwYWdlIGlzIHZpc2libGU7IGhpZGRlbiB0YWJzIGRvIG5vdCBrZWVwIHBvbGxpbmcuCgojIyBEZWJ1ZyBsb2cKCi0gVGhlIEhvc3QgYXBwZW5kcyAqKnRyYW5zaWVudCBmYWlsdXJlcyoqIChuZXR3b3JrIGVycm9ycywgbG9va3VwIHRpbWVvdXRzLCBIVFRQIDV4eCwgbWFsZm9ybWVkIHJlc3BvbnNlcywgaW50ZXJuYWwgZXJyb3JzKSB0byBgZGVidWcubG9nYCBpbiB0aGUgcGx1Z2luIGRpcmVjdG9yeTogVVRDIHRpbWUsIHByb3ZpZGVyLCBlcnJvciBjb2RlLCBIVFRQIHN0YXR1cyBhbmQgdGhlIGNvbm5lY3Rpb24tbGV2ZWwgZGV0YWlsIChlcnJubywgY2F1c2UgY29kZSwgbWVzc2FnZSkgZm9yIHBvc3QtbW9ydGVtIGRpYWdub3NpcyBvZiB0aGUgb2NjYXNpb25hbCAibmV0d29yayBlcnJvciIuCi0gVGhlIGZpbGUgaXMgY2FwcGVkIGF0IDI1NktCIGFuZCByb3RhdGVzIG9uY2UgdG8gYGRlYnVnLmxvZy4xYDsgd3JpdGUgZmFpbHVyZXMgYXJlIHN3YWxsb3dlZCBzbyB0aGV5IG5ldmVyIGFmZmVjdCB0aGUgYmFsYW5jZSBkaXNwbGF5LgotIE5vdCBsb2dnZWQ6IHNpZ25lZC1vdXQsIG1pc3Npbmcta2V5LCBleHBpcmVkLWNyZWRlbnRpYWwsIHJhdGUtbGltaXRlZCBhbmQgdW5zdXBwb3J0ZWQtZW52aXJvbm1lbnQgb3V0Y29tZXMg4oCUIHRoZXkgcmVwZWF0IG9uIGV2ZXJ5IHJlZnJlc2ggYW5kIGFscmVhZHkgY2FycnkgYSByZWFzb24gaW4gdGhlIFVJLgoKIyMgRGV2ZWxvcG1lbnQgYW5kIHRlc3RzCgpCdWlsdCBmb3IgRFNIIGAwLjMuMC1yYy4zYDsgdGhlcmUgaXMgbm8gYnVpbGQgc3RlcC4gYGluZGV4LmpzYCBpcyB0aGUgSG9zdCBlbnRyeSwgYGNsaWVudC5qc2AgdGhlIGJyb3dzZXIgZW50cnksIGFuZCBgbGliL2AgaG9sZHMgSG9zdC1zaWRlIHB1cmUgaGVscGVycyBhbmQgdGhlIGxvb2t1cCBzZXJ2aWNlLgoKYGBgcG93ZXJzaGVsbApub2RlIC0tdGVzdCB0ZXN0LyoudGVzdC5tanMKbm9kZSAtLWNoZWNrIGluZGV4LmpzCm5vZGUgLS1jaGVjayBjbGllbnQuanMKYGBgCgpVbml0IHRlc3RzIGNvdmVyIHdhbGxldCBub3JtYWxpemF0aW9uICh0b3AtdXAgKyBib251cywgbXVsdGlwbGUgY3VycmVuY2llcywgbWFsZm9ybWVkIGRhdGEpLCBib3RoIERlZXBTZWVrIGxvb2t1cCBwYXRocywgNDAxLzQyOS90aW1lb3V0L25ldHdvcmsgZmFpbHVyZXMsIGNvbmN1cnJlbnQgY29hbGVzY2luZyBhbmQgc2hvcnQgY2FjaGluZywgdGhlIHBlYWsvb2ZmLXBlYWsgcGhhc2UgY29tcHV0YXRpb24gKGhhbGYtb3BlbiB3aW5kb3dzLCB3ZWVrZW5kcywgcHVibGljIGhvbGlkYXlzLCBCZWlqaW5nLXRpbWUgY29udmVyc2lvbiksIHRoZSBxdWVyeSByb3V0ZSdzIG93bmVyIGNoZWNrLCBtZXRob2QgY2hlY2sgYW5kIHBhcmFtZXRlciB2YWxpZGF0aW9uLCBhbmQgdGhlIGRlYnVnIGxvZydzIHdyaXRpbmcsIHJvdGF0aW9uIGFuZCBlcnJvci1kZXRhaWwgZXh0cmFjdGlvbi4K
+# DeepSeek balance
+
+Shows a coin and the available balance for the current DeepSeek route below the composer, immediately before the context-usage percentage.
+
+## When it is shown
+
+- Only while the session's selected model comes from **DeepSeek account** (`deepseek-account`) or **DeepSeek API** (`deepseek-official`).
+- Hidden automatically for third-party and local models (for example a local Qwen model).
+- The dock row reads: the built-in activity statistics, the built-in usage statistics, this plugin's coin and balance, then the built-in context-occupancy percentage (for example `26%`).
+- Available balance = top-up balance + bonus balance. Multiple currencies are listed side by side (`¥12.34 · $1.23`). Clicking the coin opens a details card with the top-up/bonus breakdown, today's usage, the update time, the billing phase and any failure reason, plus a "Refresh now" button; the hover tooltip is gone.
+- The balance belongs to the DeepSeek account or API key as a whole, not to one model.
+- When the DeepSeek API reports `is_available: false`, the pill adds an "Insufficient" marker beside the amount and explains it on hover.
+- Before the coin, a 峰/谷 glyph marks the current DeepSeek billing phase: a red 峰 for peak hours (Beijing time on weekdays 09:00–12:00 and 14:00–18:00, excluding Chinese public holidays) and a green 谷 for every other time (including weekends and all-day public holidays); peak unit prices are about double the off-peak rate. The phase is computed from Beijing time, independent of the local clock.
+
+## Session cloud spend
+
+- The coin pill appends a "Session ¥X.XX" segment after the balance: the accumulated spend of **cloud DeepSeek models** in the current conversation, summed turn by turn.
+- Local and third-party models are excluded (only spend that can run on the DeepSeek wallet counts); a purely local session shows no segment.
+- Unit prices prefer DeepSeek's official usage export (same source and price×amount basis as "Used today"); when the export is unavailable a built-in default price table applies (cache-miss input ¥2 per million tokens, cache-hit input ¥0.2, output ¥3 — indicative only).
+- Clicking the coin opens the details card with a "This session spent" row plus the last 8 turns (turn number, model, amount); the accessible label also carries the session spend.
+- This is an estimate from message usage: turns without a usage field, or without a price, are skipped; platform billing and the export can lag.
+
+## Refresh behavior
+
+- Immediately when switching between the two DeepSeek providers (DeepSeek account ↔ DeepSeek API) or to/from DeepSeek; switching models inside the same DeepSeek provider shares the same wallet and needs no new lookup.
+- Every 30 seconds while the page is visible.
+- When the window regains focus or the network comes back.
+- About 1.5 seconds after a completed model step; bursts of steps coalesce into one refresh.
+- Clicking the coin toggles the details card (an outside click or Escape closes it); the card carries the manual "Refresh now" action. A failed refresh keeps the last good amount, adds a warning glyph beside it, and explains the failure in the details card or through the accessible label; with no earlier value the pill shows "Balance unavailable".
+
+DeepSeek billing can lag, so the reading is a polled snapshot rather than a per-token live deduction.
+
+## Data and privacy
+
+- **DeepSeek account**: reads the Platform wallet through DSH's account service (`deepseekAccount.getBalance`) and combines its top-up and bonus wallets.
+- **DeepSeek API**: authorizes with DSH's `deepseekAuth` using the existing API key and calls `GET /user/balance` on the connected official deployment.
+- Both paths run in the Host; the browser receives only normalized currency amounts and an error code. Credentials never enter the client, the plugin configuration or a third party.
+- The plugin registers one owner-only GET route, `/dsh-deepseek-balance/query`. The request must pass the Host's authenticated route admission and the Peer's principal must be `owner`. Responses use `Cache-Control: no-store`.
+- It adds no Session records, makes no model calls and does not alter the conversation.
+
+## Configuration
+
+Set these fields in the plugin row's `config` in `cordis.patch.yml`:
+
+| Field | Default | Range | Meaning |
+| --- | --- | --- | --- |
+| `requestTimeoutMs` | `15000` | 1000–60000 | Timeout for one balance lookup in milliseconds |
+
+```yaml
+- id: deepseek-balance
+  name: '@local/deepseek-balance'
+  config:
+    requestTimeoutMs: 15000
+```
+
+## Limitations
+
+- Only the two official DeepSeek provider ids are recognized. DeepSeek models reached through other compatible APIs such as OpenRouter, other third-party providers, or a local deployment never show this pill: those routes have no DeepSeek wallet to query.
+- The account wallet and the API key balance are separate channels; which one appears depends on the provider selected for the session.
+- A signed-in DeepSeek account or a configured DeepSeek API key is required. Signed-out, missing-key, expired-credential, rate-limited and timed-out lookups show the unavailable state with a reason on hover.
+- Amounts are shown to the cent and truncated toward zero; a positive amount below one cent reads `<¥0.01`.
+- Automatic polling only runs while the page is visible; hidden tabs do not keep polling.
+
+## Debug log
+
+- The Host appends **transient failures** (network errors, lookup timeouts, HTTP 5xx, malformed responses, internal errors) to `debug.log` in the plugin directory: UTC time, provider, error code, HTTP status and the connection-level detail (errno, cause code, message) for post-mortem diagnosis of the occasional "network error".
+- The file is capped at 256KB and rotates once to `debug.log.1`; write failures are swallowed so they never affect the balance display.
+- Not logged: signed-out, missing-key, expired-credential, rate-limited and unsupported-environment outcomes — they repeat on every refresh and already carry a reason in the UI.
+
+## Development and tests
+
+Built for DSH `0.3.0-rc.3`; there is no build step. `index.js` is the Host entry, `client.js` the browser entry, and `lib/` holds Host-side pure helpers and the lookup service.
+
+```powershell
+node --test test/*.test.mjs
+node --check index.js
+node --check client.js
+```
+
+Unit tests cover wallet normalization (top-up + bonus, multiple currencies, malformed data), both DeepSeek lookup paths, 401/429/timeout/network failures, concurrent coalescing and short caching, the peak/off-peak phase computation (half-open windows, weekends, public holidays, Beijing-time conversion), the query route's owner check, method check and parameter validation, and the debug log's writing, rotation and error-detail extraction.
