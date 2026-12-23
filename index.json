@@ -1,1 +1,42 @@
-ewogICJmb3JtYXQiOiAxLAogICJ0aXRsZSI6IHsKICAgICJlbiI6ICJNeSBEU0ggcGx1Z2lucyIsCiAgICAiemgiOiAi5oiR55qEIERTSCDmj5Lku7YiCiAgfSwKICAicGx1Z2lucyI6IFsKICAgIHsKICAgICAgIm5hbWUiOiAiQGxvY2FsL2RlZXBzZWVrLWJhbGFuY2UiLAogICAgICAidGl0bGUiOiB7CiAgICAgICAgImVuIjogIkRlZXBTZWVrIGJhbGFuY2UiLAogICAgICAgICJ6aCI6ICJEZWVwU2VlayDkvZnpop0iCiAgICAgIH0sCiAgICAgICJkZXNjcmlwdGlvbiI6IHsKICAgICAgICAiZW4iOiAiQWNjb3VudCBiYWxhbmNlLCB0b2RheSdzIHNwZW5kIGFuZCBwZWFrL29mZi1wZWFrIHByaWNpbmcgbmV4dCB0byB0aGUgdXNhZ2UgcGlsbDsgcGVyLW1lc3NhZ2UgRGVlcFNlZWsgY2hhcmdlcyB3aXRoIGNhY2hlLWhpdCBicmVha2Rvd24gaW4gYSBwb3BvdmVyLiIsCiAgICAgICAgInpoIjogIuWcqOeUqOmHj+aXgeaYvuekuui0puWPt+S9memineOAgeS7iuaXpeW3sueUqOS4juWzsOiwt+iuoei0ueaXtuaute+8m+avj+adoeS6keerryBEZWVwU2VlayDlm57lpI3lhoXogZTor6Xova7miaPotLnvvIzngrnlh7vnnIvnvJPlrZjlkb3kuK0v5pyq57yT5a2YL+i+k+WHuuaYjue7huOAgiIKICAgICAgfSwKICAgICAgImljb24iOiAiaWNvbnMvYmFsYW5jZS5zdmciLAogICAgICAiYXV0aG9yIjogIm11cnVhMjMzIiwKICAgICAgImhvbWVwYWdlIjogImh0dHBzOi8vZ2l0aHViLmNvbS9tdXJ1YTIzMy9kc2gtcGx1Z2lucyNyZWFkbWUiLAogICAgICAicmVwb3NpdG9yeSI6IHsKICAgICAgICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9tdXJ1YTIzMy9kc2gtcGx1Z2lucyIsCiAgICAgICAgImRpcmVjdG9yeSI6ICJkZWVwc2Vlay1iYWxhbmNlIgogICAgICB9LAogICAgICAidmVyc2lvbnMiOiBbCiAgICAgICAgewogICAgICAgICAgInZlcnNpb24iOiAiMS4yLjAiLAogICAgICAgICAgInB1Ymxpc2hUaW1lc3RhbXAiOiAxNzk3ODk3NjAwLAogICAgICAgICAgInNvdXJjZSI6IHsKICAgICAgICAgICAgInR5cGUiOiAiZ2l0IiwKICAgICAgICAgICAgInVybCI6ICJodHRwczovL2dpdGh1Yi5jb20vbXVydWEyMzMvZHNoLXBsdWdpbnMiLAogICAgICAgICAgICAiY29tbWl0IjogIlJFUExBQ0VfQUZURVJfVVBMT0FEIiwKICAgICAgICAgICAgInBhdGgiOiAiZGVlcHNlZWstYmFsYW5jZSIKICAgICAgICAgIH0sCiAgICAgICAgICAiZW5naW5lcyI6IHsKICAgICAgICAgICAgImRzaCI6ICI+PTAuMy4wLXJjLjMiCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICBdCiAgICB9CiAgXQp9Cg==
+{
+  "format": 1,
+  "title": {
+    "en": "My DSH plugins",
+    "zh": "我的 DSH 插件"
+  },
+  "plugins": [
+    {
+      "name": "@local/deepseek-balance",
+      "title": {
+        "en": "DeepSeek balance",
+        "zh": "DeepSeek 余额"
+      },
+      "description": {
+        "en": "Account balance, today's spend and peak/off-peak pricing next to the usage pill; per-message DeepSeek charges with cache-hit breakdown in a popover.",
+        "zh": "在用量旁显示账号余额、今日已用与峰谷计费时段；每条云端 DeepSeek 回复内联该轮扣费，点击看缓存命中/未缓存/输出明细。"
+      },
+      "icon": "icons/balance.svg",
+      "author": "murua233",
+      "homepage": "https://github.com/murua233/dsh-plugins#readme",
+      "repository": {
+        "url": "https://github.com/murua233/dsh-plugins",
+        "directory": "deepseek-balance"
+      },
+      "versions": [
+        {
+          "version": "1.2.0",
+          "publishTimestamp": 1797897600,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/murua233/dsh-plugins",
+            "commit": "73c107992a91bb21bd44903fe3869214227127db",
+            "path": "deepseek-balance"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3"
+          }
+        }
+      ]
+    }
+  ]
+}
