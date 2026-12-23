@@ -1,1 +1,44 @@
-ewogICJuYW1lIjogIkBsb2NhbC9kZWVwc2Vlay1iYWxhbmNlIiwKICAidmVyc2lvbiI6ICIxLjIuMCIsCiAgInByaXZhdGUiOiB0cnVlLAogICJ0eXBlIjogIm1vZHVsZSIsCiAgImRlc2NyaXB0aW9uIjogIuWcqOS4iuS4i+aWh+eUqOmHj+WJjeaYvuekuiBEZWVwU2VlayDotKblj7cv5a6Y5pa5IEFQSSDmqKHlnovnmoTlj6/nlKjkvZnpop3jgIHku4rml6Xlt7LnlKjkuI7ls7DosLforqHotLnml7bmrrXjgILlhrflkK/liqjjgIHkupHnq6/mqKHlnovkuIDova7lr7nor53lh7rnu5PmnpzlkI7jgIHmiYvliqjngrnlh7vml7bliLfmlrDvvIgyIOenkumYsuaKlui/nueCueWQiOW5tu+8ie+8m+acrOWcsC/nrKzkuInmlrnmqKHlnovkuI3op6blj5HliLfmlrDvvJvkvJror53mqKHlnovpnZ4gRGVlcFNlZWsg5a6Y5pa56Lev55Sx5pe26ZqQ6JeP44CC5L2Z6aKdIHBpbGwg5Y+m5Zyo6YeR6aKd5ZCO6L+95Yqg44CM5pys5qyhIMKlWC5YWOOAje+8muW9k+WJjeS8muivneS6keerryBEZWVwU2VlayDmqKHlnovnmoTntK/orqHmtojogJfvvIzpgJDova7ntK/liqDvvIzmnKzlnLDkuI7nrKzkuInmlrnmqKHlnovkuI3orqHlhaXvvJvor6bmg4XljaHniYfnu5nlh7rjgIzmnKzmrKHlr7nor53mtojogJfjgI3kuIDooYzkuI7ov5EgOCDova7pgJDova7mmI7nu4bvvJvljZXku7fkvJjlhYjlj5blrpjmlrnnlKjph4/lr7zlh7rvvIjkuI7ku4rml6Xlt7LnlKjlkIzmupDvvInvvIzlr7zlh7rkuI3lj6/nlKjml7blm57pgIDlhoXnva7pu5jorqTku7fnm67ooajvvIjku4XkvpvkvLDnrpfvvInjgIIiLAogICJsaWNlbnNlIjogIk1JVCIsCiAgImVuZ2luZXMiOiB7CiAgICAiZHNoIjogIl4wLjMuMC1yYy4zIgogIH0sCiAgImV4cG9ydHMiOiB7CiAgICAiLiI6ICIuL2luZGV4LmpzIiwKICAgICIuL2NsaWVudCI6ICIuL2NsaWVudC5qcyIsCiAgICAiLi9sb2NhbGUvKi5qc29uIjogIi4vbG9jYWxlLyouanNvbiIsCiAgICAiLi9pY29uIjogIi4vaWNvbi5zdmciCiAgfSwKICAiZmlsZXMiOiBbCiAgICAiaW5kZXguanMiLAogICAgImNsaWVudC5qcyIsCiAgICAibGliIiwKICAgICJjb3JkaXMucGF0Y2gueW1sIiwKICAgICJsb2NhbGUvKi5qc29uIiwKICAgICJpY29uLnN2ZyIsCiAgICAiUkVBRE1FLm1kIiwKICAgICJSRUFETUUuemgubWQiLAogICAgIkxJQ0VOU0UiCiAgXSwKICAicGVlckRlcGVuZGVuY2llcyI6IHsKICAgICJAZGVlcHNlZWstYWkvc2NoZW1hc3RlcnkiOiAiXjMuMjAuMSIKICB9LAogICJkc2giOiB7CiAgICAiYnVuZGxlIjogewogICAgICAicGF0Y2giOiAiLi9jb3JkaXMucGF0Y2gueW1sIgogICAgfSwKICAgICJjbGllbnQiOiB7CiAgICAgICJwbGF0Zm9ybSI6ICJ3ZWIiLAogICAgICAiaW1tZWRpYXRlbHkiOiB0cnVlLAogICAgICAiaW5qZWN0IjogWwogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLWNsaWVudC11aS1jb252ZXJzYXRpb24iLAogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLWNsaWVudC11aS1tb2RlbC1zZWxlY3Rpb24iCiAgICAgIF0KICAgIH0KICB9Cn0K
+{
+  "name": "@local/deepseek-balance",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "在上下文用量前显示 DeepSeek 账号/官方 API 模型的可用余额、今日已用与峰谷计费时段。冷启动、云端模型一轮对话出结果后、手动点击时刷新（2 秒防抖连点合并）；本地/第三方模型不触发刷新；会话模型非 DeepSeek 官方路由时隐藏。余额 pill 另在金额后追加「本次 ¥X.XX」：当前会话云端 DeepSeek 模型的累计消耗，逐轮累加，本地与第三方模型不计入；详情卡片给出「本次对话消耗」一行与近 8 轮逐轮明细；单价优先取官方用量导出（与今日已用同源），导出不可用时回退内置默认价目表（仅供估算）。",
+  "license": "MIT",
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.20.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  }
+}
