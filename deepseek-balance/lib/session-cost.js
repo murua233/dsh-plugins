@@ -302,9 +302,16 @@ export function computeSessionCost(events, fallbackPrices) {
  * @param {{ query?: () => Promise<unknown> }} [usageService]
  */
 export function createSessionCostService(ctx, usageService) {
+  // Short-lived dedupe cache: bursty client triggers (step tick + self-heal +
+  // visibility change) can fire together; folding the same session log twice
+  // within a second is pure waste. 700ms keeps the window below any human-
+  // visible turn latency so freshness never suffers.
+  const recent = new Map()
   return {
     async query(sessionId) {
       if (typeof sessionId !== 'string' || sessionId === '') return { ok: false, error: { code: 'bad-request' } }
+      const hit = recent.get(sessionId)
+      if (hit !== undefined && Date.now() - hit.at < 700) return hit.result
       try {
         const data = await ctx.sessionData.open(sessionId, { mode: 'read' })
         const events = data.snapshotEvents()
@@ -313,7 +320,10 @@ export function createSessionCostService(ctx, usageService) {
           const usage = usageService && typeof usageService.query === 'function' ? await usageService.query() : null
           if (usage && typeof usage === 'object' && usage.ok === true && Array.isArray(usage.rows)) rows = usage.rows
         } catch { /* default prices cover a failed export */ }
-        return { ok: true, ...computeSessionCost(events, resolvePrices(rows)), currency: 'CNY' }
+        const result = { ok: true, ...computeSessionCost(events, resolvePrices(rows)), currency: 'CNY' }
+        recent.set(sessionId, { at: Date.now(), result })
+        while (recent.size > 50) recent.delete(recent.keys().next().value)
+        return result
       } catch {
         return { ok: false, error: { code: 'unavailable' } }
       }
