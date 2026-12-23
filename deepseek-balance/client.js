@@ -424,7 +424,8 @@ window.__ModuleLoader__.load({
       return footers
     }
     const formatDur = (ms, lang) => {
-      const total = Math.max(0, Math.round(ms / 1000))
+      // Truncate, like the native turn footer ("用时 1 分 14 秒" for 89.6s).
+      const total = Math.max(0, Math.floor(ms / 1000))
       const sec = total % 60
       const min = Math.floor(total / 60) % 60
       const hour = Math.floor(total / 3600)
@@ -436,7 +437,31 @@ window.__ModuleLoader__.load({
       const ms = Number(pair.entry ? pair.entry.durationMs : null)
       return Number.isFinite(ms) && ms > 0
     }
-    const durKey = (pair) => `${pair.index}:${pair.entry.durationMs}`
+    const durKey = (pair) => `${pair.entry.at}:${pair.entry.durationMs}`
+    // Row footers carry their HH:MM time label and every session entry carries
+    // its own timestamp, so pair by minute bucket in order instead of by index:
+    // virtualized transcripts render only part of the footers and index tails
+    // silently misplace every chip.
+    const minuteKeyOf = (ms) => {
+      const d = new Date(ms)
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+    }
+    const pairFootersByTime = (footers, entries, accept) => {
+      const queue = new Map()
+      for (const entry of entries) {
+        if (!accept(entry) || typeof entry.at !== 'number') continue
+        const key = minuteKeyOf(entry.at)
+        if (!queue.has(key)) queue.set(key, [])
+        queue.get(key).push(entry)
+      }
+      const pairs = []
+      for (const footer of footers) {
+        const bucket = queue.get((footer.textContent || '').trim())
+        if (bucket === undefined || bucket.length === 0) continue
+        pairs.push({ footer, entry: bucket.shift(), index: pairs.length })
+      }
+      return pairs
+    }
     const buildDuration = (pair, lang) => {
       const ms = Number(pair.entry ? pair.entry.durationMs : null)
       if (!Number.isFinite(ms) || ms <= 0) return null
@@ -624,12 +649,7 @@ window.__ModuleLoader__.load({
             removeDurSpans()
             return
           }
-          // Virtualized transcripts render only part of the assistant footers;
-          // align the rendered tail with the matching tail of allTurns.
-          const offset = all.length - footers.length
-          const pairs = footers
-            .map((footer, index) => ({ footer, entry: all[Math.max(0, offset) + index], index }))
-            .filter(validDur)
+          const pairs = pairFootersByTime(footers, all, validDur)
           const existing = document.querySelectorAll(`[${DUR_ATTR}]`)
           if (existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].previousElementSibling === pair.footer)) return
           removeDurSpans()
@@ -809,14 +829,11 @@ window.__ModuleLoader__.load({
               removeSpans()
               return
             }
-            // Per-message pairing: a cloud turn with tool steps emits one
-            // footer per step, so turn-index pairing would misplace or drop
-            // chips; every rendered footer carries its own message's spend.
-            // Virtualized transcripts align the rendered tail with allTurns.
-            const offset = all.length - footers.length
-            const pairs = footers
-              .map((footer, index) => ({ footer, entry: all[Math.max(0, offset) + index], index }))
-              .filter((pair) => pair.entry !== undefined && pair.entry.cloud === true && Number.isFinite(Number(pair.entry.cost)))
+            // Per-message pairing by the row's time label: a cloud turn with
+            // tool steps emits one footer per step, and virtualized transcripts
+            // render only part of them, so index pairing misplaces or drops
+            // chips; the time label is the stable join key.
+            const pairs = pairFootersByTime(footers, all, (entry) => entry.cloud === true && Number.isFinite(Number(entry.cost)))
             const existing = document.querySelectorAll(`.${CLASS}`)
             if (existing.length === pairs.length) {
               let match = true
