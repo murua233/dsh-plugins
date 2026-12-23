@@ -1,0 +1,80 @@
+# DeepSeek balance
+
+Shows a coin and the available balance for the current DeepSeek route below the composer, immediately before the context-usage percentage.
+
+## When it is shown
+
+- Only while the session's selected model comes from **DeepSeek account** (`deepseek-account`) or **DeepSeek API** (`deepseek-official`).
+- Hidden automatically for third-party and local models (for example a local Qwen model).
+- The dock row reads: the built-in activity statistics, the built-in usage statistics, this plugin's coin and balance, then the built-in context-occupancy percentage (for example `26%`).
+- Available balance = top-up balance + bonus balance. Multiple currencies are listed side by side (`¥12.34 · $1.23`). Clicking the coin opens a details card with the top-up/bonus breakdown, today's usage, the update time, the billing phase and any failure reason, plus a "Refresh now" button; the hover tooltip is gone.
+- The balance belongs to the DeepSeek account or API key as a whole, not to one model.
+- When the DeepSeek API reports `is_available: false`, the pill adds an "Insufficient" marker beside the amount and explains it on hover.
+- Before the coin, a 峰/谷 glyph marks the current DeepSeek billing phase: a red 峰 for peak hours (Beijing time on weekdays 09:00–12:00 and 14:00–18:00, excluding Chinese public holidays) and a green 谷 for every other time (including weekends and all-day public holidays); peak unit prices are about double the off-peak rate. The phase is computed from Beijing time, independent of the local clock.
+
+## Session cloud spend
+
+- The coin pill appends a "Session ¥X.XX" segment after the balance: the accumulated spend of **cloud DeepSeek models** in the current conversation, summed turn by turn.
+- Local and third-party models are excluded (only spend that can run on the DeepSeek wallet counts); a purely local session shows no segment.
+- Unit prices prefer DeepSeek's official usage export (same source and price×amount basis as "Used today"); when the export is unavailable a built-in default price table applies (cache-miss input ¥2 per million tokens, cache-hit input ¥0.2, output ¥3 — indicative only).
+- Clicking the coin opens the details card with a "This session spent" row plus the last 8 turns (turn number, model, amount); the accessible label also carries the session spend.
+- This is an estimate from message usage: turns without a usage field, or without a price, are skipped; platform billing and the export can lag.
+
+## Refresh behavior
+
+- Immediately when switching between the two DeepSeek providers (DeepSeek account ↔ DeepSeek API) or to/from DeepSeek; switching models inside the same DeepSeek provider shares the same wallet and needs no new lookup.
+- Every 30 seconds while the page is visible.
+- When the window regains focus or the network comes back.
+- About 1.5 seconds after a completed model step; bursts of steps coalesce into one refresh.
+- Clicking the coin toggles the details card (an outside click or Escape closes it); the card carries the manual "Refresh now" action. A failed refresh keeps the last good amount, adds a warning glyph beside it, and explains the failure in the details card or through the accessible label; with no earlier value the pill shows "Balance unavailable".
+
+DeepSeek billing can lag, so the reading is a polled snapshot rather than a per-token live deduction.
+
+## Data and privacy
+
+- **DeepSeek account**: reads the Platform wallet through DSH's account service (`deepseekAccount.getBalance`) and combines its top-up and bonus wallets.
+- **DeepSeek API**: authorizes with DSH's `deepseekAuth` using the existing API key and calls `GET /user/balance` on the connected official deployment.
+- Both paths run in the Host; the browser receives only normalized currency amounts and an error code. Credentials never enter the client, the plugin configuration or a third party.
+- The plugin registers one owner-only GET route, `/dsh-deepseek-balance/query`. The request must pass the Host's authenticated route admission and the Peer's principal must be `owner`. Responses use `Cache-Control: no-store`.
+- It adds no Session records, makes no model calls and does not alter the conversation.
+
+## Configuration
+
+Set these fields in the plugin row's `config` in `cordis.patch.yml`:
+
+| Field | Default | Range | Meaning |
+| --- | --- | --- | --- |
+| `requestTimeoutMs` | `15000` | 1000–60000 | Timeout for one balance lookup in milliseconds |
+
+```yaml
+- id: deepseek-balance
+  name: '@local/deepseek-balance'
+  config:
+    requestTimeoutMs: 15000
+```
+
+## Limitations
+
+- Only the two official DeepSeek provider ids are recognized. DeepSeek models reached through other compatible APIs such as OpenRouter, other third-party providers, or a local deployment never show this pill: those routes have no DeepSeek wallet to query.
+- The account wallet and the API key balance are separate channels; which one appears depends on the provider selected for the session.
+- A signed-in DeepSeek account or a configured DeepSeek API key is required. Signed-out, missing-key, expired-credential, rate-limited and timed-out lookups show the unavailable state with a reason on hover.
+- Amounts are shown to the cent and truncated toward zero; a positive amount below one cent reads `<¥0.01`.
+- Automatic polling only runs while the page is visible; hidden tabs do not keep polling.
+
+## Debug log
+
+- The Host appends **transient failures** (network errors, lookup timeouts, HTTP 5xx, malformed responses, internal errors) to `debug.log` in the plugin directory: UTC time, provider, error code, HTTP status and the connection-level detail (errno, cause code, message) for post-mortem diagnosis of the occasional "network error".
+- The file is capped at 256KB and rotates once to `debug.log.1`; write failures are swallowed so they never affect the balance display.
+- Not logged: signed-out, missing-key, expired-credential, rate-limited and unsupported-environment outcomes — they repeat on every refresh and already carry a reason in the UI.
+
+## Development and tests
+
+Built for DSH `0.3.0-rc.3`; there is no build step. `index.js` is the Host entry, `client.js` the browser entry, and `lib/` holds Host-side pure helpers and the lookup service.
+
+```powershell
+node --test test/*.test.mjs
+node --check index.js
+node --check client.js
+```
+
+Unit tests cover wallet normalization (top-up + bonus, multiple currencies, malformed data), both DeepSeek lookup paths, 401/429/timeout/network failures, concurrent coalescing and short caching, the peak/off-peak phase computation (half-open windows, weekends, public holidays, Beijing-time conversion), the query route's owner check, method check and parameter validation, and the debug log's writing, rotation and error-detail extraction.
