@@ -758,7 +758,7 @@ window.__ModuleLoader__.load({
             segment.setAttribute('aria-expanded', 'true')
             positionPop(segment)
           }
-          const pairKey = (pair) => `${pair.index}:${pair.turn.cost}:${pair.turn.hitCost}:${pair.turn.missCost}:${pair.turn.outCost}`
+          const pairKey = (pair) => `${pair.index}:${pair.entry.cost}:${pair.entry.hitCost}:${pair.entry.missCost}:${pair.entry.outCost}`
           const buildSegment = (pair) => {
             const segment = document.createElement('span')
             segment.className = CLASS
@@ -767,7 +767,7 @@ window.__ModuleLoader__.load({
             segment.setAttribute('role', 'button')
             segment.setAttribute('aria-haspopup', 'dialog')
             segment.setAttribute('tabindex', '0')
-            segment.setAttribute('aria-label', `${t('pop.turn.title')} ${formatCost(pair.turn.cost, 'CNY')}`)
+            segment.setAttribute('aria-label', `${t('pop.turn.title')} ${formatCost(pair.entry.cost, 'CNY')}`)
             // Typography, color and glyph size come from the CSS recipe that
             // mirrors the native .trigger rule. The box height alone is copied
             // from the neighboring usage pill's measured rect: row-level
@@ -787,12 +787,12 @@ window.__ModuleLoader__.load({
             segment.appendChild(makeCoin())
             const amount = document.createElement('span')
             amount.className = 'dsb-msg-session-label'
-            amount.textContent = formatCost(pair.turn.cost, 'CNY')
+            amount.textContent = formatCost(pair.entry.cost, 'CNY')
             segment.appendChild(amount)
             segment.addEventListener('click', (event) => {
               if (event && typeof event.stopPropagation === 'function') event.stopPropagation()
               if (popup !== null && popOwner === segment) closePop()
-              else openPop(segment, pair.turn)
+              else openPop(segment, pair.entry)
             })
             return segment
           }
@@ -802,16 +802,21 @@ window.__ModuleLoader__.load({
               removeSpans()
               return
             }
+            const all = Array.isArray(sessionCost.allTurns) ? sessionCost.allTurns : []
             const footers = findFooters(MSG_CLASS)
-            const turns = sessionCost.turns
-            if (footers.length === 0 || turns.length === 0) {
+            if (footers.length === 0 || all.length === 0) {
               closePop()
               removeSpans()
               return
             }
-            const pairs = footers.length === turns.length
-              ? footers.map((footer, index) => ({ footer, turn: turns[index], index }))
-              : [{ footer: footers[footers.length - 1], turn: turns[turns.length - 1], index: turns.length - 1 }]
+            // Per-message pairing: a cloud turn with tool steps emits one
+            // footer per step, so turn-index pairing would misplace or drop
+            // chips; every rendered footer carries its own message's spend.
+            // Virtualized transcripts align the rendered tail with allTurns.
+            const offset = all.length - footers.length
+            const pairs = footers
+              .map((footer, index) => ({ footer, entry: all[Math.max(0, offset) + index], index }))
+              .filter((pair) => pair.entry !== undefined && pair.entry.cloud === true && Number.isFinite(Number(pair.entry.cost)))
             const existing = document.querySelectorAll(`.${CLASS}`)
             if (existing.length === pairs.length) {
               let match = true

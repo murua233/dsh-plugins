@@ -231,10 +231,12 @@ export function computeSessionCost(events, fallbackPrices) {
     const allTurnNo = toFiniteNumber(data.turn) ?? (allTurns.length + 1)
     const allStart = turnStart.get(allTurnNo)
     const allEnd = turnEnd.get(allTurnNo)
-    allTurns.push({
+    const entry = {
       turn: allTurnNo,
       durationMs: allStart !== undefined && allEnd !== undefined && allEnd > allStart ? allEnd - allStart : null,
-    })
+      cloud: false,
+    }
+    allTurns.push(entry)
     const source = data && typeof data.message === 'object' ? data.message.source : null
     const text = messageModelText(source)
     if (!isCloudModelText(text)) continue
@@ -261,6 +263,14 @@ export function computeSessionCost(events, fallbackPrices) {
     const startMs = turnStart.get(turnNo)
     const endMs = turnEnd.get(turnNo)
     const durationMs = startMs !== undefined && endMs !== undefined && endMs > startMs ? endMs - startMs : null
+    // The per-message chip reads its own spend off the allTurns entry, so a
+    // cloud message with tool steps carries its step-level cost inline.
+    entry.cloud = true
+    entry.modelLabel = modelLabel(sourceModel)
+    entry.cost = cost
+    entry.hitCost = usage.hit * prices.hit
+    entry.missCost = usage.miss * prices.miss
+    entry.outCost = usage.output * prices.out
     turns.push({
       turn: turnNo,
       model: text,
