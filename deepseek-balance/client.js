@@ -660,7 +660,9 @@ window.__ModuleLoader__.load({
           controller = abort
           try {
             const lang = typeof getLocale === 'function' ? getLocale() : 'en'
-            const url = `${ROUTE}?provider=${encodeURIComponent(provider)}&locale=${encodeURIComponent(lang)}&sessionId=${encodeURIComponent(sessionId)}`
+            // sessionOnly: the duration chip never needs wallets or today-used
+            // data, so this fetch must not hit the official balance/usage APIs.
+            const url = `${ROUTE}?provider=${encodeURIComponent(provider)}&locale=${encodeURIComponent(lang)}&sessionId=${encodeURIComponent(sessionId)}&sessionOnly=1`
             const response = await fetch(url, {
               signal: abort.signal,
               headers: { accept: 'application/json' },
@@ -669,7 +671,12 @@ window.__ModuleLoader__.load({
             const body = await response.json()
             if (!alive) return
             const next = body && typeof body.sessionCost === 'object' && body.sessionCost !== null ? body.sessionCost : null
-            if (next !== null) SESSION_COST_CACHE.set(sessionId, next)
+            if (next !== null) {
+              SESSION_COST_CACHE.set(sessionId, next)
+              // LRU-ish cap: Map keeps insertion order; drop the oldest entries
+              // so a long-lived process cannot grow the cache without bound.
+              while (SESSION_COST_CACHE.size > 50) SESSION_COST_CACHE.delete(SESSION_COST_CACHE.keys().next().value)
+            }
             setDurCost(next)
           } catch {
             if (alive) setDurCost(null)
@@ -682,7 +689,10 @@ window.__ModuleLoader__.load({
           if (document.visibilityState === 'visible') load()
         }
         document.addEventListener('visibilitychange', onVisible)
-        const timer = window.setInterval(load, 30000)
+        // Long backstop only: real updates arrive via the debounced step tick,
+        // the pairing self-heal and visibility changes; a short poll would just
+        // re-read unchanged session logs.
+        const timer = window.setInterval(load, 120000)
         return () => {
           alive = false
           if (controller !== null) controller.abort()
@@ -734,9 +744,18 @@ window.__ModuleLoader__.load({
           }
         }
         placeDur()
-        const observer = new MutationObserver(placeDur)
+        // Debounced like the cost observer: streaming transcripts mutate on
+        // every token flush; a full transcript scan per batch is wasted work.
+        let durTimer = 0
+        const observer = new MutationObserver(() => {
+          window.clearTimeout(durTimer)
+          durTimer = window.setTimeout(placeDur, 250)
+        })
         observer.observe(document.body, { childList: true, subtree: true })
-        return () => observer.disconnect()
+        return () => {
+          window.clearTimeout(durTimer)
+          observer.disconnect()
+        }
       }, [durCost])
 
       // Every cloud DeepSeek reply gets a monochrome outlined coin plus its
