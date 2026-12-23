@@ -92,6 +92,8 @@ export function phaseAt(timestampMs) {
 /** Best-effort instant of a logged assistant/message event, or null. */
 function eventTimeMs(data, event) {
   const candidates = [
+    // Real session logs (session.v4.jsonl) carry the instant as top-level `time`.
+    event && event.time,
     event && event.at,
     data && data.at,
     data && data.timestamp,
