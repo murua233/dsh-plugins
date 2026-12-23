@@ -275,7 +275,7 @@ window.__ModuleLoader__.load({
 
     /**
      * Normalize the host's `sessionCost` payload into { total, cloudCount,
-     * turns } when the fold succeeded, or null when absent or failed (older
+     * turns, allTurns } when the fold succeeded, or null when absent or failed (older
      * host, failed lookup, or nothing billable in this session).
      */
     function readSessionCost(payload) {
@@ -287,6 +287,10 @@ window.__ModuleLoader__.load({
         total,
         cloudCount: Number(value.cloudCount) || 0,
         turns: Array.isArray(value.turns) ? value.turns : [],
+        // Kept alongside `turns` so the normalized copy describes the same
+        // per-message entries as the raw payload (dropping it once made the
+        // cloud cost chip pair against an empty list and vanish).
+        allTurns: Array.isArray(value.allTurns) ? value.allTurns : [],
       }
     }
 
@@ -405,6 +409,9 @@ window.__ModuleLoader__.load({
 
     /** Stable zero-shaped session spend (nothing billable yet or at all). */
     const NO_SESSION_COST = Object.freeze({ total: 0, cloudCount: 0, turns: [], allTurns: [] })
+    // Per-session sessionCost cache so switching conversations paints the
+    // footer chips from cache immediately and refreshes in the background.
+    const SESSION_COST_CACHE = new Map()
 
     // Shared footer-row helpers: the cost chip and the provider-agnostic
     // duration chip both pair transcript DOM footers with session turns.
@@ -610,6 +617,11 @@ window.__ModuleLoader__.load({
         if (typeof sessionId !== 'string' || sessionId === '') return undefined
         let alive = true
         let controller = null
+        const cached = SESSION_COST_CACHE.get(sessionId)
+        if (cached !== undefined) setDurCost(cached)
+        // Uncached session: drop the previous session's turns right away so
+        // live footers can never be paired against another session's costs.
+        else setDurCost(null)
         const load = async () => {
           if (!alive) return
           if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
@@ -626,7 +638,9 @@ window.__ModuleLoader__.load({
             })
             const body = await response.json()
             if (!alive) return
-            setDurCost(body && typeof body.sessionCost === 'object' && body.sessionCost !== null ? body.sessionCost : null)
+            const next = body && typeof body.sessionCost === 'object' && body.sessionCost !== null ? body.sessionCost : null
+            if (next !== null) SESSION_COST_CACHE.set(sessionId, next)
+            setDurCost(next)
           } catch {
             if (alive) setDurCost(null)
           } finally {
@@ -826,12 +840,15 @@ window.__ModuleLoader__.load({
             return segment
           }
           const place = () => {
-            if (sessionCost.cloudCount <= 0) {
+            // Same provider-agnostic fetch source as the duration chip, so the
+            // cost chip paints from cache on session switch too.
+            const all = durCost && Array.isArray(durCost.allTurns) ? durCost.allTurns : []
+            const cloudCount = durCost && Number.isFinite(Number(durCost.cloudCount)) ? durCost.cloudCount : 0
+            if (cloudCount <= 0) {
               closePop()
               removeSpans()
               return
             }
-            const all = Array.isArray(sessionCost.allTurns) ? sessionCost.allTurns : []
             const footers = findFooters(MSG_CLASS)
             if (footers.length === 0 || all.length === 0) {
               closePop()
@@ -889,7 +906,7 @@ window.__ModuleLoader__.load({
         } catch {
           return undefined
         }
-      }, [eligible, sessionCost, t])
+      }, [eligible, durCost, t])
       // A finished model step is a good moment to look at the wallet again.
       // Coalesce bursts of steps into one delayed refresh.
       useEffect(() => {
