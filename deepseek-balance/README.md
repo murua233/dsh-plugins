@@ -12,23 +12,23 @@ Shows a coin and the available balance for the current DeepSeek route below the 
 - When the DeepSeek API reports `is_available: false`, the pill adds an "Insufficient" marker beside the amount and explains it on hover.
 - Before the coin, a 峰/谷 glyph marks the current DeepSeek billing phase: a red 峰 for peak hours (Beijing time on weekdays 09:00–12:00 and 14:00–18:00, excluding Chinese public holidays) and a green 谷 for every other time (including weekends and all-day public holidays); peak unit prices are about double the off-peak rate. The phase is computed from Beijing time, independent of the local clock.
 
-## Session cloud spend
+## Per-row chips
 
-- The coin pill appends a "Session ¥X.XX" segment after the balance: the accumulated spend of **cloud DeepSeek models** in the current conversation, summed turn by turn.
-- Local and third-party models are excluded (only spend that can run on the DeepSeek wallet counts); a purely local session shows no segment.
-- Unit prices prefer DeepSeek's official usage export (same source and price×amount basis as "Used today"); when the export is unavailable a built-in default price table applies (cache-miss input ¥2 per million tokens, cache-hit input ¥0.2, output ¥3 — indicative only).
-- Clicking the coin opens the details card with a "This session spent" row plus the last 8 turns (turn number, model, amount); the accessible label also carries the session spend.
-- This is an estimate from message usage: turns without a usage field, or without a price, are skipped; platform billing and the export can lag.
+- **Spend chip (cloud DeepSeek sessions only)**: every cloud assistant message row carries its own turn spend right before the time label; clicking the coin opens the details card with the cache-hit/miss/output breakdown. Local rows show no amount.
+- **Duration chip (all providers)**: every assistant message row carries a plain-text "took Xs" after the time label, including local and third-party sessions; it is read from the host session log's turn start/end events, not from any network call.
+- **Row alignment**: chips pair to message rows minute-by-minute from the session log, with virtualization-aware head/tail alignment; only mounted rows are scanned, so the chip count stays bounded on very long sessions.
+- Unit prices prefer DeepSeek's official usage export (same source and price×amount basis as "Used today"); when the export is unavailable a built-in default price table applies (cache-miss input ¥2 per million tokens, cache-hit input ¥0.2, output ¥3 — indicative only). Turns without a usage field or without a price are skipped; amounts are estimates and platform billing can lag.
 
 ## Refresh behavior
 
 - Immediately when switching between the two DeepSeek providers (DeepSeek account ↔ DeepSeek API) or to/from DeepSeek; switching models inside the same DeepSeek provider shares the same wallet and needs no new lookup.
-- Every 30 seconds while the page is visible.
+- The balance pill makes no periodic poll: it refreshes on cold start, provider switch, a cloud model step (1.5s coalesced), a click, and when the page becomes visible again.
+- The per-row spend/duration data uses a separate `sessionOnly=1` sessionCost request that never calls the official balance or usage APIs: it paints from the in-memory per-session cache first on switch, refreshes debounced 1.2s after a turn settles, self-heals with at most two retries per minute bucket, and keeps a 120s backstop poll; the Host dedupes bursts in a 700ms window and caches the fold by log length plus price signature, and the renderer caps its session cache at 50 sessions / 200k entries.
 - When the window regains focus or the network comes back.
 - About 1.5 seconds after a completed model step; bursts of steps coalesce into one refresh.
 - Clicking the coin toggles the details card (an outside click or Escape closes it); the card carries the manual "Refresh now" action. A failed refresh keeps the last good amount, adds a warning glyph beside it, and explains the failure in the details card or through the accessible label; with no earlier value the pill shows "Balance unavailable".
 
-DeepSeek billing can lag, so the reading is a polled snapshot rather than a per-token live deduction.
+DeepSeek billing can lag, so the reading is a trigger-refreshed snapshot rather than a per-token live deduction.
 
 ## Data and privacy
 
