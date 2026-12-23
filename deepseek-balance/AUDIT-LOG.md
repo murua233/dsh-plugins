@@ -159,3 +159,9 @@
 - 文档/ locale / DESCRIPTION 同步为「一轮结束 running true→false 刷新一次，中间步骤不刷新」；`package.json` 1.3.3。
 
 **验证**：`node --test test/*.test.mjs` 71/71；`node --check client.js`；无头 harness 增补 `useSessionStatus` mock 与断言：`running=true` 期间 `fetchLog` 不增长，`running true→false` 只触发 1 次无 sessionId 的钱包请求 + 1 次 sessionId 的 sessionOnly 请求，其余全部原有 harness 断言仍 ALL PASS；重载插件待验证。
+
+## 2026-12-24 — 插件说明去代码英文 + 发布 v1.3.3
+
+- `locale/zh.json` 的 `meta.description` 重写为面向用户的自然中文摘要（308 字）：去掉 `running`/`true`/`false`/`sessionOnly`/`inputTokens` 等代码字段，只保留 DeepSeek 等专有名词；`locale/en.json` 同步为自然英文摘要（887 字）。`package.json` description 同步简化。`docs/DETAIL.zh.md` 的中文正文也去掉 `TokenUsage` 字段名与内部路由参数等实现术语，改为可读表述（技术细节留在 README/代码注释）。
+- GitHub `murua233/dsh-plugins` main：提交 `8d6ec4a39733fa739fbf1e2732782c52f4d65987`（同步全部源码/测试/文档/AUDIT-LOG 并更新 README），`index.json` 更新为 v1.3.3、pin 到该提交（commit `0478a91e82893450efb2636b088a91ca47a6a72f`）；Release `v1.3.3` + `deepseek-balance-1.3.3.tgz`（46228 B，SHA-256 2d70d24b…f46，下载校验一致）。
+- awesome-dsh-plugin PR #25883 branch `list-deepseek-balance` 更新为 tarball v1.3.3（commit `643d3618b1086f4f069f05a6b1071b93dbb91f05`）。当时 PR 仍 open、无 review/comment；新 head 的 CI check 重新排队，旧 head 的 check 成功（仅 Node20 deprecation annotation）。
