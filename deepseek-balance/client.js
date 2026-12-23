@@ -406,6 +406,53 @@ window.__ModuleLoader__.load({
     /** Stable zero-shaped session spend (nothing billable yet or at all). */
     const NO_SESSION_COST = Object.freeze({ total: 0, cloudCount: 0, turns: [], allTurns: [] })
 
+    // Shared footer-row helpers: the cost chip and the provider-agnostic
+    // duration chip both pair transcript DOM footers with session turns.
+    const MSG_CLASS = 'dsb-msg-session'
+    const DUR_ATTR = 'data-dsb-duration'
+    const TIME_RE = /^\d{1,2}:\d{2}$/
+    const findFooters = (skipClass) => {
+      const footers = []
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT)
+      while (walker.nextNode()) {
+        const el = walker.currentNode
+        if (el.childElementCount !== 0 || !TIME_RE.test((el.textContent || '').trim())) continue
+        let prev = el.previousElementSibling
+        while (prev !== null && prev.className === skipClass) prev = prev.previousElementSibling
+        if (prev !== null && typeof prev.textContent === 'string' && prev.textContent.includes('tok')) footers.push(el)
+      }
+      return footers
+    }
+    const formatDur = (ms, lang) => {
+      const total = Math.max(0, Math.round(ms / 1000))
+      const sec = total % 60
+      const min = Math.floor(total / 60) % 60
+      const hour = Math.floor(total / 3600)
+      if (hour > 0) return lang === 'zh' ? `${hour} 小时 ${min} 分` : `${hour}h ${min}m`
+      if (min > 0) return lang === 'zh' ? `${min} 分 ${sec} 秒` : `${min}m ${sec}s`
+      return lang === 'zh' ? `${sec} 秒` : `${sec}s`
+    }
+    const validDur = (pair) => {
+      const ms = Number(pair.entry ? pair.entry.durationMs : null)
+      return Number.isFinite(ms) && ms > 0
+    }
+    const durKey = (pair) => `${pair.index}:${pair.entry.durationMs}`
+    const buildDuration = (pair, lang) => {
+      const ms = Number(pair.entry ? pair.entry.durationMs : null)
+      if (!Number.isFinite(ms) || ms <= 0) return null
+      const text = formatDur(ms, lang)
+      const seg = document.createElement('span')
+      // Mirror the time label's own class so size, color and spacing follow
+      // the same logic as the rest of the row; plain text, no controls.
+      seg.className = pair.footer.className
+      seg.setAttribute(DUR_ATTR, '1')
+      seg.setAttribute('data-dkey', durKey(pair))
+      seg.style.marginLeft = '8px'
+      seg.textContent = text
+      seg.title = lang === 'zh' ? `本轮用时 ${text}` : `This turn took ${text}`
+      return seg
+    }
+
     /**
      * A composer-dock pill between the built-in usage pill (order 1) and the
      * context meter that the composer renders right after the dock slot.
@@ -420,6 +467,7 @@ window.__ModuleLoader__.load({
       const stats = useProjection('sessionStats')
       const steps = stats && typeof stats.steps === 'number' ? stats.steps : 0
       const [data, setData] = useState(null)
+      const [durCost, setDurCost] = useState(null)
       const [hint, setHint] = useState(0)
       const [announcement, setAnnouncement] = useState('')
       const [phaseNow, setPhaseNow] = useState(() => Date.now())
@@ -521,6 +569,82 @@ window.__ModuleLoader__.load({
         ? current.sessionCost
         : NO_SESSION_COST
 
+      // Provider-agnostic per-turn duration: every session (local included)
+      // fetches its own session cost and paints a plain-text duration after
+      // each assistant footer. The balance pill above stays cloud-only.
+      useEffect(() => {
+        if (typeof sessionId !== 'string' || sessionId === '') return undefined
+        let alive = true
+        let controller = null
+        const load = async () => {
+          if (!alive) return
+          if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
+          if (controller !== null) return
+          const abort = new AbortController()
+          controller = abort
+          try {
+            const lang = typeof getLocale === 'function' ? getLocale() : 'en'
+            const url = `${ROUTE}?provider=${encodeURIComponent(provider)}&locale=${encodeURIComponent(lang)}&sessionId=${encodeURIComponent(sessionId)}`
+            const response = await fetch(url, {
+              signal: abort.signal,
+              headers: { accept: 'application/json' },
+              credentials: 'same-origin',
+            })
+            const body = await response.json()
+            if (!alive) return
+            setDurCost(body && typeof body.sessionCost === 'object' && body.sessionCost !== null ? body.sessionCost : null)
+          } catch {
+            if (alive) setDurCost(null)
+          } finally {
+            controller = null
+          }
+        }
+        load()
+        const onVisible = () => {
+          if (document.visibilityState === 'visible') load()
+        }
+        document.addEventListener('visibilitychange', onVisible)
+        const timer = window.setInterval(load, 30000)
+        return () => {
+          alive = false
+          if (controller !== null) controller.abort()
+          document.removeEventListener('visibilitychange', onVisible)
+          window.clearInterval(timer)
+        }
+      }, [sessionId, provider])
+      useEffect(() => {
+        const removeDurSpans = () => {
+          const stale = document.querySelectorAll(`[${DUR_ATTR}]`)
+          for (let index = 0; index < stale.length; index++) stale[index].remove()
+        }
+        const placeDur = () => {
+          const all = durCost && Array.isArray(durCost.allTurns) ? durCost.allTurns : []
+          const footers = findFooters(MSG_CLASS)
+          if (footers.length === 0 || all.length === 0) {
+            removeDurSpans()
+            return
+          }
+          // Virtualized transcripts render only part of the assistant footers;
+          // align the rendered tail with the matching tail of allTurns.
+          const offset = all.length - footers.length
+          const pairs = footers
+            .map((footer, index) => ({ footer, entry: all[Math.max(0, offset) + index], index }))
+            .filter(validDur)
+          const existing = document.querySelectorAll(`[${DUR_ATTR}]`)
+          if (existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].previousElementSibling === pair.footer)) return
+          removeDurSpans()
+          const lang = typeof getLocale === 'function' && getLocale() === 'zh' ? 'zh' : 'en'
+          for (const pair of pairs) {
+            const seg = buildDuration(pair, lang)
+            if (seg !== null) pair.footer.parentElement.insertBefore(seg, pair.footer.nextSibling)
+          }
+        }
+        placeDur()
+        const observer = new MutationObserver(placeDur)
+        observer.observe(document.body, { childList: true, subtree: true })
+        return () => observer.disconnect()
+      }, [durCost])
+
       // Every cloud DeepSeek reply gets a monochrome outlined coin plus its
       // own spend inline before the message's time label (the usage pill sits
       // immediately before it). The glyph copies the row's native text styling
@@ -531,16 +655,12 @@ window.__ModuleLoader__.load({
       useEffect(() => {
         if (!eligible) return undefined
         try {
-          const CLASS = 'dsb-msg-session'
+          const CLASS = MSG_CLASS
           const POP_CLASS = 'dsb-msg-pop'
-          const TIME_RE = /^\d{1,2}:\d{2}$/
-          // Plain-text per-turn duration chip rendered after the time label;
-          // the attribute is the removal hook (class mirrors the time label).
-          const DUR_ATTR = 'data-dsb-duration'
           let popup = null
           let popOwner = null
           const removeSpans = () => {
-            const stale = document.querySelectorAll(`.${CLASS}, [${DUR_ATTR}]`)
+            const stale = document.querySelectorAll(`.${CLASS}`)
             for (let index = 0; index < stale.length; index++) stale[index].remove()
           }
           const closePop = () => {
@@ -548,20 +668,6 @@ window.__ModuleLoader__.load({
             if (popOwner !== null) popOwner.setAttribute('aria-expanded', 'false')
             popup = null
             popOwner = null
-          }
-          // Assistant footers are leaf time labels whose preceding sibling is
-          // the usage pill (text ends in tok); user footers have no pill.
-          const findFooters = () => {
-            const footers = []
-            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT)
-            while (walker.nextNode()) {
-              const el = walker.currentNode
-              if (el.childElementCount !== 0 || !TIME_RE.test((el.textContent || '').trim())) continue
-              let prev = el.previousElementSibling
-              while (prev !== null && prev.className === CLASS) prev = prev.previousElementSibling
-              if (prev !== null && typeof prev.textContent === 'string' && prev.textContent.includes('tok')) footers.push(el)
-            }
-            return footers
           }
           const makeCoin = () => {
             const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -651,7 +757,7 @@ window.__ModuleLoader__.load({
             segment.setAttribute('aria-expanded', 'true')
             positionPop(segment)
           }
-          const pairKey = (pair) => `${pair.index}:${pair.turn.cost}:${pair.turn.hitCost}:${pair.turn.missCost}:${pair.turn.outCost}:${pair.turn.durationMs ?? ''}`
+          const pairKey = (pair) => `${pair.index}:${pair.turn.cost}:${pair.turn.hitCost}:${pair.turn.missCost}:${pair.turn.outCost}`
           const buildSegment = (pair) => {
             const segment = document.createElement('span')
             segment.className = CLASS
@@ -689,72 +795,35 @@ window.__ModuleLoader__.load({
             })
             return segment
           }
-          const formatDur = (ms, lang) => {
-            const total = Math.max(0, Math.round(ms / 1000))
-            const sec = total % 60
-            const min = Math.floor(total / 60) % 60
-            const hour = Math.floor(total / 3600)
-            if (hour > 0) return lang === 'zh' ? `${hour} 小时 ${min} 分` : `${hour}h ${min}m`
-            if (min > 0) return lang === 'zh' ? `${min} 分 ${sec} 秒` : `${min}m ${sec}s`
-            return lang === 'zh' ? `${sec} 秒` : `${sec}s`
-          }
-          const buildDuration = (pair) => {
-            const ms = Number(pair.entry ? pair.entry.durationMs : null)
-            if (!Number.isFinite(ms) || ms <= 0) return null
-            const lang = typeof getLocale === 'function' && getLocale() === 'zh' ? 'zh' : 'en'
-            const text = formatDur(ms, lang)
-            const seg = document.createElement('span')
-            // Mirror the time label's own class so size, color and spacing
-            // follow the same logic as the rest of the row; plain text only,
-            // no click handler, no controls.
-            seg.className = pair.footer.className
-            seg.setAttribute(DUR_ATTR, '1')
-            seg.setAttribute('data-dkey', `${pair.index}:${ms}`)
-            seg.style.marginLeft = '8px'
-            seg.textContent = text
-            seg.title = lang === 'zh' ? `本轮用时 ${text}` : `This turn took ${text}`
-            return seg
-          }
           const place = () => {
-            // The duration chip is a turn property (any provider), so it pairs
-            // with EVERY assistant footer; the cost chip stays cloud-only.
-            const all = Array.isArray(sessionCost.allTurns) ? sessionCost.allTurns : []
-            const turns = Array.isArray(sessionCost.turns) ? sessionCost.turns : []
-            const footers = findFooters()
-            if (footers.length === 0 || (turns.length === 0 && all.length === 0)) {
+            if (sessionCost.cloudCount <= 0) {
               closePop()
               removeSpans()
               return
             }
-            const pairs = turns.length === 0
-              ? []
-              : footers.length === turns.length
-                ? footers.map((footer, index) => ({ footer, turn: turns[index], index }))
-                : [{ footer: footers[footers.length - 1], turn: turns[turns.length - 1], index: turns.length - 1 }]
-            // Virtualized transcripts render only part of the assistant footers;
-            // align the rendered tail with the matching tail of allTurns.
-            const offset = all.length - footers.length
-            const durPairs = footers.length === 0 || all.length === 0
-              ? []
-              : footers
-                  .map((footer, index) => ({ footer, entry: all[Math.max(0, offset) + index], index }))
-                  .filter((pair) => {
-                    const ms = Number(pair.entry ? pair.entry.durationMs : null)
-                    return Number.isFinite(ms) && ms > 0
-                  })
+            const footers = findFooters(MSG_CLASS)
+            const turns = sessionCost.turns
+            if (footers.length === 0 || turns.length === 0) {
+              closePop()
+              removeSpans()
+              return
+            }
+            const pairs = footers.length === turns.length
+              ? footers.map((footer, index) => ({ footer, turn: turns[index], index }))
+              : [{ footer: footers[footers.length - 1], turn: turns[turns.length - 1], index: turns.length - 1 }]
             const existing = document.querySelectorAll(`.${CLASS}`)
-            const existingDur = document.querySelectorAll(`[${DUR_ATTR}]`)
-            const costMatch = existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-key') === pairKey(pair) && existing[index].nextSibling === pair.footer)
-            const durMatch = existingDur.length === durPairs.length && durPairs.every((pair, index) => existingDur[index].getAttribute('data-dkey') === `${pair.index}:${pair.entry.durationMs}` && existingDur[index].previousElementSibling === pair.footer)
-            if (costMatch && durMatch) return
+            if (existing.length === pairs.length) {
+              let match = true
+              for (let index = 0; index < pairs.length && match; index++) {
+                match = existing[index].getAttribute('data-key') === pairKey(pairs[index])
+                  && existing[index].nextSibling === pairs[index].footer
+              }
+              if (match) return
+            }
             closePop()
             removeSpans()
             for (const pair of pairs) {
               pair.footer.parentElement.insertBefore(buildSegment(pair), pair.footer)
-            }
-            for (const pair of durPairs) {
-              const dur = buildDuration(pair)
-              if (dur !== null) pair.footer.parentElement.insertBefore(dur, pair.footer.nextSibling)
             }
           }
           const onPointerDown = (event) => {
