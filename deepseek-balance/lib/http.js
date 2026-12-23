@@ -16,10 +16,17 @@ export function sendJson(res, status, payload) {
   res.end(JSON.stringify(payload))
 }
 
+/** Keep the per-token export rows private to the Host; the browser only needs the totals. */
+function publicUsage(value) {
+  if (value === null || typeof value !== 'object' || !Object.prototype.hasOwnProperty.call(value, 'rows')) return value
+  const { rows: _rows, ...rest } = value
+  return rest
+}
+
 /**
  * @param {ReturnType<import('./service.js').createBalanceService>} service
  * @param {{ query: () => Promise<unknown> } | null | undefined} [usageService]
- * @param {{ query: (sessionId: string) => Promise<unknown> } | null | undefined} [sessionCostService]
+ * @param {{ query: (sessionId: string, options?: object) => Promise<unknown> } | null | undefined} [sessionCostService]
  */
 export function createBalanceHttpHandler(service, usageService, sessionCostService) {
   return async (req, res, peer) => {
@@ -52,9 +59,11 @@ export function createBalanceHttpHandler(service, usageService, sessionCostServi
     // the wallet/usage arms keeps it from calling the official DeepSeek APIs.
     const sessionOnly = url.searchParams.get('sessionOnly') === '1'
     const sessionCostTask = sessionId !== '' && sessionCostService && typeof sessionCostService.query === 'function'
-      ? sessionCostService.query(sessionId)
+      ? sessionCostService.query(sessionId, { allowUsageFetch: !sessionOnly })
       : Promise.resolve(null)
-    const usageTask = usageService && typeof usageService.query === 'function'
+    // Do not even START the usage export request for sessionOnly: its result
+    // is discarded below and the export must not be hit for a local session.
+    const usageTask = !sessionOnly && usageService && typeof usageService.query === 'function'
       ? usageService.query()
       : Promise.resolve(null)
     const [balance, usage, sessionCost] = await Promise.allSettled([
@@ -71,7 +80,7 @@ export function createBalanceHttpHandler(service, usageService, sessionCostServi
       : sessionOnly
         ? { ok: true, provider, fetchedAt: Date.now(), sessionOnly: true }
         : { ok: false, provider, fetchedAt: Date.now(), error: { code: 'internal-error' } }
-    const todayUsed = usage.status === 'fulfilled' ? usage.value : null
+    const todayUsed = usage.status === 'fulfilled' ? publicUsage(usage.value) : null
     sendJson(res, 200, { ...result, todayUsed, sessionCost: sessionCost.status === 'fulfilled' ? sessionCost.value : null })
   }
 }

@@ -254,7 +254,9 @@ export function createUsageService(ctx, getOptions, fetchImpl) {
       if (csv === null) return failure('bad-response')
       const rows = parseUsageCsv(csv.toString('utf8'))
       if (rows === null) return failure('bad-response')
-      return { ok: true, cost: sumTokenCost(rows), currency: 'CNY', window: { start, end } }
+      // `rows` lets the session-cost fold reuse the official per-token prices
+      // from the same export (and doubles as the price-cache signature).
+      return { ok: true, cost: sumTokenCost(rows), currency: 'CNY', window: { start, end }, rows }
     } catch (error) {
       if (error === TIMEOUT) return failure('timeout')
       return failure(controller.signal.aborted ? 'timeout' : 'network')
@@ -281,5 +283,10 @@ export function createUsageService(ctx, getOptions, fetchImpl) {
     return task
   }
 
-  return { query }
+  /** Last fetched value, if any, without starting a network request. */
+  function peek() {
+    return cached === null ? null : cached.value
+  }
+
+  return { query, peek }
 }

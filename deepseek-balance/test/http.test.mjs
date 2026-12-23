@@ -161,3 +161,45 @@ test('sendJson always marks responses uncached and JSON', () => {
   assert.equal(res.headers['cache-control'], 'no-store')
   assert.deepEqual(JSON.parse(res.body), { ok: false, error: { code: 'teapot' } })
 })
+
+test('sessionOnly never touches balance or usage services and tells sessionCost to skip usage fetch', async () => {
+  let balanceCalls = 0
+  let usageCalls = 0
+  let seenOptions = null
+  const service = { async query() { balanceCalls += 1; return { ok: true } } }
+  const usageService = { async query() { usageCalls += 1; return { ok: true, cost: 9, currency: 'CNY' } } }
+  const sessionCostService = {
+    async query(sessionId, options) { seenOptions = options; return { ok: true, total: 0.1, cloudCount: 1, turns: [], allTurns: [] } },
+  }
+  const handler = createBalanceHttpHandler(service, usageService, sessionCostService)
+  for (const provider of ['deepseek-account', 'local-qwen4']) {
+    const res = makeRes()
+    await handler(makeReq('GET', `/dsh-deepseek-balance/query?provider=${provider}&sessionId=sid-1&sessionOnly=1`), res, OWNER)
+    assert.equal(res.statusCode, 200)
+    assert.equal(res.headers['cache-control'], 'no-store')
+    const body = JSON.parse(res.body)
+    assert.equal(body.ok, true)
+    assert.equal(body.sessionOnly, true)
+    assert.equal(body.todayUsed, null)
+    assert.equal(body.sessionCost.total, 0.1)
+  }
+  // Give any accidentally-started promise a macrotask to run its body.
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(balanceCalls, 0)
+  assert.equal(usageCalls, 0)
+  assert.deepEqual(seenOptions, { allowUsageFetch: false })
+})
+
+test('full snapshot strips per-token export rows from todayUsed before sending it to the browser', async () => {
+  const service = { async query() { return { ok: true, provider: 'deepseek-account', wallets: [], fetchedAt: 1 } } }
+  const usageService = {
+    async query() {
+      return { ok: true, cost: 7, currency: 'CNY', window: { start: 1, end: 2 }, fetchedAt: 3, rows: [{ type: 'output_tokens', amount: 1, price: 1 }] }
+    },
+  }
+  const res = makeRes()
+  await createBalanceHttpHandler(service, usageService)(makeReq('GET', '/dsh-deepseek-balance/query?provider=deepseek-account'), res, OWNER)
+  const body = JSON.parse(res.body)
+  assert.deepEqual(body.todayUsed, { ok: true, cost: 7, currency: 'CNY', window: { start: 1, end: 2 }, fetchedAt: 3 })
+  assert.equal('rows' in body.todayUsed, false)
+})

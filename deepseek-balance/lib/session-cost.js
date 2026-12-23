@@ -13,8 +13,8 @@
  */
 
 /** Indicative fallback (CNY per million tokens), deepseek-flash off-peak per
- *  the 2026-12 official table; only used when the model AND phase are both
- *  unresolvable and the usage export is unavailable. */
+ *  the 2026-12 official table; only used when the model is not recognised and
+ *  the official usage export is unavailable. */
 export const DEFAULT_PRICES_PER_MILLION = Object.freeze({ inputMiss: 1, inputHit: 0.02, output: 4 })
 
 /** Official two-model, two-phase prices (CNY per million tokens), per
@@ -116,22 +116,49 @@ export function toFiniteNumber(value) {
   return Number.isFinite(parsed) ? parsed : null
 }
 
-/** Per-token prices from official usage export rows (null when unusable). */
+/**
+ * Per-token prices from official usage export rows (null when unusable).
+ * The export can contain several rows for the same token type (different
+ * models, keys or phases), so collapse each type to its amount-weighted
+ * average instead of trusting the first row. A single distinct price is
+ * returned verbatim (no floating-point drift for the common one-row case).
+ */
 export function pricesFromRows(rows) {
   if (!Array.isArray(rows)) return null
-  let miss = null
-  let hit = null
-  let out = null
+  const add = (bucket, price, amount) => {
+    const weight = Number.isFinite(amount) && amount > 0 ? amount : 0
+    bucket.set(price, (bucket.get(price) ?? 0) + weight)
+  }
+  const finalize = (bucket) => {
+    if (bucket.size === 0) return null
+    if (bucket.size === 1) return bucket.keys().next().value
+    let weight = 0
+    let cost = 0
+    for (const [price, amount] of bucket) {
+      weight += amount
+      cost += price * amount
+    }
+    if (weight > 0) return cost / weight
+    return bucket.keys().next().value
+  }
+  const missBucket = new Map()
+  const hitBucket = new Map()
+  const outBucket = new Map()
+  const inputFallbackBucket = new Map()
   for (const row of rows) {
     if (!row || typeof row !== 'object') continue
     const price = toFiniteNumber(row.price)
     if (price === null || price < 0) continue
     const type = typeof row.type === 'string' ? row.type : ''
-    if (type === 'input_cache_miss_tokens' && miss === null) miss = price
-    else if (type === 'input_cache_hit_tokens' && hit === null) hit = price
-    else if (type === 'output_tokens' && out === null) out = price
-    else if (type === 'input_tokens' && miss === null) miss = price
+    const amount = toFiniteNumber(row.amount)
+    if (type === 'input_cache_miss_tokens') add(missBucket, price, amount)
+    else if (type === 'input_cache_hit_tokens') add(hitBucket, price, amount)
+    else if (type === 'output_tokens') add(outBucket, price, amount)
+    else if (type === 'input_tokens') add(inputFallbackBucket, price, amount)
   }
+  const miss = finalize(missBucket) ?? finalize(inputFallbackBucket)
+  const hit = finalize(hitBucket)
+  const out = finalize(outBucket)
   if (miss === null && hit === null && out === null) return null
   return { miss: miss ?? 0, hit: hit ?? 0, out: out ?? 0 }
 }
@@ -148,9 +175,12 @@ export function resolvePrices(rows) {
   return pricesFromRows(rows) ?? defaultPricesPerToken()
 }
 
-/** Only DeepSeek cloud routes bill the DeepSeek wallet; local/third-party stay out. */
-export function isCloudModelText(text) {
-  return typeof text === 'string' && text.includes('deepseek')
+/** Only the two official DeepSeek providers bill the DeepSeek wallet. A
+ *  third-party/compatible route that merely has "deepseek" in its id or model
+ *  name must stay out, so match the exact provider id instead of a substring. */
+const CLOUD_PROVIDERS = new Set(['deepseek-account', 'deepseek-official'])
+export function isCloudProvider(provider) {
+  return typeof provider === 'string' && CLOUD_PROVIDERS.has(provider)
 }
 
 /** Lowercase haystack of a message source's provider/model strings. */
@@ -175,8 +205,14 @@ export function modelLabel(text) {
 
 /**
  * Usage of one `assistant/message` event payload, or null when the event
- * carries none. DeepSeek bills input as cache-hit plus cache-miss; the log's
- * TokenUsage exposes the hit side as cacheReadTokens, so miss = input - hit.
+ * carries none.
+ *
+ * DSH's TokenUsage counts are DISJOINT: `inputTokens` is the uncached input
+ * only, cache hits are reported separately as `cacheReadTokens` and (for
+ * adapters that report it) cache writes as `cacheWriteTokens`. The previous
+ * `input - cacheRead` formula zeroed out every real cache-miss charge; the
+ * uncached input (and cache-write input, which has no separate DeepSeek
+ * tariff) is the miss side.
  */
 export function eventUsage(data) {
   if (!data || typeof data !== 'object') return null
@@ -185,9 +221,11 @@ export function eventUsage(data) {
   const rawInput = toFiniteNumber(usage.inputTokens)
   const rawOutput = toFiniteNumber(usage.outputTokens)
   if (rawInput === null && rawOutput === null) return null
-  const input = rawInput ?? 0
-  const hit = toFiniteNumber(usage.cacheReadTokens) ?? 0
-  return { input, output: rawOutput ?? 0, hit, miss: Math.max(0, input - hit) }
+  const input = Math.max(0, rawInput ?? 0)
+  const output = Math.max(0, rawOutput ?? 0)
+  const hit = Math.max(0, toFiniteNumber(usage.cacheReadTokens) ?? 0)
+  const write = Math.max(0, toFiniteNumber(usage.cacheWriteTokens) ?? 0)
+  return { input, output, hit, write, miss: input + write }
 }
 
 /**
@@ -240,7 +278,7 @@ export function computeSessionCost(events, fallbackPrices) {
     allTurns.push(entry)
     const source = data && typeof data.message === 'object' ? data.message.source : null
     const text = messageModelText(source)
-    if (!isCloudModelText(text)) continue
+    if (!isCloudProvider(source && source.provider)) continue
     cloudCount++
     const phase = phaseAt(eventTimeMs(data, event))
     const table = modelPriceTable(text)
@@ -299,7 +337,7 @@ export function computeSessionCost(events, fallbackPrices) {
  * read-only, folds its log, and prices it with the official usage export when
  * that is available. Never throws; failures come back as { ok: false }.
  * @param {import('@deepseek-ai/cordis').Context} ctx
- * @param {{ query?: () => Promise<unknown> }} [usageService]
+ * @param {{ query?: () => Promise<unknown>, peek?: () => unknown }} [usageService]
  */
 export function createSessionCostService(ctx, usageService) {
   // Short-lived dedupe cache: bursty client triggers (step tick + self-heal +
@@ -312,30 +350,47 @@ export function createSessionCostService(ctx, usageService) {
   // still exact. Without this every 120s backstop or self-heal on a
   // thousand-message session re-decompresses and re-folds the whole log.
   const folds = new Map()
-  const priceSignature = (rows) => rows.map((row) => `${row.type}:${row.amount}:${row.price}`).join('|')
+  const priceSignature = (prices) => `${prices.miss}|${prices.hit}|${prices.out}`
   return {
-    async query(sessionId) {
+    /**
+     * @param {string} sessionId
+     * @param {{ allowUsageFetch?: boolean }} [options] When allowUsageFetch is
+     *   false (the sessionOnly route), use only the already-cached usage
+     *   export (peek) and never start a platform usage request.
+     */
+    async query(sessionId, options = {}) {
       if (typeof sessionId !== 'string' || sessionId === '') return { ok: false, error: { code: 'bad-request' } }
-      const hit = recent.get(sessionId)
+      const allowUsageFetch = options?.allowUsageFetch !== false
+      const modeKey = `${sessionId}\u0000${allowUsageFetch ? 'full' : 'cached'}`
+      const hit = recent.get(modeKey)
       if (hit !== undefined && Date.now() - hit.at < 700) return hit.result
       try {
         const data = await ctx.sessionData.open(sessionId, { mode: 'read' })
         const events = data.snapshotEvents()
         let rows = []
         try {
-          const usage = usageService && typeof usageService.query === 'function' ? await usageService.query() : null
-          if (usage && typeof usage === 'object' && usage.ok === true && Array.isArray(usage.rows)) rows = usage.rows
+          let usage = null
+          if (usageService && typeof usageService.peek === 'function') {
+            usage = usageService.peek()
+          }
+          if (usage && typeof usage === 'object' && usage.ok === true && Array.isArray(usage.rows)) {
+            rows = usage.rows
+          } else if (allowUsageFetch && usageService && typeof usageService.query === 'function') {
+            usage = await usageService.query()
+            if (usage && typeof usage === 'object' && usage.ok === true && Array.isArray(usage.rows)) rows = usage.rows
+          }
         } catch { /* default prices cover a failed export */ }
-        const signature = priceSignature(rows)
-        const fold = folds.get(sessionId)
+        const prices = resolvePrices(rows)
+        const signature = priceSignature(prices)
+        const fold = folds.get(modeKey)
         if (fold !== undefined && fold.len === events.length && fold.sig === signature) {
-          recent.set(sessionId, { at: Date.now(), result: fold.result })
+          recent.set(modeKey, { at: Date.now(), result: fold.result })
           return fold.result
         }
-        const result = { ok: true, ...computeSessionCost(events, resolvePrices(rows)), currency: 'CNY' }
-        folds.set(sessionId, { len: events.length, sig: signature, result })
+        const result = { ok: true, ...computeSessionCost(events, prices), currency: 'CNY' }
+        folds.set(modeKey, { len: events.length, sig: signature, result })
         while (folds.size > 50) folds.delete(folds.keys().next().value)
-        recent.set(sessionId, { at: Date.now(), result })
+        recent.set(modeKey, { at: Date.now(), result })
         while (recent.size > 50) recent.delete(recent.keys().next().value)
         return result
       } catch {

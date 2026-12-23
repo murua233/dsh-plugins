@@ -13,9 +13,12 @@ window.__ModuleLoader__.load({
     const API_KEY_PROVIDER = 'deepseek-official'
     const HINT_DELAY_MS = 1500
     const MANUAL_DEBOUNCE_MS = 2000
-    /** Last successful balance snapshot per provider; survives conversation
-     *  switches so re-mounting the pill never re-fetches on its own. */
+    /** Last successful balance snapshot per provider. Only the provider-level
+     *  data is cached (never a sessionCost fold); a switch paints it at once,
+     *  and a snapshot older than the TTL is refreshed in the background. */
     const balanceCache = new Map()
+    const BALANCE_CACHE_MAX = 4
+    const BALANCE_CACHE_TTL_MS = 30_000
     const CURRENCY_SYMBOLS = Object.freeze({ CNY: '¥', USD: '$' })
 
     // DeepSeek bills at half price outside its peak windows. Peak = Beijing
@@ -262,7 +265,7 @@ window.__ModuleLoader__.load({
       if (value.ok === true) {
         const cost = Number(value.cost)
         if (!Number.isFinite(cost)) return null
-        return { ok: true, cost, currency: typeof value.currency === 'string' ? value.currency : 'CNY', rows: Array.isArray(value.rows) ? value.rows : [] }
+        return { ok: true, cost, currency: typeof value.currency === 'string' ? value.currency : 'CNY' }
       }
       if (value.ok === false) {
         const error = value.error !== null && typeof value.error === 'object' && typeof value.error.code === 'string'
@@ -271,27 +274,6 @@ window.__ModuleLoader__.load({
         return { ok: false, error }
       }
       return null
-    }
-
-    /**
-     * Normalize the host's `sessionCost` payload into { total, cloudCount,
-     * turns, allTurns } when the fold succeeded, or null when absent or failed (older
-     * host, failed lookup, or nothing billable in this session).
-     */
-    function readSessionCost(payload) {
-      const value = payload !== null && typeof payload === 'object' ? payload.sessionCost : null
-      if (value === null || typeof value !== 'object' || value.ok !== true) return null
-      const total = Number(value.total)
-      if (!Number.isFinite(total)) return null
-      return {
-        total,
-        cloudCount: Number(value.cloudCount) || 0,
-        turns: Array.isArray(value.turns) ? value.turns : [],
-        // Kept alongside `turns` so the normalized copy describes the same
-        // per-message entries as the raw payload (dropping it once made the
-        // cloud cost chip pair against an empty list and vanish).
-        allTurns: Array.isArray(value.allTurns) ? value.allTurns : [],
-      }
     }
 
     /**
@@ -407,8 +389,6 @@ window.__ModuleLoader__.load({
       )
     }
 
-    /** Stable zero-shaped session spend (nothing billable yet or at all). */
-    const NO_SESSION_COST = Object.freeze({ total: 0, cloudCount: 0, turns: [], allTurns: [] })
     // Per-session sessionCost cache so switching conversations paints the
     // footer chips from cache immediately and refreshes in the background.
     const SESSION_COST_CACHE = new Map()
@@ -418,7 +398,12 @@ window.__ModuleLoader__.load({
     const MSG_CLASS = 'dsb-msg-session'
     const DUR_ATTR = 'data-dsb-duration'
     const TIME_RE = /^\d{1,2}:\d{2}$/
+    // Both chip effects run in the same debounce tick after a mutation and
+    // share one leaf-element scan instead of each walking the whole body.
+    let footerScanVersion = 0
+    let footerCache = { version: -1, skipClass: '', list: [] }
     const findFooters = (skipClass) => {
+      if (footerCache.version === footerScanVersion && footerCache.skipClass === skipClass) return footerCache.list
       const footers = []
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT)
       while (walker.nextNode()) {
@@ -428,6 +413,7 @@ window.__ModuleLoader__.load({
         while (prev !== null && (prev.className === skipClass || prev.hasAttribute(DUR_ATTR))) prev = prev.previousElementSibling
         if (prev !== null && typeof prev.textContent === 'string' && prev.textContent.includes('tok')) footers.push(el)
       }
+      footerCache = { version: footerScanVersion, skipClass, list: footers }
       return footers
     }
     const formatDur = (ms, lang) => {
@@ -524,27 +510,36 @@ window.__ModuleLoader__.load({
      * Renders nothing for every provider except the two official DeepSeek
      * routes; local and third-party models stay clean.
      */
-    function BalancePill({ useBalanceModel, useProjection, sessionId, t, getLocale }) {
+    const EMPTY_SESSION_STATUS = new Map()
+    const useSessionStatusFallback = (selector) => selector(EMPTY_SESSION_STATUS)
+
+    function BalancePill({ useBalanceModel, useSessionStatus = useSessionStatusFallback, sessionId, t, getLocale }) {
       const provider = useBalanceModel(state => (
         state && state.current && typeof state.current.provider === 'string' ? state.current.provider : null
       ))
       const eligible = provider === ACCOUNT_PROVIDER || provider === API_KEY_PROVIDER
-      const stats = useProjection('sessionStats')
-      const steps = stats && typeof stats.steps === 'number' ? stats.steps : 0
+      // Host running state is true for the whole turn and false once it has
+      // ended (completed, failed or cancelled). This replaces the old
+      // per-closed-step signal, which refreshed the wallet many times inside
+      // one long thinking/tool-call turn.
+      const running = useSessionStatus((snapshot) => {
+        if (!snapshot || typeof snapshot.get !== 'function' || typeof sessionId !== 'string') return undefined
+        const status = snapshot.get(sessionId)
+        return status && typeof status === 'object' ? status.running : undefined
+      })
       const [data, setData] = useState(null)
       const [durCost, setDurCost] = useState(null)
-      // Bumped (debounced) when new model steps land so the per-turn
-      // sessionCost refetches right after a turn completes instead of waiting
-      // for the 30s poll; also drives the bounded self-heal refetch in placeDur.
+      // durTick drives the sessionCost refetch (turn end + bounded self-heal).
+      // turnTick additionally refreshes the wallet/today-used snapshot once.
       const [durTick, setDurTick] = useState(0)
-      const durBumpTimer = useRef(0)
+      const [turnTick, setTurnTick] = useState(0)
       const healRef = useRef({ key: '', attempts: 0, at: 0 })
-      const [hint, setHint] = useState(0)
       const [announcement, setAnnouncement] = useState('')
       const [phaseNow, setPhaseNow] = useState(() => Date.now())
       const [open, setOpen] = useState(false)
       const manualRefresh = useRef({ active: false, sawLoading: false })
-      const lastSteps = useRef(steps)
+      const lastRunningRef = useRef({ sessionId, running })
+      const lastProviderRef = useRef(null)
       const triggerRef = useRef(null)
       const lastFetchStart = useRef(0)
       const pendingManual = useRef(false)
@@ -630,15 +625,23 @@ window.__ModuleLoader__.load({
 
       // Derived before every effect: effect dependency arrays are evaluated
       // during render, so a const declared below them would hit a TDZ error
-      // and crash the whole pill. Zero-shaped fallback keeps sessionCost an
-      // object on the very first render (before any fetch resolves).
+      // and crash the whole pill.
       const current = data && data.provider === provider ? data : null
       const wallets = current ? current.wallets : []
       const hasWallets = wallets.length > 0
       const todayUsed = current ? current.todayUsed : null
-      const sessionCost = current && current.sessionCost !== null && typeof current.sessionCost === 'object'
-        ? current.sessionCost
-        : NO_SESSION_COST
+
+      // A turn-end transition (same session, true → false) refreshes both the
+      // wallet snapshot and the per-session cost fold exactly once. Switching
+      // sessions or spurious undefined/false transitions never count.
+      useEffect(() => {
+        const previous = lastRunningRef.current
+        lastRunningRef.current = { sessionId, running }
+        if (previous.sessionId === sessionId && previous.running === true && running === false) {
+          setDurTick(value => value + 1)
+          setTurnTick(value => value + 1)
+        }
+      }, [sessionId, running])
 
       // Provider-agnostic per-turn duration: every session (local included)
       // fetches its own session cost and paints a plain-text duration after
@@ -648,7 +651,12 @@ window.__ModuleLoader__.load({
         let alive = true
         let controller = null
         const cached = SESSION_COST_CACHE.get(sessionId)
-        if (cached !== undefined) setDurCost(cached)
+        if (cached !== undefined) {
+          // Touch on read so the map behaves as LRU, not FIFO.
+          SESSION_COST_CACHE.delete(sessionId)
+          SESSION_COST_CACHE.set(sessionId, cached)
+          setDurCost(cached)
+        }
         // Uncached session: drop the previous session's turns right away so
         // live footers can never be paired against another session's costs.
         else setDurCost(null)
@@ -672,16 +680,19 @@ window.__ModuleLoader__.load({
             if (!alive) return
             const next = body && typeof body.sessionCost === 'object' && body.sessionCost !== null ? body.sessionCost : null
             if (next !== null) {
+              SESSION_COST_CACHE.delete(sessionId)
               SESSION_COST_CACHE.set(sessionId, next)
-              // LRU-ish cap: Map keeps insertion order; drop the oldest entries
+              // LRU cap: Map keeps insertion order; drop the oldest entries
               // so a long-lived process cannot grow the cache without bound.
               while (SESSION_COST_CACHE.size > 50) SESSION_COST_CACHE.delete(SESSION_COST_CACHE.keys().next().value)
               // Entry budget: a thousand-message session carries ~1k allTurns
-              // entries; keep the total bounded so fifty such sessions cannot
-              // stack up hundreds of MB in the renderer.
+              // entries plus the same number of cloud `turns`; count both so
+              // fifty such sessions cannot stack up hundreds of MB.
               const entryTotal = () => {
                 let n = 0
-                for (const value of SESSION_COST_CACHE.values()) n += Array.isArray(value.allTurns) ? value.allTurns.length : 0
+                for (const value of SESSION_COST_CACHE.values()) {
+                  n += (Array.isArray(value.allTurns) ? value.allTurns.length : 0) + (Array.isArray(value.turns) ? value.turns.length : 0)
+                }
                 return n
               }
               let evictions = 0
@@ -732,7 +743,7 @@ window.__ModuleLoader__.load({
           // log has not been fetched yet). Refetch a bounded number of times
           // per footer count so a turn that can never pair (missing turn/end)
           // cannot loop forever.
-          if (durCost !== null && footers.length > 0 && pairs.length < footers.length) {
+          if (!running && durCost !== null && footers.length > 0 && pairs.length < footers.length) {
             const healKey = `${sessionId}:${footers.length}`
             const now = Date.now()
             const heal = healRef.current
@@ -761,6 +772,7 @@ window.__ModuleLoader__.load({
         // every token flush; a full transcript scan per batch is wasted work.
         let durTimer = 0
         const observer = new MutationObserver(() => {
+          footerScanVersion += 1
           window.clearTimeout(durTimer)
           durTimer = window.setTimeout(placeDur, 250)
         })
@@ -769,7 +781,7 @@ window.__ModuleLoader__.load({
           window.clearTimeout(durTimer)
           observer.disconnect()
         }
-      }, [durCost])
+      }, [durCost, running])
 
       // Every cloud DeepSeek reply gets a monochrome outlined coin plus its
       // own spend inline before the message's time label (the usage pill sits
@@ -972,6 +984,7 @@ window.__ModuleLoader__.load({
           place()
           let timer = 0
           const observer = new MutationObserver(() => {
+            footerScanVersion += 1
             window.clearTimeout(timer)
             timer = window.setTimeout(place, 250)
           })
@@ -990,30 +1003,6 @@ window.__ModuleLoader__.load({
           return undefined
         }
       }, [eligible, durCost, t])
-      // A finished model step is a good moment to look at the wallet again.
-      // Coalesce bursts of steps into one delayed refresh.
-      useEffect(() => {
-        if (lastSteps.current === steps) return
-        const grew = steps > lastSteps.current
-        lastSteps.current = steps
-        if (grew) {
-          // Debounced so a burst of steps collapses into one refetch shortly
-          // after the turn settles; the fetch effect paints cache first.
-          window.clearTimeout(durBumpTimer.current)
-          durBumpTimer.current = window.setTimeout(() => setDurTick(value => value + 1), 1200)
-        }
-        if (grew && eligible) setHint(value => value + 1)
-      }, [steps, eligible])
-
-      useEffect(() => {
-        if (hint === 0) return undefined
-        const timer = setTimeout(() => {
-          const trigger = triggerRef.current
-          if (trigger !== null) trigger()
-        }, HINT_DELAY_MS)
-        return () => clearTimeout(timer)
-      }, [hint])
-
       // Announce the outcome of a user-initiated refresh through a polite live
       // region. A manual refresh must first pass through its loading state so
       // the pre-click value is never announced as the new result.
@@ -1042,6 +1031,7 @@ window.__ModuleLoader__.load({
 
       useEffect(() => {
         if (!eligible) {
+          lastProviderRef.current = null
           triggerRef.current = null
           setOpen(false)
           setData(prev => (prev === null ? prev : null))
@@ -1057,7 +1047,7 @@ window.__ModuleLoader__.load({
           setData(prev => (
             prev && prev.provider === requestProvider
               ? { ...prev, loading: false, error }
-              : { provider: requestProvider, loading: false, wallets: [], fetchedAt: 0, error, available: true, todayUsed: null, sessionCost: null }
+              : { provider: requestProvider, loading: false, wallets: [], fetchedAt: 0, error, available: true, todayUsed: null }
           ))
         }
 
@@ -1075,7 +1065,7 @@ window.__ModuleLoader__.load({
           setData(prev => (
             prev && prev.provider === requestProvider
               ? { ...prev, loading: true, error: null }
-              : { provider: requestProvider, loading: true, wallets: [], fetchedAt: 0, error: null, available: true, todayUsed: null, sessionCost: null }
+              : { provider: requestProvider, loading: true, wallets: [], fetchedAt: 0, error: null, available: true, todayUsed: null }
           ))
           try {
             let locale = 'en'
@@ -1083,7 +1073,10 @@ window.__ModuleLoader__.load({
               const readLocale = getLocaleRef.current
               if (typeof readLocale === 'function') locale = String(readLocale() || 'en')
             } catch { /* the request still works with the default locale */ }
-            const url = `${ROUTE}?provider=${encodeURIComponent(requestProvider)}&locale=${encodeURIComponent(locale)}&sessionId=${encodeURIComponent(typeof sessionId === 'string' ? sessionId : '')}`
+            // The wallet snapshot is provider-level, not session-level. Do not
+            // send sessionId: the per-session sessionCost fold is fetched by
+            // the sessionOnly arm, so every request does exactly one job.
+            const url = `${ROUTE}?provider=${encodeURIComponent(requestProvider)}&locale=${encodeURIComponent(locale)}`
             const response = await fetch(url, {
               method: 'GET',
               headers: { accept: 'application/json' },
@@ -1106,11 +1099,12 @@ window.__ModuleLoader__.load({
                 error: null,
                 wallets,
                 todayUsed: readTodayUsed(payload),
-                sessionCost: readSessionCost(payload),
                 available: payload.available !== false,
                 fetchedAt: Number(payload.fetchedAt) || Date.now(),
               }
-              balanceCache.set(`${requestProvider}\u0000${typeof sessionId === 'string' ? sessionId : ''}`, next)
+              balanceCache.delete(requestProvider)
+              balanceCache.set(requestProvider, next)
+              while (balanceCache.size > BALANCE_CACHE_MAX) balanceCache.delete(balanceCache.keys().next().value)
               setData(next)
               return
             }
@@ -1135,20 +1129,38 @@ window.__ModuleLoader__.load({
 
         const trigger = () => { void load() }
         triggerRef.current = trigger
-        // Switching conversations re-mounts the pill; show the last fetched
-        // balance for this provider instead of re-fetching, so a switch no
-        // longer looks like a refresh. Only a cold start fetches.
-        const cached = balanceCache.get(`${provider}\u0000${typeof sessionId === 'string' ? sessionId : ''}`)
+        // Paint the provider-level cache immediately. Refresh when there is no
+        // cache, when the provider changed, or when the cached snapshot is old;
+        // a quick model/session switch within the same provider reuses it.
+        const cached = balanceCache.get(provider)
+        const providerChanged = lastProviderRef.current !== provider
+        lastProviderRef.current = provider
         if (cached !== undefined) setData(cached)
-        else void load()
+        const cachedAt = cached !== undefined ? Number(cached.fetchedAt) : NaN
+        const cacheAge = Number.isFinite(cachedAt) ? Date.now() - cachedAt : Infinity
+        if (cached === undefined || providerChanged || cacheAge >= BALANCE_CACHE_TTL_MS) void load()
+        const onFocus = () => { void load() }
+        const onOnline = () => { void load() }
+        window.addEventListener('focus', onFocus)
+        window.addEventListener('online', onOnline)
 
         return () => {
           alive = false
           if (triggerRef.current === trigger) triggerRef.current = null
+          window.removeEventListener('focus', onFocus)
+          window.removeEventListener('online', onOnline)
           window.clearTimeout(timer)
           if (controller !== null) controller.abort()
         }
-      }, [eligible, provider, sessionId])
+      }, [eligible, provider])
+
+      // Refresh the wallet/today-used once when the turn just ended. Declared
+      // after the main effect so triggerRef is already assigned on that render.
+      useEffect(() => {
+        if (turnTick === 0 || !eligible) return
+        const trigger = triggerRef.current
+        if (trigger !== null) trigger()
+      }, [turnTick, eligible])
 
       if (!eligible) return null
 
@@ -1278,7 +1290,7 @@ window.__ModuleLoader__.load({
     })
 
     return {
-      inject: ['slots', 'locale', 'modelDirectories'],
+      inject: ['slots', 'locale', 'modelDirectories', 'uiSession.sessionStatus'],
       apply(ctx, config) {
         ctx.effect(() => ctx.locale.register(NS, { zh: STRINGS.zh, en: STRINGS.en }), 'deepseek-balance: dictionaries')
 

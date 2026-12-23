@@ -130,7 +130,7 @@ function applyClient(plugin, config) {
 
 test('client plugin registers one new dock entry after usage with bilingual dictionaries', () => {
   const plugin = loadClient()
-  assert.deepEqual([...plugin.inject], ['slots', 'locale', 'modelDirectories'])
+  assert.deepEqual([...plugin.inject], ['slots', 'locale', 'modelDirectories', 'uiSession.sessionStatus'])
   const { captured, store } = applyClient(plugin, {})
   const { registration, component, dictionaries } = captured
   assert.equal(registration.name, 'conversation.composer.dock')
