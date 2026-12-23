@@ -676,6 +676,19 @@ window.__ModuleLoader__.load({
               // LRU-ish cap: Map keeps insertion order; drop the oldest entries
               // so a long-lived process cannot grow the cache without bound.
               while (SESSION_COST_CACHE.size > 50) SESSION_COST_CACHE.delete(SESSION_COST_CACHE.keys().next().value)
+              // Entry budget: a thousand-message session carries ~1k allTurns
+              // entries; keep the total bounded so fifty such sessions cannot
+              // stack up hundreds of MB in the renderer.
+              const entryTotal = () => {
+                let n = 0
+                for (const value of SESSION_COST_CACHE.values()) n += Array.isArray(value.allTurns) ? value.allTurns.length : 0
+                return n
+              }
+              let evictions = 0
+              while (entryTotal() > 200000 && SESSION_COST_CACHE.size > 1 && evictions < 60) {
+                SESSION_COST_CACHE.delete(SESSION_COST_CACHE.keys().next().value)
+                evictions += 1
+              }
             }
             setDurCost(next)
           } catch {
