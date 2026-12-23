@@ -433,8 +433,8 @@ window.__ModuleLoader__.load({
       if (min > 0) return lang === 'zh' ? `${min} 分 ${sec} 秒` : `${min}m ${sec}s`
       return lang === 'zh' ? `${sec} 秒` : `${sec}s`
     }
-    const validDur = (pair) => {
-      const ms = Number(pair.entry ? pair.entry.durationMs : null)
+    const validDur = (entry) => {
+      const ms = Number(entry ? entry.durationMs : null)
       return Number.isFinite(ms) && ms > 0
     }
     const durKey = (pair) => `${pair.entry.at}:${pair.entry.durationMs}`
@@ -447,9 +447,18 @@ window.__ModuleLoader__.load({
       return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
     }
     const pairFootersByTime = (footers, entries, accept) => {
+      const accepted = entries.filter(accept)
+      const timed = accepted.filter((entry) => typeof entry.at === 'number')
+      if (timed.length === 0) {
+        // Host predates the per-entry timestamps: fall back to tail
+        // alignment so chips still appear instead of vanishing.
+        const offset = accepted.length - footers.length
+        return footers
+          .map((footer, index) => ({ footer, entry: accepted[Math.max(0, offset) + index], index }))
+          .filter((pair) => pair.entry !== undefined)
+      }
       const queue = new Map()
-      for (const entry of entries) {
-        if (!accept(entry) || typeof entry.at !== 'number') continue
+      for (const entry of timed) {
         const key = minuteKeyOf(entry.at)
         if (!queue.has(key)) queue.set(key, [])
         queue.get(key).push(entry)
