@@ -307,6 +307,12 @@ export function createSessionCostService(ctx, usageService) {
   // within a second is pure waste. 700ms keeps the window below any human-
   // visible turn latency so freshness never suffers.
   const recent = new Map()
+  // Fold cache for long sessions: the log is append-only, so an unchanged
+  // event count plus an unchanged price signature means the previous fold is
+  // still exact. Without this every 120s backstop or self-heal on a
+  // thousand-message session re-decompresses and re-folds the whole log.
+  const folds = new Map()
+  const priceSignature = (rows) => rows.map((row) => `${row.type}:${row.amount}:${row.price}`).join('|')
   return {
     async query(sessionId) {
       if (typeof sessionId !== 'string' || sessionId === '') return { ok: false, error: { code: 'bad-request' } }
@@ -320,7 +326,15 @@ export function createSessionCostService(ctx, usageService) {
           const usage = usageService && typeof usageService.query === 'function' ? await usageService.query() : null
           if (usage && typeof usage === 'object' && usage.ok === true && Array.isArray(usage.rows)) rows = usage.rows
         } catch { /* default prices cover a failed export */ }
+        const signature = priceSignature(rows)
+        const fold = folds.get(sessionId)
+        if (fold !== undefined && fold.len === events.length && fold.sig === signature) {
+          recent.set(sessionId, { at: Date.now(), result: fold.result })
+          return fold.result
+        }
         const result = { ok: true, ...computeSessionCost(events, resolvePrices(rows)), currency: 'CNY' }
+        folds.set(sessionId, { len: events.length, sig: signature, result })
+        while (folds.size > 50) folds.delete(folds.keys().next().value)
         recent.set(sessionId, { at: Date.now(), result })
         while (recent.size > 50) recent.delete(recent.keys().next().value)
         return result
