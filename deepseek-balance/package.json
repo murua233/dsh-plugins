@@ -20,6 +20,7 @@
     "lib",
     "cordis.patch.yml",
     "locale/*.json",
+    "docs",
     "icon.svg",
     "README.md",
     "README.zh.md",
