@@ -165,3 +165,11 @@
 - `locale/zh.json` 的 `meta.description` 重写为面向用户的自然中文摘要（308 字）：去掉 `running`/`true`/`false`/`sessionOnly`/`inputTokens` 等代码字段，只保留 DeepSeek 等专有名词；`locale/en.json` 同步为自然英文摘要（887 字）。`package.json` description 同步简化。`docs/DETAIL.zh.md` 的中文正文也去掉 `TokenUsage` 字段名与内部路由参数等实现术语，改为可读表述（技术细节留在 README/代码注释）。
 - GitHub `murua233/dsh-plugins` main：提交 `8d6ec4a39733fa739fbf1e2732782c52f4d65987`（同步全部源码/测试/文档/AUDIT-LOG 并更新 README），`index.json` 更新为 v1.3.3、pin 到该提交（commit `0478a91e82893450efb2636b088a91ca47a6a72f`）；Release `v1.3.3` + `deepseek-balance-1.3.3.tgz`（46228 B，SHA-256 2d70d24b…f46，下载校验一致）。
 - awesome-dsh-plugin PR #25883 branch `list-deepseek-balance` 更新为 tarball v1.3.3（commit `643d3618b1086f4f069f05a6b1071b93dbb91f05`）。当时 PR 仍 open、无 review/comment；新 head 的 CI check 重新排队，旧 head 的 check 成功（仅 Node20 deprecation annotation）。
+
+## 2026-12-24 — 文案澄清「本条回复扣费」口径（v1.3.4）
+
+- 复核真实 13 分钟 turn（turn 10，76 次 assistant/message）发现：每条消息行的芯片与弹窗计算的是**产生该条回复的那一次模型调用**的 usage（实测最后一条 = ¥0.014148 → 显示 ¥0.0141；该轮 76 条汇总 ≈ ¥0.94367）。数字算术正确，但旧标题「本轮扣费」/英文 "This turn spent" 容易被误读为整轮费用。
+- `client.js`：`pop.turn.title` 中文改「本条回复扣费」，英文改 "Spent by this reply"；`aria-label` 随 key 自动更新。
+- `locale/*.json`、`package.json` description、`README*.md`、`docs/DETAIL*.md`：说明每条消息的消费只算产生该回复的那一次模型调用、不含同一轮此前中间步骤；用时仍为整轮时长。版本 1.3.4。
+- 同时把「工程交付硬规则」写入千问工作台 `AGENTS.md` 与 `docs/QWEN-DELIVERY-RULES.md`。
+- 验证：71/71 单测、`node --check`、无头 harness（文案断言更新）通过；重载并截图确认弹窗标题为「本条回复扣费」。
