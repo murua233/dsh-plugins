@@ -404,7 +404,7 @@ window.__ModuleLoader__.load({
     }
 
     /** Stable zero-shaped session spend (nothing billable yet or at all). */
-    const NO_SESSION_COST = Object.freeze({ total: 0, cloudCount: 0, turns: [] })
+    const NO_SESSION_COST = Object.freeze({ total: 0, cloudCount: 0, turns: [], allTurns: [] })
 
     /**
      * A composer-dock pill between the built-in usage pill (order 1) and the
@@ -699,7 +699,7 @@ window.__ModuleLoader__.load({
             return lang === 'zh' ? `${sec} 秒` : `${sec}s`
           }
           const buildDuration = (pair) => {
-            const ms = Number(pair.turn ? pair.turn.durationMs : null)
+            const ms = Number(pair.entry ? pair.entry.durationMs : null)
             if (!Number.isFinite(ms) || ms <= 0) return null
             const lang = typeof getLocale === 'function' && getLocale() === 'zh' ? 'zh' : 'en'
             const text = formatDur(ms, lang)
@@ -709,40 +709,50 @@ window.__ModuleLoader__.load({
             // no click handler, no controls.
             seg.className = pair.footer.className
             seg.setAttribute(DUR_ATTR, '1')
+            seg.setAttribute('data-dkey', `${pair.index}:${ms}`)
             seg.style.marginLeft = '8px'
             seg.textContent = text
             seg.title = lang === 'zh' ? `本轮用时 ${text}` : `This turn took ${text}`
             return seg
           }
           const place = () => {
-            if (sessionCost.cloudCount <= 0) {
-              closePop()
-              removeSpans()
-              return
-            }
+            // The duration chip is a turn property (any provider), so it pairs
+            // with EVERY assistant footer; the cost chip stays cloud-only.
+            const all = Array.isArray(sessionCost.allTurns) ? sessionCost.allTurns : []
+            const turns = Array.isArray(sessionCost.turns) ? sessionCost.turns : []
             const footers = findFooters()
-            const turns = sessionCost.turns
-            if (footers.length === 0 || turns.length === 0) {
+            if (footers.length === 0 || (turns.length === 0 && all.length === 0)) {
               closePop()
               removeSpans()
               return
             }
-            const pairs = footers.length === turns.length
-              ? footers.map((footer, index) => ({ footer, turn: turns[index], index }))
-              : [{ footer: footers[footers.length - 1], turn: turns[turns.length - 1], index: turns.length - 1 }]
+            const pairs = turns.length === 0
+              ? []
+              : footers.length === turns.length
+                ? footers.map((footer, index) => ({ footer, turn: turns[index], index }))
+                : [{ footer: footers[footers.length - 1], turn: turns[turns.length - 1], index: turns.length - 1 }]
+            // Virtualized transcripts render only part of the assistant footers;
+            // align the rendered tail with the matching tail of allTurns.
+            const offset = all.length - footers.length
+            const durPairs = footers.length === 0 || all.length === 0
+              ? []
+              : footers
+                  .map((footer, index) => ({ footer, entry: all[Math.max(0, offset) + index], index }))
+                  .filter((pair) => {
+                    const ms = Number(pair.entry ? pair.entry.durationMs : null)
+                    return Number.isFinite(ms) && ms > 0
+                  })
             const existing = document.querySelectorAll(`.${CLASS}`)
-            if (existing.length === pairs.length) {
-              let match = true
-              for (let index = 0; index < pairs.length && match; index++) {
-                match = existing[index].getAttribute('data-key') === pairKey(pairs[index])
-                  && existing[index].nextSibling === pairs[index].footer
-              }
-              if (match) return
-            }
+            const existingDur = document.querySelectorAll(`[${DUR_ATTR}]`)
+            const costMatch = existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-key') === pairKey(pair) && existing[index].nextSibling === pair.footer)
+            const durMatch = existingDur.length === durPairs.length && durPairs.every((pair, index) => existingDur[index].getAttribute('data-dkey') === `${pair.index}:${pair.entry.durationMs}` && existingDur[index].previousElementSibling === pair.footer)
+            if (costMatch && durMatch) return
             closePop()
             removeSpans()
             for (const pair of pairs) {
               pair.footer.parentElement.insertBefore(buildSegment(pair), pair.footer)
+            }
+            for (const pair of durPairs) {
               const dur = buildDuration(pair)
               if (dur !== null) pair.footer.parentElement.insertBefore(dur, pair.footer.nextSibling)
             }
