@@ -631,16 +631,13 @@ window.__ModuleLoader__.load({
             .map((footer, index) => ({ footer, entry: all[Math.max(0, offset) + index], index }))
             .filter(validDur)
           const existing = document.querySelectorAll(`[${DUR_ATTR}]`)
-          if (existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].nextSibling === pair.footer)) return
+          if (existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].previousElementSibling === pair.footer)) return
           removeDurSpans()
           const lang = typeof getLocale === 'function' && getLocale() === 'zh' ? 'zh' : 'en'
           for (const pair of pairs) {
             const seg = buildDuration(pair, lang)
-            // Sit directly before the time label, right after the cost chip
-            // when one is present, so the row reads: 用量 · ¥ · 用时 · 时间.
-            const prevSibling = pair.footer.previousElementSibling
-            const anchor = prevSibling !== null && prevSibling.className === MSG_CLASS ? prevSibling.nextSibling : pair.footer
-            if (seg !== null) pair.footer.parentElement.insertBefore(seg, anchor)
+            // Directly after the time label: 用量 · ¥ · 时间 · 用时.
+            if (seg !== null) pair.footer.parentElement.insertBefore(seg, pair.footer.nextSibling)
           }
         }
         placeDur()
