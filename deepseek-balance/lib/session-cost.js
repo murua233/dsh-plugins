@@ -202,7 +202,7 @@ export function computeSessionCost(events, fallbackPrices) {
   const turns = []
   let total = 0
   let cloudCount = 0
-  if (!Array.isArray(events)) return { total: 0, turns, cloudCount }
+  if (!Array.isArray(events)) return { total: 0, turns, cloudCount, allTurns: [] }
   // Turn boundaries from the log's turn lifecycle events, so each billed turn
   // can carry its wall-clock duration (turn/start -> turn/end).
   const turnStart = new Map()
@@ -218,11 +218,23 @@ export function computeSessionCost(events, fallbackPrices) {
     if (event.type === 'turn/start') turnStart.set(boundaryTurn, ms)
     else turnEnd.set(boundaryTurn, ms)
   }
+  // Generic per-turn durations for every assistant message (local and cloud
+  // alike): the duration chip is a turn property, not a billing one. Aligned
+  // with assistant-message order, which is the order the transcript renders
+  // assistant footers in.
+  const allTurns = []
   for (const event of events) {
     if (!event || typeof event !== 'object' || event.type !== 'assistant/message') continue
     const data = event.data
     const usage = eventUsage(data)
     if (usage === null) continue
+    const allTurnNo = toFiniteNumber(data.turn) ?? (allTurns.length + 1)
+    const allStart = turnStart.get(allTurnNo)
+    const allEnd = turnEnd.get(allTurnNo)
+    allTurns.push({
+      turn: allTurnNo,
+      durationMs: allStart !== undefined && allEnd !== undefined && allEnd > allStart ? allEnd - allStart : null,
+    })
     const source = data && typeof data.message === 'object' ? data.message.source : null
     const text = messageModelText(source)
     if (!isCloudModelText(text)) continue
@@ -268,7 +280,7 @@ export function computeSessionCost(events, fallbackPrices) {
       outCost: usage.output * prices.out,
     })
   }
-  return { total: Math.round(total * 1e12) / 1e12, turns, cloudCount }
+  return { total: Math.round(total * 1e12) / 1e12, turns, cloudCount, allTurns }
 }
 
 /**
