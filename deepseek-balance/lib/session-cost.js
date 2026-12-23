@@ -203,6 +203,21 @@ export function computeSessionCost(events, fallbackPrices) {
   let total = 0
   let cloudCount = 0
   if (!Array.isArray(events)) return { total: 0, turns, cloudCount }
+  // Turn boundaries from the log's turn lifecycle events, so each billed turn
+  // can carry its wall-clock duration (turn/start -> turn/end).
+  const turnStart = new Map()
+  const turnEnd = new Map()
+  for (const event of events) {
+    if (!event || typeof event !== 'object') continue
+    if (event.type !== 'turn/start' && event.type !== 'turn/end') continue
+    const data = event.data && typeof event.data === 'object' ? event.data : {}
+    const boundaryTurn = toFiniteNumber(data.turn) ?? toFiniteNumber(event.turn)
+    if (boundaryTurn === null) continue
+    const ms = eventTimeMs(data, event)
+    if (ms === null) continue
+    if (event.type === 'turn/start') turnStart.set(boundaryTurn, ms)
+    else turnEnd.set(boundaryTurn, ms)
+  }
   for (const event of events) {
     if (!event || typeof event !== 'object' || event.type !== 'assistant/message') continue
     const data = event.data
@@ -230,8 +245,12 @@ export function computeSessionCost(events, fallbackPrices) {
     // Label prefers the model field (deepseek-v4.1-flash) over the provider
     // route (deepseek-account); the haystack only as a last resort.
     const sourceModel = source !== null && typeof source.model === 'string' && source.model !== '' ? source.model : text
+    const turnNo = toFiniteNumber(data.turn) ?? cloudCount
+    const startMs = turnStart.get(turnNo)
+    const endMs = turnEnd.get(turnNo)
+    const durationMs = startMs !== undefined && endMs !== undefined && endMs > startMs ? endMs - startMs : null
     turns.push({
-      turn: toFiniteNumber(data.turn) ?? cloudCount,
+      turn: turnNo,
       model: text,
       modelLabel: modelLabel(sourceModel),
       input: usage.input,
@@ -241,6 +260,7 @@ export function computeSessionCost(events, fallbackPrices) {
       cost,
       phase,
       priceSource,
+      durationMs,
       // Cache-split billing so the transcript card can break the turn cost
       // down the way the native usage card does (hit vs miss vs output).
       hitCost: usage.hit * prices.hit,

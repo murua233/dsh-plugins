@@ -534,10 +534,13 @@ window.__ModuleLoader__.load({
           const CLASS = 'dsb-msg-session'
           const POP_CLASS = 'dsb-msg-pop'
           const TIME_RE = /^\d{1,2}:\d{2}$/
+          // Plain-text per-turn duration chip rendered after the time label;
+          // the attribute is the removal hook (class mirrors the time label).
+          const DUR_ATTR = 'data-dsb-duration'
           let popup = null
           let popOwner = null
           const removeSpans = () => {
-            const stale = document.querySelectorAll(`.${CLASS}`)
+            const stale = document.querySelectorAll(`.${CLASS}, [${DUR_ATTR}]`)
             for (let index = 0; index < stale.length; index++) stale[index].remove()
           }
           const closePop = () => {
@@ -648,7 +651,7 @@ window.__ModuleLoader__.load({
             segment.setAttribute('aria-expanded', 'true')
             positionPop(segment)
           }
-          const pairKey = (pair) => `${pair.index}:${pair.turn.cost}:${pair.turn.hitCost}:${pair.turn.missCost}:${pair.turn.outCost}`
+          const pairKey = (pair) => `${pair.index}:${pair.turn.cost}:${pair.turn.hitCost}:${pair.turn.missCost}:${pair.turn.outCost}:${pair.turn.durationMs ?? ''}`
           const buildSegment = (pair) => {
             const segment = document.createElement('span')
             segment.className = CLASS
@@ -686,6 +689,31 @@ window.__ModuleLoader__.load({
             })
             return segment
           }
+          const formatDur = (ms, lang) => {
+            const total = Math.max(0, Math.round(ms / 1000))
+            const sec = total % 60
+            const min = Math.floor(total / 60) % 60
+            const hour = Math.floor(total / 3600)
+            if (hour > 0) return lang === 'zh' ? `${hour} 小时 ${min} 分` : `${hour}h ${min}m`
+            if (min > 0) return lang === 'zh' ? `${min} 分 ${sec} 秒` : `${min}m ${sec}s`
+            return lang === 'zh' ? `${sec} 秒` : `${sec}s`
+          }
+          const buildDuration = (pair) => {
+            const ms = Number(pair.turn ? pair.turn.durationMs : null)
+            if (!Number.isFinite(ms) || ms <= 0) return null
+            const lang = typeof getLocale === 'function' && getLocale() === 'zh' ? 'zh' : 'en'
+            const text = formatDur(ms, lang)
+            const seg = document.createElement('span')
+            // Mirror the time label's own class so size, color and spacing
+            // follow the same logic as the rest of the row; plain text only,
+            // no click handler, no controls.
+            seg.className = pair.footer.className
+            seg.setAttribute(DUR_ATTR, '1')
+            seg.style.marginLeft = '8px'
+            seg.textContent = text
+            seg.title = lang === 'zh' ? `本轮用时 ${text}` : `This turn took ${text}`
+            return seg
+          }
           const place = () => {
             if (sessionCost.cloudCount <= 0) {
               closePop()
@@ -715,6 +743,8 @@ window.__ModuleLoader__.load({
             removeSpans()
             for (const pair of pairs) {
               pair.footer.parentElement.insertBefore(buildSegment(pair), pair.footer)
+              const dur = buildDuration(pair)
+              if (dur !== null) pair.footer.parentElement.insertBefore(dur, pair.footer.nextSibling)
             }
           }
           const onPointerDown = (event) => {
