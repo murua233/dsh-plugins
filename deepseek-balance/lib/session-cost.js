@@ -234,6 +234,7 @@ export function computeSessionCost(events, fallbackPrices) {
     const entry = {
       turn: allTurnNo,
       durationMs: allStart !== undefined && allEnd !== undefined && allEnd > allStart ? allEnd - allStart : null,
+      at: eventTimeMs(data, event),
       cloud: false,
     }
     allTurns.push(entry)
