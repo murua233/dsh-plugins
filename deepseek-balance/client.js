@@ -418,7 +418,7 @@ window.__ModuleLoader__.load({
         const el = walker.currentNode
         if (el.childElementCount !== 0 || !TIME_RE.test((el.textContent || '').trim())) continue
         let prev = el.previousElementSibling
-        while (prev !== null && prev.className === skipClass) prev = prev.previousElementSibling
+        while (prev !== null && (prev.className === skipClass || prev.hasAttribute(DUR_ATTR))) prev = prev.previousElementSibling
         if (prev !== null && typeof prev.textContent === 'string' && prev.textContent.includes('tok')) footers.push(el)
       }
       return footers
@@ -448,8 +448,8 @@ window.__ModuleLoader__.load({
       seg.setAttribute(DUR_ATTR, '1')
       seg.setAttribute('data-dkey', durKey(pair))
       seg.style.marginLeft = '8px'
-      seg.textContent = text
-      seg.title = lang === 'zh' ? `本轮用时 ${text}` : `This turn took ${text}`
+      // Full turn-footer wording inline in the row: 已完成，用时 6 分 42 秒.
+      seg.textContent = lang === 'zh' ? `已完成，用时 ${text}` : `Completed, took ${text}`
       return seg
     }
 
@@ -631,12 +631,16 @@ window.__ModuleLoader__.load({
             .map((footer, index) => ({ footer, entry: all[Math.max(0, offset) + index], index }))
             .filter(validDur)
           const existing = document.querySelectorAll(`[${DUR_ATTR}]`)
-          if (existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].previousElementSibling === pair.footer)) return
+          if (existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].nextSibling === pair.footer)) return
           removeDurSpans()
           const lang = typeof getLocale === 'function' && getLocale() === 'zh' ? 'zh' : 'en'
           for (const pair of pairs) {
             const seg = buildDuration(pair, lang)
-            if (seg !== null) pair.footer.parentElement.insertBefore(seg, pair.footer.nextSibling)
+            // Sit directly before the time label, right after the cost chip
+            // when one is present, so the row reads: 用量 · ¥ · 用时 · 时间.
+            const prevSibling = pair.footer.previousElementSibling
+            const anchor = prevSibling !== null && prevSibling.className === MSG_CLASS ? prevSibling.nextSibling : pair.footer
+            if (seg !== null) pair.footer.parentElement.insertBefore(seg, anchor)
           }
         }
         placeDur()

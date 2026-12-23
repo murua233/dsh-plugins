@@ -41,10 +41,11 @@ export function createBalanceHttpHandler(service, usageService, sessionCostServi
       return
     }
     const provider = url.searchParams.get('provider') ?? ''
-    if (!Object.prototype.hasOwnProperty.call(PROVIDER_KINDS, provider)) {
-      sendJson(res, 400, { ok: false, provider, error: { code: 'unsupported-provider' } })
-      return
-    }
+    // The balance wallet lookup only serves known providers, but the session
+    // cost (per-turn duration / cloud spend) is provider-agnostic: an
+    // unsupported provider still gets its sessionCost back with a failed
+    // balance arm instead of a hard 400.
+    const providerSupported = Object.prototype.hasOwnProperty.call(PROVIDER_KINDS, provider)
     const locale = String(url.searchParams.get('locale') ?? 'en').slice(0, 35)
     const sessionId = url.searchParams.get('sessionId') ?? ''
     const sessionCostTask = sessionId !== '' && sessionCostService && typeof sessionCostService.query === 'function'
@@ -53,7 +54,13 @@ export function createBalanceHttpHandler(service, usageService, sessionCostServi
     const usageTask = usageService && typeof usageService.query === 'function'
       ? usageService.query()
       : Promise.resolve(null)
-    const [balance, usage, sessionCost] = await Promise.allSettled([service.query(provider, locale), usageTask, sessionCostTask])
+    const [balance, usage, sessionCost] = await Promise.allSettled([
+      providerSupported
+        ? service.query(provider, locale)
+        : Promise.resolve({ ok: false, provider, fetchedAt: Date.now(), error: { code: 'unsupported-provider' } }),
+      usageTask,
+      sessionCostTask,
+    ])
     const result = balance.status === 'fulfilled'
       ? balance.value
       : { ok: false, provider, fetchedAt: Date.now(), error: { code: 'internal-error' } }
