@@ -48,6 +48,9 @@ export function createBalanceHttpHandler(service, usageService, sessionCostServi
     const providerSupported = Object.prototype.hasOwnProperty.call(PROVIDER_KINDS, provider)
     const locale = String(url.searchParams.get('locale') ?? 'en').slice(0, 35)
     const sessionId = url.searchParams.get('sessionId') ?? ''
+    // sessionOnly=1: the duration-chip fetch needs only sessionCost; skipping
+    // the wallet/usage arms keeps it from calling the official DeepSeek APIs.
+    const sessionOnly = url.searchParams.get('sessionOnly') === '1'
     const sessionCostTask = sessionId !== '' && sessionCostService && typeof sessionCostService.query === 'function'
       ? sessionCostService.query(sessionId)
       : Promise.resolve(null)
@@ -55,15 +58,19 @@ export function createBalanceHttpHandler(service, usageService, sessionCostServi
       ? usageService.query()
       : Promise.resolve(null)
     const [balance, usage, sessionCost] = await Promise.allSettled([
-      providerSupported
-        ? service.query(provider, locale)
-        : Promise.resolve({ ok: false, provider, fetchedAt: Date.now(), error: { code: 'unsupported-provider' } }),
-      usageTask,
+      sessionOnly
+        ? null
+        : providerSupported
+          ? service.query(provider, locale)
+          : Promise.resolve({ ok: false, provider, fetchedAt: Date.now(), error: { code: 'unsupported-provider' } }),
+      sessionOnly ? null : usageTask,
       sessionCostTask,
     ])
-    const result = balance.status === 'fulfilled'
+    const result = balance.status === 'fulfilled' && balance.value !== null
       ? balance.value
-      : { ok: false, provider, fetchedAt: Date.now(), error: { code: 'internal-error' } }
+      : sessionOnly
+        ? { ok: true, provider, fetchedAt: Date.now(), sessionOnly: true }
+        : { ok: false, provider, fetchedAt: Date.now(), error: { code: 'internal-error' } }
     const todayUsed = usage.status === 'fulfilled' ? usage.value : null
     sendJson(res, 200, { ...result, todayUsed, sessionCost: sessionCost.status === 'fulfilled' ? sessionCost.value : null })
   }
