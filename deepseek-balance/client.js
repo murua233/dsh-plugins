@@ -509,6 +509,12 @@ window.__ModuleLoader__.load({
       const steps = stats && typeof stats.steps === 'number' ? stats.steps : 0
       const [data, setData] = useState(null)
       const [durCost, setDurCost] = useState(null)
+      // Bumped (debounced) when new model steps land so the per-turn
+      // sessionCost refetches right after a turn completes instead of waiting
+      // for the 30s poll; also drives the bounded self-heal refetch in placeDur.
+      const [durTick, setDurTick] = useState(0)
+      const durBumpTimer = useRef(0)
+      const healRef = useRef({ key: '', attempts: 0, at: 0 })
       const [hint, setHint] = useState(0)
       const [announcement, setAnnouncement] = useState('')
       const [phaseNow, setPhaseNow] = useState(() => Date.now())
@@ -659,7 +665,7 @@ window.__ModuleLoader__.load({
           document.removeEventListener('visibilitychange', onVisible)
           window.clearInterval(timer)
         }
-      }, [sessionId, provider])
+      }, [sessionId, provider, durTick])
       useEffect(() => {
         const removeDurSpans = () => {
           const stale = document.querySelectorAll(`[${DUR_ATTR}]`)
@@ -673,6 +679,25 @@ window.__ModuleLoader__.load({
             return
           }
           const pairs = pairFootersByTime(footers, all, validDur)
+          // Self-heal: a footer without a paired entry means this session's
+          // sessionCost is stale (the turn just completed and the fresh host
+          // log has not been fetched yet). Refetch a bounded number of times
+          // per footer count so a turn that can never pair (missing turn/end)
+          // cannot loop forever.
+          if (durCost !== null && footers.length > 0 && pairs.length < footers.length) {
+            const healKey = `${sessionId}:${footers.length}`
+            const now = Date.now()
+            const heal = healRef.current
+            if (heal.key !== healKey) {
+              heal.key = healKey
+              heal.attempts = 0
+            }
+            if (heal.attempts < 2 && now - heal.at >= 2000) {
+              heal.at = now
+              heal.attempts += 1
+              setDurTick(value => value + 1)
+            }
+          }
           const existing = document.querySelectorAll(`[${DUR_ATTR}]`)
           if (existing.length === pairs.length && pairs.every((pair, index) => existing[index].getAttribute('data-dkey') === durKey(pair) && existing[index].previousElementSibling === pair.footer)) return
           removeDurSpans()
@@ -913,6 +938,12 @@ window.__ModuleLoader__.load({
         if (lastSteps.current === steps) return
         const grew = steps > lastSteps.current
         lastSteps.current = steps
+        if (grew) {
+          // Debounced so a burst of steps collapses into one refetch shortly
+          // after the turn settles; the fetch effect paints cache first.
+          window.clearTimeout(durBumpTimer.current)
+          durBumpTimer.current = window.setTimeout(() => setDurTick(value => value + 1), 1200)
+        }
         if (grew && eligible) setHint(value => value + 1)
       }, [steps, eligible])
 
