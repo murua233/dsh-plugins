@@ -329,6 +329,43 @@ export function computeSessionCost(events, fallbackPrices) {
       outCost: usage.output * prices.out,
     })
   }
+  // One user turn ("一轮回复") can contain dozens or hundreds of separately
+  // billed assistant/message steps (thinking, tool calls, tool results). The
+  // transcript footer belongs to the whole turn, so every cloud footer entry
+  // carries the whole-turn aggregate below. `turns` keeps the per-call rows
+  // (callers may still use them for step detail); allTurns keeps one timing
+  // anchor per assistant message for footer pairing, and each cloud anchor
+  // gets the aggregated cost fields the client renders.
+  const totalsByTurn = new Map()
+  for (const step of turns) {
+    const current = totalsByTurn.get(step.turn) ?? {
+      steps: 0, cost: 0, hitCost: 0, missCost: 0, outCost: 0, input: 0, output: 0, hit: 0, miss: 0,
+    }
+    current.steps += 1
+    current.cost += step.cost
+    current.hitCost += step.hitCost
+    current.missCost += step.missCost
+    current.outCost += step.outCost
+    current.input += step.input
+    current.output += step.output
+    current.hit += step.hit
+    current.miss += step.miss
+    totalsByTurn.set(step.turn, current)
+  }
+  for (const entry of allTurns) {
+    if (entry.cloud !== true) continue
+    const aggregate = totalsByTurn.get(entry.turn)
+    if (aggregate === undefined) continue
+    entry.cost = aggregate.cost
+    entry.hitCost = aggregate.hitCost
+    entry.missCost = aggregate.missCost
+    entry.outCost = aggregate.outCost
+    entry.steps = aggregate.steps
+    entry.input = aggregate.input
+    entry.output = aggregate.output
+    entry.hit = aggregate.hit
+    entry.miss = aggregate.miss
+  }
   return { total: Math.round(total * 1e12) / 1e12, turns, cloudCount, allTurns }
 }
 
