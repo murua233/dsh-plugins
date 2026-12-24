@@ -57,6 +57,38 @@ test('computeSessionCost tolerates missing or empty event lists', () => {
   assert.deepEqual(computeSessionCost([], defaultPricesPerToken()).turns, [])
 })
 
+test('footer entries carry the whole-turn total across every step, not just the last call', () => {
+  const step = (turn, stepNo, usage) => ({
+    type: 'assistant/message',
+    seq: turn * 100 + stepNo,
+    data: {
+      turn,
+      step: stepNo,
+      message: { role: 'assistant', source: { kind: 'model', provider: 'deepseek-account', model: 'deepseek-flash' } },
+      usage,
+    },
+  })
+  const events = [
+    step(1, 1, { inputTokens: 1_000_000, outputTokens: 0 }),
+    step(1, 2, { inputTokens: 0, outputTokens: 1_000_000 }),
+    step(2, 1, { inputTokens: 10_000, outputTokens: 0 }),
+  ]
+  const cost = computeSessionCost(events, defaultPricesPerToken())
+  assert.equal(cost.turns.length, 3) // per-call rows remain available for step detail
+  assert.equal(cost.allTurns.length, 3) // one timing anchor per assistant message
+  // Turn 1: ¥1 input + ¥4 output = ¥5 across its two calls.
+  assert.ok(Math.abs(cost.allTurns[0].cost - 5) < 1e-12, String(cost.allTurns[0].cost))
+  assert.equal(cost.allTurns[0].steps, 2)
+  assert.ok(Math.abs(cost.allTurns[1].cost - 5) < 1e-12, String(cost.allTurns[1].cost))
+  assert.equal(cost.allTurns[1].steps, 2)
+  // Turn 2: ¥0.01 input, one call.
+  assert.ok(Math.abs(cost.allTurns[2].cost - 0.01) < 1e-12, String(cost.allTurns[2].cost))
+  assert.equal(cost.allTurns[2].steps, 1)
+  // Sum of the whole-turn aggregates equals the session total: no step is lost or double counted.
+  assert.ok(Math.abs(cost.allTurns[0].cost + cost.allTurns[2].cost - cost.total) < 1e-12)
+  assert.ok(Math.abs(cost.allTurns[0].hitCost + cost.allTurns[0].missCost + cost.allTurns[0].outCost - cost.allTurns[0].cost) < 1e-12)
+})
+
 test('eventUsage splits cache hit from miss and rejects usage-less payloads', () => {
   assert.deepEqual(
     eventUsage({ usage: { inputTokens: 100, outputTokens: 50, cacheReadTokens: 30 } }),
