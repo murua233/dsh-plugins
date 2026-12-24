@@ -59,6 +59,7 @@ window.__ModuleLoader__.load({
         'pop.title': 'DeepSeek 余额',
         'pop.recharge': '充值余额',
         'pop.bonus': '赠送余额',
+        'pop.sessionTotal': '当前会话总消耗',
         'pop.todayUsed': '今日已用',
         'pill.session': '本次 {amount}',
         'pop.turn.title': '本轮回复总扣费',
@@ -67,7 +68,7 @@ window.__ModuleLoader__.load({
         'pop.cacheMiss': '未缓存命中扣费',
         'pop.output': '输出扣费',
         'pop.total': '合计',
-        'title.session': '本次对话云端消耗 {amount}；本地模型未计入',
+        'title.session': '当前会话云端消耗 {amount}；本地模型未计入',
         'pop.updated': '更新时间',
         'pop.phase': '计费时段',
         'pop.refresh': '立即刷新',
@@ -118,6 +119,7 @@ window.__ModuleLoader__.load({
         'pop.title': 'DeepSeek balance',
         'pop.recharge': 'Top-up balance',
         'pop.bonus': 'Bonus balance',
+        'pop.sessionTotal': 'Total session spend',
         'pop.todayUsed': 'Used today',
         'pill.session': 'Session {amount}',
         'pop.turn.title': 'Turn total spend',
@@ -179,7 +181,18 @@ window.__ModuleLoader__.load({
       '.dsb-msg-session:focus-visible { outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary))); outline-offset: 1px; }',
       '.dsb-msg-coin { width: calc(15px + var(--dsh-content-font-delta, 0px)); height: calc(15px + var(--dsh-content-font-delta, 0px)); flex: none; }',
       // Mirrors stat-dialog.module.css .panel/.title/.titleRule/.details.
-      '.dsb-msg-pop { position: fixed; z-index: 1100; box-sizing: border-box; width: max-content; min-width: min(300px, calc(100vw - 24px)); max-width: min(440px, calc(100vw - 24px)); padding: 16px; border: 0; border-radius: var(--dsw-radius-lg); background: var(--dsw-specific-menu); backdrop-filter: var(--dsw-menu-backdrop-filter); --dsw-elevation-stroke-color: var(--dsw-alias-border-l1); box-shadow: var(--dsw-elevation-prominent); color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 18px; cursor: default; max-height: calc(100dvh - 24px); overflow-x: hidden; overflow-y: auto; --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2); --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2); }',
+      // Anchored exactly like the native TurnUsagePanel (stat-dialog.module.css):
+      // fixed panel bound to the trigger via position-anchor, bottom edge 8px
+      // above the anchor top, with safe position-try fallbacks. No JS scroll
+      // tracking — the browser keeps it glued to the anchor, flips it when
+      // there is no room above, and parks it safely when the anchor leaves
+      // the viewport; scrolling back restores it in place.
+      '.dsb-msg-pop { z-index: 1100; box-sizing: border-box; border-radius: var(--dsw-radius-lg); background: var(--dsw-specific-menu); width: max-content; min-width: min(300px, 100vw - 24px); max-width: min(440px, 100vw - 24px); backdrop-filter: var(--dsw-menu-backdrop-filter); --dsw-elevation-stroke-color: var(--dsw-alias-border-l1); box-shadow: var(--dsw-elevation-prominent); color: var(--dsw-alias-label-secondary); cursor: default; max-height: calc(100dvh - 12px - max(12px, var(--dsh-frame-overlay-top, 12px))); --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2); --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2); position-area: none; top: max(12px, var(--dsh-frame-overlay-top, 12px)); bottom: calc(anchor(top) + 8px); left: anchor(left); position-try-fallbacks: --dsb-stat-window, --dsb-stat-opposite, --dsb-stat-wide-opposite, --dsb-stat-tall, --dsb-stat-viewport; border: 0; place-self: end start; height: fit-content; min-height: 0; margin: 0; padding: 16px; font-size: 12px; line-height: 18px; position: fixed; right: 12px; overflow: hidden auto; }',
+      '@position-try --dsb-stat-window { position-area: none; top: max(12px, var(--dsh-frame-overlay-top, 12px)); bottom: calc(anchor(top) + 8px); left: 12px; right: 12px; margin: 0; align-self: safe end; justify-self: safe end; }',
+      '@position-try --dsb-stat-opposite { top: calc(anchor(bottom) + 8px); bottom: 12px; align-self: start; }',
+      '@position-try --dsb-stat-wide-opposite { top: calc(anchor(bottom) + 8px); bottom: 12px; left: 12px; right: 12px; align-self: start; justify-self: safe end; }',
+      '@position-try --dsb-stat-tall { position-area: none; top: max(12px, var(--dsh-frame-overlay-top, 12px)); bottom: 12px; left: anchor(left); right: 12px; margin: 0; align-self: safe start; justify-self: start; }',
+      '@position-try --dsb-stat-viewport { position-area: none; inset: max(12px, var(--dsh-frame-overlay-top, 12px)) 12px 12px; margin: 0; align-self: safe start; justify-self: safe end; }',
       '.dsb-msg-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; color: var(--dsw-alias-label-primary); font-weight: 500; }',
       '.dsb-msg-pop-headlabel { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }',
       '.dsb-msg-pop-head .dsb-msg-coin { width: 14px; height: 14px; }',
@@ -799,6 +812,11 @@ window.__ModuleLoader__.load({
           const POP_CLASS = 'dsb-msg-pop'
           let popup = null
           let popOwner = null
+          // Each trigger chip gets a unique CSS anchor name (the native
+          // TurnUsagePanel does the same with --dsh-stat-<useId>); the open
+          // popover binds to it via position-anchor and the browser handles
+          // all follow/flip/hide behavior.
+          let segSeq = 0
           const removeSpans = () => {
             const stale = document.querySelectorAll(`.${CLASS}`)
             for (let index = 0; index < stale.length; index++) stale[index].remove()
@@ -884,29 +902,19 @@ window.__ModuleLoader__.load({
             pop.appendChild(rows)
             return pop
           }
-          const positionPop = (anchor) => {
-            if (popup === null) return
-            try {
-              const rect = anchor.getBoundingClientRect()
-              popup.style.position = 'fixed'
-              const left = Math.max(8, Math.min(rect.left, window.innerWidth - popup.offsetWidth - 8))
-              const top = Math.max(8, rect.top - popup.offsetHeight - 8)
-              popup.style.left = `${left}px`
-              popup.style.top = `${top}px`
-            } catch { /* the harness DOM has no layout */ }
-          }
           const openPop = (segment, turn) => {
             closePop()
             popup = buildPop(turn)
             popOwner = segment
             document.body.appendChild(popup)
             segment.setAttribute('aria-expanded', 'true')
-            positionPop(segment)
+            popup.style.positionAnchor = segment.style.anchorName
           }
           const pairKey = (pair) => `${pair.index}:${pair.entry.cost}:${pair.entry.hitCost}:${pair.entry.missCost}:${pair.entry.outCost}`
           const buildSegment = (pair) => {
             const segment = document.createElement('span')
             segment.className = CLASS
+            segment.style.anchorName = '--dsb-stat-' + String(++segSeq)
             segment.setAttribute('data-key', pairKey(pair))
             segment.setAttribute('data-idx', String(pair.index))
             segment.setAttribute('role', 'button')
@@ -1223,6 +1231,24 @@ window.__ModuleLoader__.load({
         popRows.push(h('span', { className: 'dsb-pop-value' }, amountsOf(wallets, 'recharge')))
         popRows.push(h('span', { className: 'dsb-pop-key' }, t('pop.bonus')))
         popRows.push(h('span', { className: 'dsb-pop-value' }, amountsOf(wallets, 'bonus')))
+        // Per-session spend row: read the session-keyed cache at render time so
+        // switching conversations never paints another session's total (the
+        // durCost state can still hold the previous session for one frame
+        // before its effect resets it).
+        const cardSessionCost = typeof sessionId === 'string' && sessionId !== ''
+          ? SESSION_COST_CACHE.get(sessionId)
+          : null
+        if (cardSessionCost !== null && typeof cardSessionCost === 'object') {
+          const sessionTotal = Number(cardSessionCost.total)
+          const sessionText = Number.isFinite(sessionTotal)
+            ? formatCost(sessionTotal, typeof cardSessionCost.currency === 'string' ? cardSessionCost.currency : 'CNY')
+            : '--'
+          popRows.push(h('span', { className: 'dsb-pop-key' }, t('pop.sessionTotal')))
+          popRows.push(h('span', {
+            className: 'dsb-pop-value',
+            title: t('title.session', { amount: sessionText }),
+          }, sessionText))
+        }
         if (todayUsed !== null && typeof todayUsed === 'object') {
           const usedText = todayUsed.ok === true ? formatCost(todayUsed.cost, todayUsed.currency) : '--'
           popRows.push(h('span', { className: 'dsb-pop-key' }, t('pop.todayUsed')))
