@@ -61,7 +61,8 @@ window.__ModuleLoader__.load({
         'pop.bonus': '赠送余额',
         'pop.todayUsed': '今日已用',
         'pill.session': '本次 {amount}',
-        'pop.turn.title': '本条回复扣费',
+        'pop.turn.title': '本轮回复总扣费',
+        'pop.turn.titleSteps': '本轮回复总扣费（{steps} 步）',
         'pop.cacheHit': '缓存命中扣费',
         'pop.cacheMiss': '未缓存命中扣费',
         'pop.output': '输出扣费',
@@ -119,7 +120,8 @@ window.__ModuleLoader__.load({
         'pop.bonus': 'Bonus balance',
         'pop.todayUsed': 'Used today',
         'pill.session': 'Session {amount}',
-        'pop.turn.title': 'Spent by this reply',
+        'pop.turn.title': 'Turn total spend',
+        'pop.turn.titleSteps': 'Turn total spend ({steps} steps)',
         'pop.cacheHit': 'Cache-hit spend',
         'pop.cacheMiss': 'Uncached spend',
         'pop.output': 'Output spend',
@@ -784,7 +786,7 @@ window.__ModuleLoader__.load({
       }, [durCost, running])
 
       // Every cloud DeepSeek reply gets a monochrome outlined coin plus its
-      // own spend inline before the message's time label (the usage pill sits
+      // whole-turn spend inline before the message's time label (the usage pill sits
       // immediately before it). The glyph copies the row's native text styling
       // and opens a cache-split details card on click, mirroring the native
       // menu chrome. Every step is guarded so a surprise in the transcript can
@@ -842,6 +844,12 @@ window.__ModuleLoader__.load({
             rows.appendChild(k)
             rows.appendChild(v)
           }
+          const turnTitleOf = (turn) => {
+            const steps = Number(turn && turn.steps)
+            return Number.isFinite(steps) && steps > 0
+              ? t('pop.turn.titleSteps', { steps: String(steps) })
+              : t('pop.turn.title')
+          }
           const buildPop = (turn) => {
             const pop = document.createElement('div')
             pop.className = POP_CLASS
@@ -851,7 +859,7 @@ window.__ModuleLoader__.load({
             headLabel.className = 'dsb-msg-pop-headlabel'
             headLabel.appendChild(makeCoin())
             const title = document.createElement('span')
-            title.textContent = t('pop.turn.title')
+            title.textContent = turnTitleOf(turn)
             headLabel.appendChild(title)
             head.appendChild(headLabel)
             const total = document.createElement('span')
@@ -904,7 +912,7 @@ window.__ModuleLoader__.load({
             segment.setAttribute('role', 'button')
             segment.setAttribute('aria-haspopup', 'dialog')
             segment.setAttribute('tabindex', '0')
-            segment.setAttribute('aria-label', `${t('pop.turn.title')} ${formatCost(pair.entry.cost, 'CNY')}`)
+            segment.setAttribute('aria-label', `${turnTitleOf(pair.entry)} ${formatCost(pair.entry.cost, 'CNY')}`)
             // Typography, color and glyph size come from the CSS recipe that
             // mirrors the native .trigger rule. The box height alone is copied
             // from the neighboring usage pill's measured rect: row-level
