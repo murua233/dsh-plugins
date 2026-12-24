@@ -173,3 +173,17 @@
 - `locale/*.json`、`package.json` description、`README*.md`、`docs/DETAIL*.md`：说明每条消息的消费只算产生该回复的那一次模型调用、不含同一轮此前中间步骤；用时仍为整轮时长。版本 1.3.4。
 - 同时把「工程交付硬规则」写入千问工作台 `AGENTS.md` 与 `docs/QWEN-DELIVERY-RULES.md`。
 - 验证：71/71 单测、`node --check`、无头 harness（文案断言更新）通过；重载并截图确认弹窗标题为「本条回复扣费」。
+
+## 2026-12-24 — 改为「本轮回复总扣费」（v1.3.5，用户明确要求）
+
+**用户反馈**：要看的是「一轮回复的总消耗金额」，对话下方显示的那个数字才有一轮总消费的意义；v1.3.4 的「本条回复扣费」只是一个 assistant/message 的最后一步，不是整轮。
+
+**实测（本会话前三轮）**：第 1 轮 50 次模型调用合计 ¥0.2917（最后一步 ¥0.0200）；第 2 轮 218 次合计 ¥2.1459（最后一步 ¥0.0177，正是截图里那个）；第 3 轮 40 次合计 ¥0.5756（最后一步 ¥0.0237）。三轮 308 次调用真实合计 ¥3.0132，而界面三个最后一步数字相加仅 ¥0.0614。根因：`computeSessionCost` 的 `allTurns` 每个 assistant/message 一条，client 把 footer 配对到该条后只用了这条的 `cost`。
+
+**修改**：
+- `lib/session-cost.js`：保持 `turns` 为每次模型调用明细（供调试/派生），但 `allTurns` 的每个云端锚点在主循环后回填**按 `turn` 聚合的整轮合计**：`cost`、`hitCost`、`missCost`、`outCost`、`steps`、`input/output/hit/miss`。footer 配对与渲染仍用 `allTurns`，所以旧 client 也立即显示整轮金额；`total` 与 `cloudCount` 口径不变。
+- `client.js`：弹窗标题 `pop.turn.title` 改「本轮回复总扣费」/ "Turn total spend"，新增 `pop.turn.titleSteps`（带调用步数，如「（218 步）」）；aria-label 同步用带步数标题。标题与弹窗明细都来自聚合后的 `allTurns` 云端锚点。
+- `locale/*.json`、`package.json`（description + 1.3.5）、`README*.md`、`docs/DETAIL*.md` 同步「整轮所有模型调用合计、含工具步骤」口径。
+- 测试：新增「同 turn 两个调用 + 下一 turn 一个调用」回归：`allTurns` 每条同轮锚点 cost=¥5（两步合计），steps=2；turn2=¥0.01；整轮聚合之和=总消费，`hitCost+missCost+outCost=cost`。72/72 通过；`node --check` 通过。
+
+**验证**：用本会话真实日志跑新 `computeSessionCost`：turn1 0.29167456 (50 步)、turn2 2.14593224 (218 步)、turn3 0.57564036 (40 步)，与逐条之和一致。Host 插件已通过 `plugin_manager set_plugin include:deepseek-balance false→true` 重载 applied（无警告）；已开页面若仍显示旧数字，刷新一次页面或等下一次刷新（120s 内）即可取到新整轮合计。
