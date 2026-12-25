@@ -412,7 +412,19 @@ window.__ModuleLoader__.load({
     // duration chip both pair transcript DOM footers with session turns.
     const MSG_CLASS = 'dsb-msg-session'
     const DUR_ATTR = 'data-dsb-duration'
-    const TIME_RE = /^\d{1,2}:\d{2}$/
+    // The native clock is date-aware (message-chrome formatMessageClock):
+    // same-day rows show a bare "HH:mm", older rows prefix a date such as
+    // "12月25日 22:53" or "2025年12月25日 22:53". Key footers by the trailing
+    // HH:mm only, or every non-today row silently stops pairing.
+    const CLOCK_TAIL_RE = /(?:^|\s)(\d{1,2}):(\d{2})\s*$/
+    const clockKeyOf = (text) => {
+      const match = CLOCK_TAIL_RE.exec(String(text ?? '').trim())
+      if (match === null) return null
+      const hour = Number(match[1])
+      const minute = Number(match[2])
+      if (hour > 23 || minute > 59) return null
+      return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
+    }
     // Both chip effects run in the same debounce tick after a mutation and
     // share one leaf-element scan instead of each walking the whole body.
     let footerScanVersion = 0
@@ -423,10 +435,15 @@ window.__ModuleLoader__.load({
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT)
       while (walker.nextNode()) {
         const el = walker.currentNode
-        if (el.childElementCount !== 0 || !TIME_RE.test((el.textContent || '').trim())) continue
+        if (el.childElementCount !== 0 || clockKeyOf(el.textContent) === null) continue
         let prev = el.previousElementSibling
         while (prev !== null && (prev.className === skipClass || prev.hasAttribute(DUR_ATTR))) prev = prev.previousElementSibling
-        if (prev !== null && typeof prev.textContent === 'string' && prev.textContent.includes('tok')) footers.push(el)
+        // Assistant footers sit in a data-clock="end" row; the usage pill
+        // ("… tok") is the previous sibling when performance usage is detailed,
+        // but the clock alone inside that row identifies a footer too.
+        const inEndRow = el.parentElement?.parentElement?.getAttribute('data-clock') === 'end'
+          || el.parentElement?.getAttribute('data-clock') === 'end'
+        if ((prev !== null && typeof prev.textContent === 'string' && prev.textContent.includes('tok')) || inEndRow) footers.push(el)
       }
       footerCache = { version: footerScanVersion, skipClass, list: footers }
       return footers
@@ -481,16 +498,17 @@ window.__ModuleLoader__.load({
       // Scrolled up, the cut is the tail and the head-aligned shift is correct.
       const footersPerKey = new Map()
       for (const footer of footers) {
-        const key = (footer.textContent || '').trim()
-        footersPerKey.set(key, (footersPerKey.get(key) ?? 0) + 1)
+        const key = clockKeyOf(footer.textContent)
+        if (key !== null) footersPerKey.set(key, (footersPerKey.get(key) ?? 0) + 1)
       }
-      const lastFooterKey = footers.length === 0 ? '' : (footers[footers.length - 1].textContent || '').trim()
+      const lastFooterKey = footers.length === 0 ? '' : (clockKeyOf(footers[footers.length - 1].textContent) ?? '')
       const lastEntryKey = minuteKeyOf(timed[timed.length - 1].at)
       const tailAlign = lastFooterKey === lastEntryKey
       const seen = new Map()
       const pairs = []
       for (const footer of footers) {
-        const key = (footer.textContent || '').trim()
+        const key = clockKeyOf(footer.textContent)
+        if (key === null) continue
         const bucket = queue.get(key)
         if (bucket === undefined || bucket.length === 0) continue
         const used = seen.get(key) ?? 0
@@ -1356,6 +1374,7 @@ window.__ModuleLoader__.load({
       // Pure billing-phase helpers, exposed for the Node test suite; the web
       // bundle only ever reads inject/apply.
       internals: Object.freeze({
+        clockKeyOf,
         beijingCalendar,
         isCnHoliday,
         billingPhaseAt,
