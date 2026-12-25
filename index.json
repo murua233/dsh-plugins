@@ -38,6 +38,19 @@
           "commit": "18b46674cfa0e343e18cd859c12c8d827b1e9045"
         },
         {
+          "version": "1.3.6",
+          "publishTimestamp": 1798118647,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/murua233/dsh-plugins",
+            "commit": "8f68cecf125f9e01434cbb22168cb642ef853ba3",
+            "path": "deepseek-balance"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3"
+          }
+        },
+        {
           "version": "1.3.5",
           "publishTimestamp": 1798086256,
           "source": {
